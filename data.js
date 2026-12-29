@@ -28,7 +28,7 @@ const UNITS=Object.keys(D).filter(k=>D[k].role);
 // 召唤物
 Object.assign(D,{whelp:{n:'幼龙',hp:3000,atk:300,cd:1,rng:120,spd:90,ar:10,r:14,s:.9,row:0,splash:30,shot:'fire',crit:.1},turret:{n:'弩塔',hp:1800,atk:130,cd:1,rng:230,spd:0,ar:20,r:12,s:.85,row:2,crit:.1},wall:{n:'石墙',hp:5000,atk:0,cd:9,rng:0,spd:0,ar:20,r:24,s:1,row:-1,crit:0,obj:1},puppet:{n:'木偶',hp:5000,atk:0,cd:1,rng:0,spd:55,ar:0,r:13,s:.95,row:-1,crit:0,obj:1}});
 const CHAPTERS=['枯骨墓园','断碑荒坡','枯藤沼泽','鬼火渡口','骸骨大殿','霜风隘口','冰封湖','雪狼岭','寒冰王庭','霜龙巢穴'],CH_THEME=[0,1,2,2,0,3,3,1,3,3];
-const FOE_HP=2.6,FOE_ATK=1.7,GROW=1.5;
+const FOE_HP=2.6,FOE_ATK=1.7,GROW=1.6;
 const GEAR={weapon:{n:'武器',k:'攻击',v:[10,18,28,40,55],u:'%'},helm:{n:'头盔',k:'生命',v:[10,18,28,40,55],u:'%'},mail:{n:'铠甲',k:'护甲',v:[5,10,16,24,34],u:''},boot:{n:'战靴',k:'攻速',v:[3,5,8,12,16],u:'%'}};
 // 天赋：t 层数，m 满级，or 同组二选一
 const COSTS=[0,1,2,3,6,15];

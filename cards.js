@@ -49,6 +49,8 @@ echo(c,f){for(const r of[62,88,116])c.lineWidth=11,c.strokeStyle=f+'70',c.beginP
 smoke(c,f){for(const[x,y,k]of[[20,250,34],[62,276,30],[214,240,40],[176,278,32],[14,190,24],[226,180,26],[204,130,16],[34,140,15]])E(c,x,y,k,k*.86,f,3),E(c,x-k*.3,y-k*.3,k*.3,k*.25,'#ffffff60',0)}};
 // 每名英雄：[场景,五色,背后图案,图案色,飘物,飘物色,姿势,瞳色,表情]
 const C={
+langren:['night',['#141a3a','#5a6fb8','#26305c','#1a2246','#3a4680'],'sun','#e4eaff','spark','#dfeaff','up','#f0b020','cold'],
+langren_w:['night',['#1a0f2a','#a83a4a','#321a3a','#220f26','#5a2a4a'],'claws','#ff6a5a','spark','#ffb0a0','up','#ffd020','roar'],
 hongyue:['peak',['#2a3566','#8d7fd0','#4d5590','#3a3f70','#e2432f'],'flash','#ffe066','bolt','#ffe066','up','#d8902a','roar'],
 qinghe:['wood',['#8fe0c0','#eaffd8','#5fae5a','#3f8a4a','#7ccf5f'],'sun','#fff6c0','leaf','#b5ee7a','cast','#3f9a4a','smile'],
 wuying:['night',['#1c1838','#6a4fa0','#2a2350','#1c1838','#4a3a80'],'wing','#2b2445','feather','#4a3d70','low','#c04ae0','cold'],
@@ -118,14 +120,28 @@ function whole(c,id,pose){const[hat,,hg,skin,co,tr,sh]=P[id],x=parts(id),{b,big}
   E(c,1,sh=='r'?-9.5:-8.6,2.9,2.7,'#ffcf3f',2);if(x.stars)for(const[p,q]of[[-8,-6],[8,-6],[-2,-4]])E(c,p,q,1.3,1.3,'#ffe9a0',0);if(x.beads)for(let i=0;i<7;i++)E(c,-9+i*3.3,-19+Math.sin(i/6*3.14)*6,2,2,'#6b2f1f',1.2);
   if(sh=='a'||hat=='helm')for(const k of[-1,1])S(c,`M${k*(b-5)},-20C${k*(b-1)},-26 ${k*(b+7)},-23 ${k*(b+6)},-15C${k*(b+2)},-13 ${k*(b-2)},-14 ${k*(b-5)},-20Z`,sh=='a'?tr:'#8d95a3',2.4),L(c,`M${k*(b+1)},-21L${k*(b+4)},-18`,'#ffffffa0',1.6);
     c.save();c.translate(0,-3.5);c.scale(1.04,1.04);if(pose)c.rotate(pose=='up'?.05:-.03);head(c,id);c.restore()}
-function figure(c,id){const[,,,skin,co,tr,sh,wp]=P[id],[,,,,,bc,pose]=C[id],{b,big}=setup(id),col=sh=='a'?tr:co;
+function figure(c,id){if(id=='langren_w'){c.save();c.translate(104,306);c.scale(3.5,3.5);c.rotate(-.06);beast(c,1);c.save();c.translate(26,-13);c.rotate(.85);c.scale(1.2,1.2);claw(c);c.restore();return c.restore()}const[,,,skin,co,tr,sh,wp]=P[id],[,,,,,bc,pose]=C[id],{b,big}=setup(id),col=sh=='a'?tr:co;
  c.save();c.translate((pose=='up'?98:pose=='low'?98:112)-(big?6:0),304);c.scale(big?3.35:3.6,big?3.35:3.6);c.rotate(pose=='up'?-.05:pose=='low'?.05:0);whole(c,id,pose);
  if(pose=='cast'){const X=-b-9,Y=-31,g=c.createRadialGradient(X,Y,1,X,Y,10);g.addColorStop(0,'#fff');g.addColorStop(.4,bc.slice(0,7)+'c0');g.addColorStop(1,bc.slice(0,7)+'00');c.fillStyle=g;c.fillRect(X-10,Y-10,20,20);c.save();c.translate(X,Y);c.scale(.5,.5);BIT[C[id][4]](c,bc);c.restore()}
- const H=pose=='up'?[b+8,-24]:pose=='low'?[b+4,-10]:[b+5,-12],q=pose=='up'?[b+11,-13]:[b+5,-16],rot=pose=='up'?.12:pose=='low'?.3:.14;
+ const H=pose=='up'?[b+8,-24]:pose=='low'?[b+4,-10]:[b+5,-12],q=pose=='up'?[b+11,-13]:[b+5,-16],rot=wp=='moon'?.42:pose=='up'?.12:pose=='low'?.3:.14;
  c.save();c.translate(...H);c.rotate(rot);c.scale(.92,.92);W[wp](c);c.restore();
  const a=`M${b-3},-16Q${q[0]},${q[1]} ${H[0]},${H[1]}`;L(c,a,INK,10);L(c,a,col,6.2);L(c,`M${b-2},-17Q${q[0]-1},${q[1]-1} ${H[0]-1},${H[1]+2}`,'#ffffff40',1.5);E(c,(q[0]+H[0]*2)/3,(q[1]+H[1]*2)/3,3.9,3.5,tr,2);
  c.translate(...H);c.rotate(rot);S(c,'M-5,-4C-5,-6.6 5,-6.6 5,-3.4L5,2.4C4.6,5.4 -4.4,5.4 -5,2.4Z',skin,2.2);L(c,'M-1,-2.4L4,-2.4M-1,.6L4,.6',INK,1.1);c.restore()}
 // 战斗模型
+// 狼形态：独立骨架，直立巨狼
+const FUR='#6a7898',FUR2='#8f9dbd',LT='#dbe3f0';
+function beast(c,pose){S(c,'M-13,-11C-30,-6 -37,-20 -31,-33C-27,-26 -21,-24 -12,-21Z',FUR);S(c,'M-31,-33C-33,-26 -31,-20 -27,-17C-26,-23 -28,-28 -31,-33Z',LT,1.6);
+ for(const k of[-9,9]){S(c,`M${k-8},-15C${k-11},-7 ${k-6},-4 ${k-5},0L${k+9},0C${k+10},-4 ${k+4},-5 ${k+7},-13Z`,FUR);for(const j of[0,4,8])S(c,`M${k+j-2},-1.4L${k+j},2.6L${k+j+2},-1.4Z`,'#fff',1.2)}
+ const lh=pose?[-25,-33]:[-21,-10],m=pose?[-29,-22]:[-26,-20];L(c,`M-13,-28Q${m[0]},${m[1]} ${lh[0]},${lh[1]}`,INK,15);L(c,`M-13,-28Q${m[0]},${m[1]} ${lh[0]},${lh[1]}`,FUR,10.4);E(c,lh[0],lh[1],6.4,6,FUR2,2.6);for(const j of[-4,0,4]){const s=pose?-1:1;S(c,`M${lh[0]+j-1.8},${lh[1]+s*4}L${lh[0]+j-1},${lh[1]+s*12}L${lh[0]+j+2.2},${lh[1]+s*4}Z`,'#fff',1.4)}
+ S(c,'M-18,-14C-23,-38 23,-40 19,-14C14,-5 -13,-5 -18,-14Z',FUR);S(c,'M-9,-12C-12,-28 13,-30 11,-12C6,-7 -5,-7 -9,-12Z',LT,1.8);L(c,'M-5,-20L-1,-17L3,-20M-4,-14L0,-11L5,-14','#9fabc6',2);
+ S(c,'M-15,-13L17,-13L15,-4L10,-8L6,-2L1,-7L-4,-2L-8,-8L-13,-4Z','#3a4258',2.4);S(c,'M-15,-15L17,-15L17,-11L-15,-11Z','#6b4428',2);E(c,1,-13,3,2.8,'#ffcf3f',1.8);
+ S(c,'M-19,-30L-25,-38L-17,-39L-17,-48L-8,-43L0,-49L8,-43L17,-47L17,-38L24,-35L17,-29L10,-24L4,-28L-2,-22L-8,-28L-14,-23Z',FUR2,2.8);
+ c.save();c.translate(1,-6);for(const k of[-1,1]){S(c,`M${k*13+1},-44L${k*17+2},-66L${k*3+2},-51Z`,FUR);S(c,`M${k*11+1},-48L${k*14.6+2},-59L${k*6+2},-51Z`,'#e8a0a8',0)}
+ S(c,'M-16,-36C-19,-55 21,-57 20,-37L25,-31L18,-29C12,-23 -7,-23 -11,-28L-20,-28Z',FUR);S(c,'M0,-38C4,-43 19,-43 27,-35C30,-31 27,-26 20,-25C12,-22 2,-23 -1,-29Z',LT,2.4);
+ S(c,'M4,-29C11,-27 20,-28 26,-31C25,-20 9,-17 4,-29Z','#7a1f24',2);S(c,'M7,-28.400L9.600,-23L11.800,-28.400ZM14,-28.600L16.400,-23.400L18.600,-29ZM21,-29.600L23,-25.400L24.600,-30.600Z','#fff',1);S(c,'M10,-20.400C13,-23 17,-22.600 19,-21.400C16,-18.600 13,-18.600 10,-20.400Z','#ff8a90',0);
+ E(c,27,-35,3.4,2.700,INK,0);E(c,26.200,-36,1,.7,'#fff',0);for(const x of[-3,9]){S(c,`M${x-5},-44L${x+4.600},-40.500L${x+3},-36.500C${x},-35.500 ${x-3.600},-38 ${x-5},-44Z`,'#ffd020',2);E(c,x+1.200,-39.300,1.200,1.900,INK,0)}L(c,'M-9,-47.500L2,-42.500M14,-47L7.500,-42.500',INK,3);L(c,'M-3,-53L0,-49M5,-54L5,-50','#a9b6d2',2);L(c,'M10,-44L15,-37','#b8543a',1.800);c.restore()}
+const claw=c=>{L(c,'M-13,-6Q-6,3 0,0',INK,15);L(c,'M-13,-6Q-6,3 0,0',FUR,10.400);E(c,1,0,7,6.600,FUR2,2.600);for(const j of[-5,0,5])S(c,`M${j-1},-4L${j+4},-16L${j+5},-3Z`,'#fff',1.600)};
+Art.A.langren_w={fine:1,glow:GRADE.S.l,hx:22,hy:-14,rest:.75,b(c){Art.lw(.8);beast(c);Art.lw(1)},w(c){Art.lw(.85);claw(c);Art.lw(1)}};
 for(const id of Object.keys(P)){const[,,,skin,co,tr,sh]=P[id],a=Art.A[id],w0=a.w,{big}=setup(id);a.fine=1;a.glow=GRADE[HERO[id].g].l;a.hx=big?19:15.5;a.hy=-13;a.b=c=>{Art.lw(.8);whole(c,id);Art.lw(1)};
  a.w=c=>{Art.lw(.85);w0(c);L(c,'M-9,-3Q-5,1 -1,1',INK,9);L(c,'M-9,-3Q-5,1 -1,1',sh=='a'?tr:co,5.2);S(c,'M-5,-4C-5,-6.6 5,-6.6 5,-3.4L5,2.4C4.6,5.4 -4.4,5.4 -5,2.4Z',skin,2.2);L(c,'M-1,-2.4L4,-2.4M-1,.6L4,.6',INK,1.1);Art.lw(1)}}
 const memo={};
@@ -135,4 +151,11 @@ function paint(id){const cv=document.createElement('canvas'),Q=2;cv.width=w*Q;cv
  const bits=(n,k0,k1)=>{for(let i=0;i<n;i++){const s=i%2?1:-1;c.save();c.translate(120+s*r(62,116),r(14,h-20));c.rotate(r(-.9,.9));const k=r(k0,k1);c.scale(k,k);BIT[bit](c,bc);c.restore()}};bits(9,.8,1.3);E(c,116,308,88,17,'#1d142070',0);
  const ly=document.createElement('canvas');ly.width=cv.width;ly.height=cv.height;const f=ly.getContext('2d');f.scale(Q,Q);Art.lw(.68);figure(f,id);f.setTransform(Q,0,0,Q,0,0);f.globalCompositeOperation='source-atop';f.fillStyle=Gr(f,20,60,230,330,'#fff6d030','#ffffff00','#2a144038','#2a144078');f.fillRect(0,0,w,h);const rm=document.createElement('canvas');rm.width=cv.width;rm.height=cv.height;const m=rm.getContext('2d');m.drawImage(ly,0,0);m.globalCompositeOperation='source-in';m.fillStyle='#fffbe0';m.fillRect(0,0,rm.width,rm.height);m.globalCompositeOperation='destination-out';m.drawImage(ly,7,6);f.globalAlpha=.55;f.drawImage(rm,5,4,cv.width,cv.height,0,0,w,h);f.globalAlpha=1;
  c.shadowColor=ac.slice(0,7)+'d0';c.shadowBlur=26;c.drawImage(ly,0,0,w,h);c.shadowBlur=0;c.shadowColor='transparent';bits(4,1.2,1.8);const v=c.createRadialGradient(120,150,110,120,168,220);v.addColorStop(0,'#1d142000');v.addColorStop(1,'#1d1420a0');c.fillStyle=v;c.fillRect(0,0,w,h);Art.lw(1);return cv}
+// 命座星图：六颗星的位置每名英雄不同
+const star6=id=>{const r=rnd([...id].reduce((a,q,i)=>a+q.charCodeAt(0)*(i+3),7));let y=50;return[0,1,2,3,4,5].map(i=>{do var n=r(20,80);while(Math.abs(n-y)<16);y=n;return[10+i*16+r(-3,3),y]})};
+Art.star6=star6;
+Art.sky=(cv,id,n)=>{const W0=360,H0=210,pt=star6(id).map(([x,y])=>[x*3.6,y*2.1]),c=(cv.width=W0*2,cv.height=H0*2,cv.getContext('2d')),q=C[id][1],r=rnd(id.length+id.charCodeAt(0)),g=GRADE[HERO[id].g].l;c.scale(2,2);c.fillStyle=Gr(c,0,0,W0,H0,'#120e2c','#2b2160','#171236');c.fillRect(0,0,W0,H0);
+ const s=memo[id]=memo[id]||paint(id);c.globalAlpha=.2;c.drawImage(s,60,120,360,315,0,0,W0,H0*1.5);c.globalAlpha=1;for(let i=0;i<60;i++)E(c,r(0,W0),r(0,H0),r(.4,1.5),r(.4,1.5),i%4?'#ffffffa0':g,0);
+ for(let i=0;i<5;i++){const on=i+1<n;L(c,`M${pt[i]}L${pt[i+1]}`,on?g+'50':'#ffffff10',on?9:4);L(c,`M${pt[i]}L${pt[i+1]}`,on?g:'#8f86b8',on?2.6:1.4)}
+ pt.forEach(([x,y],i)=>{const on=i<n;if(on){const z=c.createRadialGradient(x,y,1,x,y,26);z.addColorStop(0,'#fff');z.addColorStop(.3,g+'b0');z.addColorStop(1,g+'00');c.fillStyle=z;c.fillRect(x-26,y-26,52,52)}S(c,star(x,y,on?15:11),on?'#fff6c0':'#4a4178',2.4)});return cv};
 Art.card=(cv,id)=>{const s=memo[id]=memo[id]||paint(id);cv.width=s.width;cv.height=s.height;cv.getContext('2d').drawImage(s,0,0);return cv}})();

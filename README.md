@@ -3,7 +3,8 @@
 英雄养成网页游戏，手机竖屏直接玩：https://jasonhu6ye.github.io/card-hero/
 
 - `data.js` 兵种、敌人、章节、装备和指挥官天赋的数值
-- `heroes.js` 英雄的技能、带队效果、天赋树和外形
+- `heroes.js` 英雄的技能、带队效果、技能树和外形
+- `trees.js` 每名英雄的三棵天赋树、终极天赋和六层命座
 - `cards.js` 英雄卡原画
 - `art.js` 兵种和敌人的美术
 - `meta.js` 养成存档、抽卡、结算
