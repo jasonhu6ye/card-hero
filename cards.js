@@ -28,6 +28,7 @@ candy(c,q,r){S(c,'M-10,300L-10,220C40,190 90,226 130,206C180,184 220,214 250,200
 const star=(x,y,k)=>{let d='';for(let i=0;i<10;i++){const a=i*.628-1.57,q=i%2?k*.45:k;d+=(i?'L':'M')+(x+Math.cos(a)*q)+','+(y+Math.sin(a)*q)}return d+'Z'};
 // 飘在身前身后的小物件
 const BIT={
+tooth:(c,f)=>{S(c,'M-6,-7C-2,-10 3,-10 7,-7C7,1 4,8 0,13C-4,8 -7,1 -6,-7Z',f,2);L(c,'M-2,-5L-1,3','#fff',1.6)},
 link:(c,f)=>{for(const[x,k]of[[-6,1],[4,.5]]){c.lineWidth=7;c.strokeStyle=INK;c.beginPath();c.ellipse(x,0,7,5*k,0,0,7);c.stroke();c.lineWidth=3;c.strokeStyle=f;c.stroke()}},
 gear:(c,f)=>{let d='';for(let i=0;i<32;i++){const a=i*.19635,q=i%4<2?10:7.6;d+=(i?'L':'M')+Math.cos(a)*q+','+Math.sin(a)*q}S(c,d+'Z',f,2);E(c,0,0,3.200,3.200,'#7a4a2a',1.600)},
 qi:(c,f)=>{E(c,0,0,9,9,f,2);L(c,'M4,-3C0,-7 -6,-3 -4,2C-2,6 4,5 5,1','#aab6cc',2)},
@@ -58,6 +59,7 @@ langren_w:['night',['#1a0f2a','#a83a4a','#321a3a','#220f26','#5a2a4a'],'claws','
 kuangtu:['war',['#4a1a34','#ff9a4a','#8f3f34','#5f2830','#2b1a24'],'rays','#ffd070','shell','#e2432f','up','#d8701a','grin'],
 faming:['shop',['#2f3f6a','#ff9e5a','#6a5a8a','#3a2f58','#ffcf3f'],'rays','#ffd890','gear','#ffcf3f','up','#2f8f7a','grin'],
 jiushen:['sky',['#3a3f9a','#f2a0b8','#ffffff','#dfe6ff','#ffcf3f'],'rays','#ffe9b0','qi','#ffffff','cast','#2f9ad0','grin'],
+chongzi:['cave',['#160b30','#8a44c8','#33205a','#1f1238','#ff5ac0'],'smoke','#b45aff','tooth','#fff3dc','up','#d8ff5a','roar'],
 zhenyu:['gate',['#1b1230','#7a4fb0','#3d3656','#241c3a','#58306e'],'rays','#b98aff','link','#c3ccda','up','#6a3fa0','cold'],
 hanjiang:['peak',['#3a1220','#f0703a','#7a2f38','#4a1c28','#e2432f'],'slash','#ffb04a','fire','#ff8a1f','up','#c0301a','roar'],
 hongyue:['peak',['#2a3566','#8d7fd0','#4d5590','#3a3f70','#e2432f'],'flash','#ffe066','bolt','#ffe066','up','#d8902a','roar'],
@@ -138,7 +140,7 @@ function whole(c,id,pose){const[hat,,hg,skin,co,tr,sh]=P[id],x=parts(id),{b,big}
   if(sh=='a'||hat=='helm'||hat=='warlord')for(const k of[-1,1])S(c,`M${k*(b-5)},-20C${k*(b-1)},-26 ${k*(b+7)},-23 ${k*(b+6)},-15C${k*(b+2)},-13 ${k*(b-2)},-14 ${k*(b-5)},-20Z`,sh=='a'?tr:'#8d95a3',2.4),L(c,`M${k*(b+1)},-21L${k*(b+4)},-18`,'#ffffffa0',1.6);
   if(x.bando){L(c,'M-9,-19L10,-9',INK,7);L(c,'M-9,-19L10,-9','#6b4428',4.4);for(const k of[0,1,2,3])E(c,-6.5+k*4.6,-17.6+k*2.4,1.7,2.3,k%2?'#ffcf3f':'#e2432f',1.2)}if(x.scarf)S(c,'M-11,-19C-5,-15 8,-15 13,-20L11,-13L3,-5L-6,-12Z','#e2432f',2.2),L(c,'M-3,-13L2,-10L7,-14','#ff9a8a',1.4);
     c.save();c.translate(0,-3.5);c.scale(1.04,1.04);if(pose)c.rotate(pose=='up'?.05:-.03);head(c,id);c.restore();if(x.immortal)immortalFront(c)}
-function figure(c,id){if(id=='langren_w'){c.save();c.translate(104,306);c.scale(3.5,3.5);c.rotate(-.06);beast(c,1);c.save();c.translate(26,-13);c.rotate(.85);c.scale(1.2,1.2);claw(c);c.restore();return c.restore()}const[,,,skin,co,tr,sh,wp]=P[id],[,,,,,bc,pose]=C[id],{b,big}=setup(id),col=sh=='a'?tr:co;
+function figure(c,id){if(id=='chongzi'){c.save();c.translate(108,300);c.scale(3.35,3.35);worm(c,1);c.save();c.translate(20,-17);c.rotate(-.25);c.scale(1.15,1.15);hookArm(c);c.restore();return c.restore()}if(id=='langren_w'){c.save();c.translate(104,306);c.scale(3.5,3.5);c.rotate(-.06);beast(c,1);c.save();c.translate(26,-13);c.rotate(.85);c.scale(1.2,1.2);claw(c);c.restore();return c.restore()}const[,,,skin,co,tr,sh,wp]=P[id],[,,,,,bc,pose]=C[id],{b,big}=setup(id),col=sh=='a'?tr:co;
  c.save();c.translate((pose=='up'?98:pose=='low'?98:112)-(big?6:0),304);c.scale(big?3.35:3.6,big?3.35:3.6);c.rotate(pose=='up'?-.05:pose=='low'?.05:0);whole(c,id,pose);
  if(pose=='cast'){const X=-b-9,Y=-31,g=c.createRadialGradient(X,Y,1,X,Y,10);g.addColorStop(0,'#fff');g.addColorStop(.4,bc.slice(0,7)+'c0');g.addColorStop(1,bc.slice(0,7)+'00');c.fillStyle=g;c.fillRect(X-10,Y-10,20,20);c.save();c.translate(X,Y);c.scale(.5,.5);BIT[C[id][4]](c,bc);c.restore()}
  const H=wp=='jug'?[b+10,-7]:wp=='gun'?[b+9,-17]:wp=='dao'?[b+11,-20]:pose=='up'?[b+8,-24]:pose=='low'?[b+4,-10]:[b+5,-12],q=pose=='up'?[b+11,-13]:[b+5,-16],rot=wp=='jug'?.3:wp=='gun'?-.7:wp=='dao'?.36:wp=='moon'?.42:pose=='up'?.12:pose=='low'?.3:.14;
@@ -159,6 +161,20 @@ function beast(c,pose){S(c,'M-13,-11C-30,-6 -37,-20 -31,-33C-27,-26 -21,-24 -12,
  S(c,'M4,-29C11,-27 20,-28 26,-31C25,-20 9,-17 4,-29Z','#7a1f24',2);S(c,'M7,-28.400L9.600,-23L11.800,-28.400ZM14,-28.600L16.400,-23.400L18.600,-29ZM21,-29.600L23,-25.400L24.600,-30.600Z','#fff',1);S(c,'M10,-20.400C13,-23 17,-22.600 19,-21.400C16,-18.600 13,-18.600 10,-20.400Z','#ff8a90',0);
  E(c,27,-35,3.4,2.700,INK,0);E(c,26.200,-36,1,.7,'#fff',0);for(const x of[-3,9]){S(c,`M${x-5},-44L${x+4.600},-40.500L${x+3},-36.500C${x},-35.500 ${x-3.600},-38 ${x-5},-44Z`,'#ffd020',2);E(c,x+1.200,-39.300,1.200,1.900,INK,0)}L(c,'M-9,-47.500L2,-42.500M14,-47L7.500,-42.500',INK,3);L(c,'M-3,-53L0,-49M5,-54L5,-50','#a9b6d2',2);L(c,'M10,-44L15,-37','#b8543a',1.800);c.restore()}
 const claw=c=>{L(c,'M-13,-6Q-6,3 0,0',INK,15);L(c,'M-13,-6Q-6,3 0,0',FUR,10.400);E(c,1,0,7,6.600,FUR2,2.600);for(const j of[-5,0,5])S(c,`M${j-1},-4L${j+4},-16L${j+5},-3Z`,'#fff',1.600)};
+// 大虫子：圆滚滚的虚空幼虫，一张大嘴
+const VO='#6a46ad',VD='#46307c',VL='#c9a2ee';
+function worm(c,big){S(c,'M-50,-20C-60,-22 -62,-33 -54,-40C-54,-32 -50,-30 -45,-27Z','#ff5ac0',2.4);for(const[x,y,r]of[[-47,-18,7],[-39,-11,9.5],[-28,-10,11.5]]){E(c,x,y,r,r,VD,2.8);E(c,x-r*.2,y-r*.45,r*.55,r*.3,'#8f6fd0',0);E(c,x+r*.1,y+r*.62,r*.55,r*.26,VL,0)}
+ for(const[x,y,a]of[[-25,-20,-1.2],[-24,-35,-.9]]){c.save();c.translate(x,y);c.rotate(a);S(c,'M-6,3L0,-14L6,3Z','#ff5ac0',2.4);c.restore()}
+ S(c,'M-22,0C-32,-14 -24,-36 -4,-38C16,-38 27,-20 21,0C8,3 -12,3 -22,0Z',VO);S(c,'M-21,-2C-29,-14 -22,-34 -8,-37C-16,-26 -16,-10 -8,1C-14,1 -19,0 -21,-2Z',VD,0);
+ S(c,'M0,1C-6,-12 -2,-28 10,-31C21,-25 24,-10 20,0C14,2 6,2 0,1Z',VL,2.2);L(c,'M-2,-8C5,-5 15,-5 22,-8M-2,-16C5,-13 15,-13 21,-16','#8f66c4',2);
+ for(const x of[-17,-7,14])S(c,`M${x-5},-3C${x-5},-7 ${x+5},-7 ${x+5},-3L${x+3},3L${x},-1L${x-3},3Z`,'#ff5ac0',2);
+ c.save();c.translate(0,big?-3:-1);for(const[x,a,k]of[[-15,-.75,1],[-3,-.2,1.25],[11,.25,1]]){c.save();c.translate(x,-57);c.rotate(a);c.scale(k,k);S(c,'M-5,4C-5,-6 -1,-11 3,-15C3,-7 6,-2 5,4Z','#ff5ac0',2.4);L(c,'M-1,1L1,-7','#ffc0ea',1.4);c.restore()}
+ S(c,'M-24,-38C-27,-58 -8,-64 5,-62C22,-61 31,-50 29,-38C27,-24 12,-19 -2,-21C-14,-22 -23,-28 -24,-38Z',VO);S(c,'M-23,-38C-25,-52 -16,-59 -7,-61C-16,-50 -17,-34 -6,-22C-16,-24 -22,-30 -23,-38Z',VD,0);L(c,'M-12,-57C-4,-61 6,-61 14,-58','#a98be0',2.6);
+ S(c,'M-9,-40C-2,-47 24,-48 30,-41C32,-25 14,-17 3,-21C-5,-24 -9,-32 -9,-40Z','#3a0d2c',2.6);S(c,'M0,-24C3,-32 16,-33 21,-26C15,-20 6,-20 0,-24Z','#ff7aa8',1.8);L(c,'M9,-29L11,-23','#c43f70',1.4);
+ for(const[x,y,h]of[[-5,-41.500,7],[3,-43.500,9],[11,-44.500,9],[19,-44,9],[26,-42.500,7]])S(c,`M${x-3.6},${y}L${x},${y+h}L${x+3.6},${y-.4}Z`,'#fff6e4',1.6);for(const[x,y]of[[-3,-29],[4,-23],[20,-23.500],[26,-29]])S(c,`M${x-3},${y+1.500}L${x+.6},${y-6}L${x+3.4},${y+.6}Z`,'#fff6e4',1.6);
+ for(const[x,y,r]of[[1,-51.500,5.200],[14,-52.500,5.200],[-9.500,-48,2.800],[23.500,-50,2.800]]){E(c,x,y,r,r*1.05,'#d8ff5a',2);E(c,x+r*.22,y+.3,r*.26,r*.72,INK,0);E(c,x-r*.3,y-r*.4,r*.24,r*.24,'#fff',0)}L(c,'M-6,-59L5,-55.500M21,-60L10.500,-56',INK,3);c.restore()}
+const hookArm=c=>{L(c,'M-9,-2Q0,4 6,-3',INK,11);L(c,'M-9,-2Q0,4 6,-3',VO,6.800);S(c,'M2,-7C14,-12 22,-6 25,8C18,2 12,1 4,2Z','#ff5ac0',2.600);L(c,'M8,-6C13,-7 17,-4 20,0','#ffc0ea',1.500);E(c,4,-3,4.600,4.600,VL,2.200)};
+Art.A.chongzi={fine:1,glow:GRADE.S.l,hx:18,hy:-16,rest:-.2,b(c){Art.lw(.8);worm(c);Art.lw(1)},w(c){Art.lw(.85);hookArm(c);Art.lw(1)}};
 Art.A.langren_w={fine:1,glow:GRADE.S.l,hx:22,hy:-14,rest:.75,b(c){Art.lw(.8);beast(c);Art.lw(1)},w(c){Art.lw(.85);claw(c);Art.lw(1)}};
 for(const id of Object.keys(P)){const[,,,skin,co,tr,sh]=P[id],a=Art.A[id],w0=a.w,{big}=setup(id);a.fine=1;a.glow=GRADE[HERO[id].g].l;a.hx=big?19:15.5;if(P[id][7]=='dao')a.hx=23,a.rest=.42;a.hy=-13;if(P[id][7]=='jug')a.hx=21,a.hy=-6,a.rest=.32;a.b=c=>{Art.lw(.8);whole(c,id);Art.lw(1)};
  a.w=c=>{Art.lw(.85);w0(c);L(c,'M-9,-3Q-5,1 -1,1',INK,9);L(c,'M-9,-3Q-5,1 -1,1',sh=='a'?tr:co,5.2);S(c,'M-5,-4C-5,-6.6 5,-6.6 5,-3.4L5,2.4C4.6,5.4 -4.4,5.4 -5,2.4Z',skin,2.2);L(c,'M-1,-2.4L4,-2.4M-1,.6L4,.6',INK,1.1);Art.lw(1)}}
