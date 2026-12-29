@@ -64,4 +64,4 @@ const text=code=>parse(code).map(q=>(q.t?TR[q.t](q.n):'')+q.a.map(say).join('，
 const split=s=>{const i=s.indexOf(' ');return i<0?[s,'']:[s.slice(0,i),s.slice(i+1)]};
 // 统一成 {n 名字, d 说明, fx 解析后的效果}
 const R={};for(const id of Object.keys(TREES)){const q=TREES[id],mk=s=>{const[n,c]=split(s);return{n,d:text(c),fx:parse(c)}};const con=q.con.map((s,i)=>i==2?{n:s,d:'主动技能效果 +25%',fx:parse('S25')}:i==4?{n:s,d:'带队效果 +50%',fx:[]}:mk(s));R[id]={star:q.star,skill:HERO[id].tal.map(([n,d])=>({n,d,fx:[]})),self:q.self.map(mk),lead:q.lead.map(mk),ult:mk(q.ult),con}}
-return R})();
+window.EFX={parse,text,sTxt};return R})();

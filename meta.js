@@ -4,20 +4,28 @@ const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-
 const one=()=>({lv:1,bt:0,con:0,dup:0,tal:[0,0,0],t2:{s:0,l:0,u:0}});
 // 旧存档：以前用重复卡做的突破保留，同样的次数直接换成命座
 const norm=m=>{for(const o of Object.values(m.own)){if(o.con==null){o.con=Math.min(6,o.bt+o.dup);o.dup=0}if(!o.t2)o.t2={s:0,l:0,u:0}}return m};
-const fresh=()=>({v:2,gold:600,book:120,crystal:0,stone:0,ticket:10,emblem:{},own:{amu:one()},team:['amu'],ch:1,sel:1,last:Date.now()-2*36e5,day:day(),runs:0,gear:{},bag:{},tal:{},pA:0,pS:0,drawn:0,auto:1});
+const fresh=()=>({v:2,gold:600,book:120,crystal:0,stone:0,ticket:10,emblem:{},own:{amu:one()},team:['amu'],ch:1,sel:1,last:Date.now()-2*36e5,day:day(),runs:0,gear:{},bag:{},tal:{},pA:0,pS:0,wpn:{},wt:10,iron:0,pW:0,drawn:0,auto:1});
 let m=fresh();try{const s=JSON.parse(localStorage.ch_meta||'null');if(s&&s.v==2)m=norm({...m,...s})}catch{}
 const save=()=>{try{localStorage.ch_meta=JSON.stringify(m)}catch{}};
-const tick=()=>{if(m.day!=day()){m.day=day();m.runs=0;m.ticket+=2;save();return true}};tick();
+const tick=()=>{if(m.day!=day()){m.day=day();m.runs=0;m.ticket+=2;m.wt++;save();return true}};tick();
 const T=k=>m.tal[k]||0,cap=id=>20+16*m.own[id].bt,slots=()=>1+(m.ch>1)+(m.ch>2);
 const gearV=k=>{const g=m.gear[k];return g?GEAR[k].v[g.tier]*(1+(g.plus||0)*.1):0};
 const grow=o=>(1+.05*(o.lv-1))*(1+.2*o.bt);
 // 兵种跟着上阵英雄的平均成长走
 const troop=()=>m.team.reduce((a,t)=>a+grow(m.own[t]),0)/m.team.length;
-// 已点亮的天赋和命座效果
-const fx=id=>{const o=m.own[id],q=TREE[id];if(!o)return[];return[...q.self.slice(0,o.t2.s),...q.lead.slice(0,o.t2.l),...(o.t2.u?[q.ult]:[]),...q.con.slice(0,o.con)].flatMap(x=>x.fx)};
+// 武器：属性随等级和精炼长，效果随等级解锁，都不改变攻击方式
+const wAttr=w=>{const q=m.wpn[w]||{lv:1,ref:0},k=(1+.05*(q.lv-1))*(1+.2*q.ref),o={};for(const e in WPN[w].base)o[e]=WPN[w].base[e]*k;return o};
+const wfx=w=>{const q=w&&m.wpn[w];return q?[{t:'',a:[{k:'P',o:wAttr(w)}]},...WPN[w].p1,...(q.lv>=W2LV?WPN[w].p2:[])]:[]};
+const wUse=id=>HERO[id].g=='A'||HERO[id].g=='S',wList=id=>wUse(id)?Object.keys(WPN).filter(w=>WPN[w].h?WPN[w].h==id:WPN[w].r==HERO[id].role):[];
+const wearer=w=>Object.keys(m.own).find(id=>m.own[id].wp==w);
+const equip=(id,w)=>{if(!m.own[id]||!m.wpn[w]||!wList(id).includes(w))return false;const x=wearer(w);if(x)delete m.own[x].wp;if(x!=id)m.own[id].wp=w;save();return true};
+const wCost=w=>2*m.wpn[w].lv,canWLv=w=>!!m.wpn[w]&&m.wpn[w].lv<WCAP&&m.iron>=wCost(w),wUp=w=>{if(!canWLv(w))return false;m.iron-=wCost(w);m.wpn[w].lv++;save();return true};
+const canWpn=id=>{const o=m.own[id];if(!o)return false;return o.wp?canWLv(o.wp):wList(id).some(w=>m.wpn[w]&&!wearer(w))};
+// 已点亮的天赋、命座和武器效果
+const fx=id=>{const o=m.own[id],q=TREE[id];if(!o)return[];return[...q.self.slice(0,o.t2.s),...q.lead.slice(0,o.t2.l),...(o.t2.u?[q.ult]:[]),...q.con.slice(0,o.con)].flatMap(x=>x.fx).concat(wfx(o.wp))};
 const own=id=>fx(id).filter(q=>!q.t).flatMap(q=>q.a);
 function stats(t){const p={};if(D[t].hero)for(const e of own(t))if(e.k=='P')for(const k in e.o)p[k]=(p[k]||0)+e.o[k];const P=k=>p[k]||0;const d=D[t],g=d.hero?grow(m.own[t]||one()):troop();return{mul:g,hp:Math.round(d.hp*(1+P('hp'))*g*(1+gearV('helm')/100)*(1+T('g1')*.02)),atk:Math.round(d.atk*(1+P('atk'))*g*(1+gearV('weapon')/100)*(1+T('w1')*.02)),rate:(1+P('rate'))*(1+gearV('boot')/100)*(1+T('w2b')*.02),ar:d.ar+gearV('mail')+T('g2a')*4+P('ar'),spd:P('spd'),rng:P('rng'),ls:P('ls'),dr:P('dr'),crit:d.crit+P('crit')+T('w2a')*.02,heal:d.heal?d.heal*g*(1+T('g2b')*.05):0}}
-const power=t=>{const d=D[t],s=stats(t),o=m.own[t]||one();return Math.round(Math.sqrt(s.hp*(1+s.ar/100)*s.atk*s.rate/d.cd*(d.rng?2:1))/8*(1+.04*(o.tal.filter(Boolean).length+o.t2.s+o.t2.l+2*o.t2.u)+.06*o.con))},total=()=>m.team.reduce((a,t)=>a+power(t),0);
+const power=t=>{const d=D[t],s=stats(t),o=m.own[t]||one();return Math.round(Math.sqrt(s.hp*(1+s.ar/100)*s.atk*s.rate/d.cd*(d.rng?2:1))/8*(1+.04*(o.tal.filter(Boolean).length+o.t2.s+o.t2.l+2*o.t2.u)+.06*o.con+(o.wp?.04:0)))},total=()=>m.team.reduce((a,t)=>a+power(t),0);
 const cost=id=>{const l=m.own[id].lv;return{gold:100*l,book:20*l}};
 const canLv=id=>{const o=m.own[id];if(!o||o.lv>=cap(id))return false;const c=cost(id);return m.gold>=c.gold&&m.book>=c.book};
 const levelUp=(id,n=1)=>{let k=0;while(k<n&&canLv(id)){const c=cost(id);m.gold-=c.gold;m.book-=c.book;m.own[id].lv++;k++}if(k)save();return k};
@@ -38,6 +46,9 @@ const claim=()=>{const r=idle();m.gold+=r.gold;m.book+=r.book;m.last=Date.now();
 const poolS=()=>HEROES.some(h=>HERO[h].g=='S'),rates=()=>poolS()?RATE:{S:0,A:RATE.A+RATE.S,B:RATE.B,C:RATE.C};
 function draw(){if(m.ticket<1)return null;m.ticket--;m.drawn++;m.pA++;const S=poolS();if(S)m.pS++;const q=rates();let r=Math.random()*100,g='C';for(const k of'SABC'){if(r<q[k]){g=k;break}r-=q[k]}if(S&&m.pS>=50)g='S';else if(m.pA>=10&&g>'A'&&g!='S')g='A';if(g=='A'||g=='S')m.pA=0;if(g=='S')m.pS=0;
  const L=HEROES.filter(h=>HERO[h].g==g),id=L[Math.random()*L.length|0],o=m.own[id],r2={id,isNew:!o};if(!o){m.own[id]=one();if(m.team.length<slots())m.team.push(id)}else if(o.con+o.dup>=6){m.ticket++;r2.back=1}else o.dup++;save();return r2}
+// 武器池：S 级武器还没有时，它的概率并给 A 级；30 次必出专属武器
+const wS=()=>Object.values(WPN).some(w=>w.g=='S'),wRates=()=>wS()?WRATE:{S:0,A:WRATE.A+WRATE.S,B:WRATE.B,N:WRATE.N};
+function drawW(){if(m.wt<1)return null;m.wt--;m.pW++;const q=wRates();let r=Math.random()*100,g='N';for(const k of'SABN'){if(r<q[k]){g=k;break}r-=q[k]}if(m.pW>=30&&g>'A'&&g!='S')g='A';if(g=='A'||g=='S')m.pW=0;let out;if(g=='N'){m.iron+=10;out={g,iron:10}}else{const L=Object.keys(WPN).filter(w=>WPN[w].g==g),w=L[Math.random()*L.length|0],o=m.wpn[w];out={g,w,isNew:!o};if(!o)m.wpn[w]={lv:1,ref:0};else if(o.ref<WREF)out.ref=++o.ref;else m.iron+=out.iron=g=='B'?10:40}save();return out}
 function addGear(tier){const k=Object.keys(GEAR)[Math.random()*4|0];if(!m.gear[k])m.gear[k]={tier,plus:0};else if(tier>m.gear[k].tier){bag(k,m.gear[k].tier,1);m.gear[k].tier=tier}else bag(k,tier,1);return GEAR[k].n}
 const bag=(k,t,n)=>{(m.bag[k]=m.bag[k]||[0,0,0,0,0])[t]+=n},bagN=(k,t)=>(m.bag[k]||[])[t]||0;
 // 合成：身上那件也算材料
@@ -50,6 +61,6 @@ const toggle=t=>{const i=m.team.indexOf(t);if(i>=0){if(m.team.length<2)return'�
 // 出征结算：cleared 过了几关，hd 其中困难门几扇
 function settle(r){const n=r.cleared,out=[],s=n*(n+1)/2,g=Math.round(100*r.ch*s+r.gold),b=20*r.ch*s;m.gold+=g;m.book+=b;out.push(['gold',g]);if(b)out.push(['book',b]);
  if(n&&m.runs<2){const em=(n-r.hd)*6+r.hd*14+(r.dragon?40:0),roles=m.team.map(t=>HERO[t].role),got={};for(let i=0;i<em;i++){const k=Math.random()<.6?roles[Math.random()*roles.length|0]:Object.keys(ROLE)[Math.random()*6|0];m.emblem[k]=emb(k)+1;got[k]=(got[k]||0)+1}
-  const st=(n-r.hd)*2+r.hd*5+n*(r.stone||0),c=n+(r.won?(r.dragon?11:3):0),gears=[];for(let i=0;i<n-r.hd;i++)if(Math.random()<.3)gears.push(addGear(0));for(let i=0;i<r.hd;i++){const q=Math.random();gears.push(addGear(q<.6?0:q<.9?1:2))}if(r.dragon)gears.push(addGear(2));m.runs++;m.crystal+=c;m.stone+=st;out.push(['crystal',c],['stone',st],['emblem',em]);if(gears.length)out.push(['gear',gears.length])}
- let tk=0;if(r.won){tk=1;if(r.ch==m.ch&&!m.done){tk+=5;if(m.ch<10){m.ch++;m.sel=m.ch}else m.done=1}}m.ticket+=tk;if(tk)out.push(['ticket',tk]);save();return out}
-return{get m(){return m},set m(v){m=norm({...fresh(),...v});save()},fresh,save,tick,T,cap,slots,stats,grow,troop,power,total,cost,canLv,levelUp,canBt,breakUp,canCon,conUp,fx,own,t2St,t2Up,emb,talSt,talUp,canTal,idle,claim,rates,poolS,draw,gearV,mergeTier,merge,canForge,forge,bagN,talState,learn,toggle,settle,addGear}})();
+  const st=(n-r.hd)*2+r.hd*5+n*(r.stone||0),c=n+(r.won?(r.dragon?11:3):0),gears=[];for(let i=0;i<n-r.hd;i++)if(Math.random()<.3)gears.push(addGear(0));for(let i=0;i<r.hd;i++){const q=Math.random();gears.push(addGear(q<.6?0:q<.9?1:2))}if(r.dragon)gears.push(addGear(2));const ir=(n-r.hd)*3+r.hd*6+(r.dragon?20:0);m.iron+=ir;m.runs++;m.crystal+=c;m.stone+=st;out.push(['crystal',c],['stone',st],['emblem',em],['iron',ir]);if(gears.length)out.push(['gear',gears.length])}
+ let tk=0,wk=0;if(r.won){tk=1;wk=1;if(r.ch==m.ch&&!m.done){tk+=5;wk+=3;if(m.ch<10){m.ch++;m.sel=m.ch}else m.done=1}}m.ticket+=tk;m.wt+=wk;if(tk)out.push(['ticket',tk],['wt',wk]);save();return out}
+return{wAttr,wfx,wUse,wList,wearer,equip,wCost,canWLv,wUp,canWpn,wS,wRates,drawW,get m(){return m},set m(v){m=norm({...fresh(),...v});save()},fresh,save,tick,T,cap,slots,stats,grow,troop,power,total,cost,canLv,levelUp,canBt,breakUp,canCon,conUp,fx,own,t2St,t2Up,emb,talSt,talUp,canTal,idle,claim,rates,poolS,draw,gearV,mergeTier,merge,canForge,forge,bagN,talState,learn,toggle,settle,addGear}})();
