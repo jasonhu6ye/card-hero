@@ -28,7 +28,7 @@ candy(c,q,r){S(c,'M-10,300L-10,220C40,190 90,226 130,206C180,184 220,214 250,200
 const star=(x,y,k)=>{let d='';for(let i=0;i<10;i++){const a=i*.628-1.57,q=i%2?k*.45:k;d+=(i?'L':'M')+(x+Math.cos(a)*q)+','+(y+Math.sin(a)*q)}return d+'Z'};
 // 飘在身前身后的小物件
 const BIT={
-qi:(c,f)=>{E(c,0,0,9,9,f,2);L(c,'M4,-3C0,-7 -6,-3 -4,2C-2,6 4,5 5,1','#ffffff',2)},
+qi:(c,f)=>{E(c,0,0,9,9,f,2);L(c,'M4,-3C0,-7 -6,-3 -4,2C-2,6 4,5 5,1','#aab6cc',2)},
 shell:(c,f)=>{S(c,'M-5,-11L5,-11L5,5L-5,5Z',f,2);S(c,'M-6,4L6,4L6,10L-6,10Z','#ffcf3f',2);L(c,'M-2,-8L-2,1','#ffffff90',1.6)},
 bolt:(c,f)=>S(c,'M3,-12L-7,2L-1,2L-4,13L8,-3L2,-3L6,-12Z',f,2),petal:(c,f)=>S(c,'M0,-9C9,-7 8,5 0,9C-7,4 -7,-6 0,-9Z',f,1.8),leaf:(c,f)=>{S(c,'M-10,0C-5,-9 5,-9 11,0C5,8 -5,8 -10,0Z',f,1.8);L(c,'M-7,0L7,0',INK,1.2)},
 feather:(c,f)=>{S(c,'M-12,3C-6,-8 6,-9 13,-3C6,7 -4,8 -12,3Z',f,1.8);L(c,'M-14,4L8,-2','#ffffff70',1.4)},bomb:(c,f)=>{E(c,0,2,8,8,f,2);L(c,'M3,-6C5,-12 9,-11 10,-13','#efe6d2',2);E(c,10,-13,3,3,'#ffcf3f',0);E(c,-3,-1,2,2,'#fff',0)},
@@ -54,7 +54,7 @@ const C={
 langren:['night',['#141a3a','#5a6fb8','#26305c','#1a2246','#3a4680'],'sun','#e4eaff','spark','#dfeaff','up','#f0b020','cold'],
 langren_w:['night',['#1a0f2a','#a83a4a','#321a3a','#220f26','#5a2a4a'],'claws','#ff6a5a','spark','#ffb0a0','up','#ffd020','roar'],
 kuangtu:['war',['#4a1a34','#ff9a4a','#8f3f34','#5f2830','#2b1a24'],'rays','#ffd070','shell','#e2432f','up','#d8701a','grin'],
-jiushen:['sky',['#3a3f9a','#f2a0b8','#ffffff','#dfe6ff','#ffcf3f'],'rays','#ffe9b0','qi','#7fe8ff','cast','#2f9ad0','grin'],
+jiushen:['sky',['#3a3f9a','#f2a0b8','#ffffff','#dfe6ff','#ffcf3f'],'rays','#ffe9b0','qi','#ffffff','cast','#2f9ad0','grin'],
 hanjiang:['peak',['#3a1220','#f0703a','#7a2f38','#4a1c28','#e2432f'],'slash','#ffb04a','fire','#ff8a1f','up','#c0301a','roar'],
 hongyue:['peak',['#2a3566','#8d7fd0','#4d5590','#3a3f70','#e2432f'],'flash','#ffe066','bolt','#ffe066','up','#d8902a','roar'],
 qinghe:['wood',['#8fe0c0','#eaffd8','#5fae5a','#3f8a4a','#7ccf5f'],'sun','#fff6c0','leaf','#b5ee7a','cast','#3f9a4a','smile'],
