@@ -54,7 +54,7 @@ const C={
 langren:['night',['#141a3a','#5a6fb8','#26305c','#1a2246','#3a4680'],'sun','#e4eaff','spark','#dfeaff','up','#f0b020','cold'],
 langren_w:['night',['#1a0f2a','#a83a4a','#321a3a','#220f26','#5a2a4a'],'claws','#ff6a5a','spark','#ffb0a0','up','#ffd020','roar'],
 kuangtu:['war',['#4a1a34','#ff9a4a','#8f3f34','#5f2830','#2b1a24'],'rays','#ffd070','shell','#e2432f','up','#d8701a','grin'],
-jiushen:['night',['#2a1440','#e0607a','#5a2a5c','#3a1a44','#ffb02e'],'wave','#ffb02e','qi','#7fe8ff','cast','#8a4ad0','grin'],
+jiushen:['sky',['#3a3f9a','#f2a0b8','#ffffff','#dfe6ff','#ffcf3f'],'rays','#ffe9b0','qi','#7fe8ff','cast','#2f9ad0','grin'],
 hanjiang:['peak',['#3a1220','#f0703a','#7a2f38','#4a1c28','#e2432f'],'slash','#ffb04a','fire','#ff8a1f','up','#c0301a','roar'],
 hongyue:['peak',['#2a3566','#8d7fd0','#4d5590','#3a3f70','#e2432f'],'flash','#ffe066','bolt','#ffe066','up','#d8902a','roar'],
 qinghe:['wood',['#8fe0c0','#eaffd8','#5fae5a','#3f8a4a','#7ccf5f'],'sun','#fff6c0','leaf','#b5ee7a','cast','#3f9a4a','smile'],
@@ -104,7 +104,7 @@ function head(c,id){const[hat,hc,hg,skin]=P[id],iris=C[id][7],mood=C[id][8],x=pa
  else{if(mood=='roar'){S(c,'M-.4,-20.4C2,-21.4 7,-21.4 9,-20.4C9,-16.4 6.4,-15.2 4.2,-15.2C2,-15.2 0,-16.4 -.4,-20.4Z','#7a1f24',1.6);L(c,'M1,-19.8L7.6,-19.8','#fff',1.5)}else if(mood=='grin'){S(c,'M-.6,-20.6C2,-19.6 7,-19.6 9,-20.8C8.4,-16.8 6,-16 4.2,-16C2,-16 0,-17 -.6,-20.6Z','#fff',1.6)}else if(mood=='smile'){S(c,'M1.4,-20C3.4,-19.4 5.4,-19.4 7.2,-20C6.8,-17.4 5.4,-16.8 4.3,-16.8C3,-16.8 1.8,-17.6 1.4,-20Z','#c0424a',1.3)}else L(c,'M1.6,-18.6L7,-18.8',INK,1.7);
   if(x.stache)S(c,'M4,-22C-1,-24 -6,-20 -9,-17C-3,-16.4 1,-17.6 4,-20C7,-17.6 12,-16.4 17,-17C14,-20.6 9,-24 4,-22Z',x.stache,1.8)}
  if(x.patch){L(c,'M-12,-30L13,-24.500',INK,2.4);S(c,'M-6.500,-30.500L2.400,-29C3,-24.500 .5,-21.500 -2.200,-21.500C-5.400,-22 -7,-26 -6.500,-30.500Z','#2b2228',2);L(c,'M-4,-28L-1,-27.400','#ffffff50',1.4)}
- if(x.stub)S(c,'M1,-15.500L7,-15.500L4.400,-8.500Z',P[id][1],1.8);if(x.blush){for(const k of[-1,1]){E(c,4+k*8.4,-21.4,3.2,2.1,'#ff4a3a70',0);L(c,`M${2.6+k*8.4},-20.600L${3.8+k*8.4},-22.400M${4.600+k*8.4},-20.600L${5.800+k*8.4},-22.400`,'#d83a30',.9)}E(c,5,-23,1.900,1.500,'#ff4a3a90',0)}
+ if(x.immortal)S(c,'M4,-36C5.500,-34 5.500,-33 4,-31C2.500,-33 2.500,-34 4,-36Z','#e2432f',0);if(x.stub)S(c,'M1,-15.500L7,-15.500L4.400,-8.500Z',P[id][1],1.8);if(x.blush){for(const k of[-1,1]){E(c,4+k*8.4,-21.4,3.2,2.1,'#ff4a3a70',0);L(c,`M${2.6+k*8.4},-20.600L${3.8+k*8.4},-22.400M${4.600+k*8.4},-20.600L${5.800+k*8.4},-22.400`,'#d83a30',.9)}E(c,5,-23,1.900,1.500,'#ff4a3a90',0)}
  if(x.scar)L(c,'M9.4,-24.4L13,-19.4','#b8543a',1.7);if(x.glasses)for(const k of[-1,1])E(c,4+k*5.6,-26.6,5,5,'#bff3ff40',1.8),L(c,`M${2+k*5.6},-28L${4+k*5.6},-30`,'#fff',1.3);
  T[hat](c,hc||skin,hg);
  if(/short|long|bun|twin|top|fin|horn|band|hood|candy/.test(hat)){L(c,'M-10,-33C-9,-38 -6,-41 -2,-42.6M-11.4,-28C-11.4,-31 -11,-33 -10,-35M8,-40C10.4,-38.6 12,-36 12.6,-33','#1d142055',1.2)}
@@ -118,7 +118,12 @@ const setup=id=>{const sh=P[id][6],big=sh=='b';return{b:big?17:sh=='r'?12.5:12,b
 // 后臂：普通垂手；cast 抬手托着法术；up 叉腰
 function backArm(c,id,pose,b,col,skin,tr){const h=pose=='cast'?[-b-9,-20]:pose=='up'?[-b-6,-8]:pose=='low'?[-b-7,-5]:[-b-3.6,-7.4],e=pose=='cast'?[-b-7,-10]:[-b-6,-14];L(c,`M${-b+3},-17Q${e[0]},${e[1]} ${h[0]},${h[1]}`,INK,9.5);L(c,`M${-b+3},-17Q${e[0]},${e[1]} ${h[0]},${h[1]}`,col,5.8);if(pose)E(c,(e[0]+h[0]*2)/3+.6,(e[1]+h[1]*2)/3+.6,3.7,3.3,tr,2);E(c,h[0],h[1],pose?4:3.5,pose?3.8:3.2,skin,2.2)}
 // 英雄全身：战斗模型和原画共用，大头小身，头直接坐在身体上
-function whole(c,id,pose){const[hat,,hg,skin,co,tr,sh]=P[id],x=parts(id),{b,big}=setup(id);if(x.cape){S(c,'M-10,-22C-24,-15 -23,-4 -28,1C-22,3 -17,-1 -12,2C-6,-1 2,2 8,0L12,-22Z',x.cape,3);L(c,'M-13,-16C-18,-10 -18,-4 -20,-1M-6,-14L-9,-1','#00000038',2)}
+// 仙人的背后：光环、垂到腰后的长发、绕身飘带；脚下祥云画在最前面
+function immortalBack(c){c.lineWidth=5.500;c.strokeStyle=INK;c.beginPath();c.arc(0,-34,27,0,7);c.stroke();c.lineWidth=2.400;c.strokeStyle='#ffe07a';c.stroke();for(let i=0;i<8;i++){const a=i*.785+.39;E(c,Math.cos(a)*27,-34+Math.sin(a)*27,2.300,2.300,'#fff3b8',1.500)}
+ const d='M-10,-17C-34,-26 -40,-6 -30,-2C-22,1 -20,-8 -27,-10';L(c,d,INK,8.500);L(c,d,'#8fe6ee',4.600);const e='M12,-17C30,-30 38,-16 33,-9C30,-3 36,2 42,-3';L(c,e,INK,8.500);L(c,e,'#8fe6ee',4.600);
+ S(c,'M-11,-36C-24,-28 -20,-16 -27,-5C-24,-6 -22,-5 -20,-3C-18,-6 -15,-7 -12,-3L14,-4C16,-7 18,-6 21,-3C22,-8 25,-8 27,-8C20,-16 23,-28 14,-36Z','#eba92e',3);L(c,'M-17,-22C-17,-15 -19,-11 -21,-8M18,-22C18,-16 19,-13 21,-10','#c98420',1.700)}
+function immortalFront(c){S(c,'M-27,4C-33,1 -29,-6 -23,-4C-21,-9 -13,-8 -12,-4C-8,-8 0,-7 1,-3C5,-7 13,-7 14,-3C20,-7 28,-3 25,2C24,6 18,6 15,5C8,8 -14,8 -27,4Z','#fff',2.600);L(c,'M-23,0C-20,-3 -16,-1 -17,1M4,1C7,-2 11,0 10,2','#9fd8ea',1.800)}
+function whole(c,id,pose){const[hat,,hg,skin,co,tr,sh]=P[id],x=parts(id),{b,big}=setup(id);if(x.immortal)immortalBack(c);if(x.cape){S(c,'M-10,-22C-24,-15 -23,-4 -28,1C-22,3 -17,-1 -12,2C-6,-1 2,2 8,0L12,-22Z',x.cape,3);L(c,'M-13,-16C-18,-10 -18,-4 -20,-1M-6,-14L-9,-1','#00000038',2)}
   const leg=sh=='a'?'#5b6478':'#5a463c';if(sh!='r')for(const k of[-6,7]){S(c,`M${k-4},-9L${k+4},-9L${k+4},-2L${k-4},-2Z`,leg,2.6);S(c,`M${k-5},0L${k-5},-5L${k+4},-5C${k+9},-4 ${k+9},0 ${k+7},0Z`,sh=='a'?tr:'#7a4a2f',2.6);L(c,`M${k-3},-3.6L${k+3},-3.6`,'#ffffff50',1.2)}
   else for(const k of[-5,6])E(c,k,-1,5,3,'#4a3a34',2.4);
   backArm(c,id,pose,b,sh=='a'?tr:co,skin,tr);
@@ -127,12 +132,12 @@ function whole(c,id,pose){const[hat,,hg,skin,co,tr,sh]=P[id],x=parts(id),{b,big}
   E(c,1,sh=='r'?-9.5:-8.6,2.9,2.7,'#ffcf3f',2);if(x.stars)for(const[p,q]of[[-8,-6],[8,-6],[-2,-4]])E(c,p,q,1.3,1.3,'#ffe9a0',0);if(x.beads)for(let i=0;i<7;i++)E(c,-9+i*3.3,-19+Math.sin(i/6*3.14)*6,2,2,'#6b2f1f',1.2);
   if(sh=='a'||hat=='helm'||hat=='warlord')for(const k of[-1,1])S(c,`M${k*(b-5)},-20C${k*(b-1)},-26 ${k*(b+7)},-23 ${k*(b+6)},-15C${k*(b+2)},-13 ${k*(b-2)},-14 ${k*(b-5)},-20Z`,sh=='a'?tr:'#8d95a3',2.4),L(c,`M${k*(b+1)},-21L${k*(b+4)},-18`,'#ffffffa0',1.6);
   if(x.bando){L(c,'M-9,-19L10,-9',INK,7);L(c,'M-9,-19L10,-9','#6b4428',4.4);for(const k of[0,1,2,3])E(c,-6.5+k*4.6,-17.6+k*2.4,1.7,2.3,k%2?'#ffcf3f':'#e2432f',1.2)}if(x.scarf)S(c,'M-11,-19C-5,-15 8,-15 13,-20L11,-13L3,-5L-6,-12Z','#e2432f',2.2),L(c,'M-3,-13L2,-10L7,-14','#ff9a8a',1.4);
-    c.save();c.translate(0,-3.5);c.scale(1.04,1.04);if(pose)c.rotate(pose=='up'?.05:-.03);head(c,id);c.restore()}
+    c.save();c.translate(0,-3.5);c.scale(1.04,1.04);if(pose)c.rotate(pose=='up'?.05:-.03);head(c,id);c.restore();if(x.immortal)immortalFront(c)}
 function figure(c,id){if(id=='langren_w'){c.save();c.translate(104,306);c.scale(3.5,3.5);c.rotate(-.06);beast(c,1);c.save();c.translate(26,-13);c.rotate(.85);c.scale(1.2,1.2);claw(c);c.restore();return c.restore()}const[,,,skin,co,tr,sh,wp]=P[id],[,,,,,bc,pose]=C[id],{b,big}=setup(id),col=sh=='a'?tr:co;
  c.save();c.translate((pose=='up'?98:pose=='low'?98:112)-(big?6:0),304);c.scale(big?3.35:3.6,big?3.35:3.6);c.rotate(pose=='up'?-.05:pose=='low'?.05:0);whole(c,id,pose);
  if(pose=='cast'){const X=-b-9,Y=-31,g=c.createRadialGradient(X,Y,1,X,Y,10);g.addColorStop(0,'#fff');g.addColorStop(.4,bc.slice(0,7)+'c0');g.addColorStop(1,bc.slice(0,7)+'00');c.fillStyle=g;c.fillRect(X-10,Y-10,20,20);c.save();c.translate(X,Y);c.scale(.5,.5);BIT[C[id][4]](c,bc);c.restore()}
- const H=wp=='jug'?[b+11,-7]:wp=='gun'?[b+9,-17]:wp=='dao'?[b+11,-20]:pose=='up'?[b+8,-24]:pose=='low'?[b+4,-10]:[b+5,-12],q=pose=='up'?[b+11,-13]:[b+5,-16],rot=wp=='jug'?.3:wp=='gun'?-.7:wp=='dao'?.36:wp=='moon'?.42:pose=='up'?.12:pose=='low'?.3:.14;
- c.save();c.translate(...H);c.rotate(rot);c.scale(.92,.92);W[wp](c);c.restore();
+ const H=wp=='jug'?[b+10,-7]:wp=='gun'?[b+9,-17]:wp=='dao'?[b+11,-20]:pose=='up'?[b+8,-24]:pose=='low'?[b+4,-10]:[b+5,-12],q=pose=='up'?[b+11,-13]:[b+5,-16],rot=wp=='jug'?.3:wp=='gun'?-.7:wp=='dao'?.36:wp=='moon'?.42:pose=='up'?.12:pose=='low'?.3:.14;
+ c.save();c.translate(...H);c.rotate(rot);wp=='jug'?c.scale(.86,.86):c.scale(.92,.92);W[wp](c);c.restore();
  const a=`M${b-3},-16Q${q[0]},${q[1]} ${H[0]},${H[1]}`;L(c,a,INK,10);L(c,a,col,6.2);L(c,`M${b-2},-17Q${q[0]-1},${q[1]-1} ${H[0]-1},${H[1]+2}`,'#ffffff40',1.5);E(c,(q[0]+H[0]*2)/3,(q[1]+H[1]*2)/3,3.9,3.5,tr,2);
  c.translate(...H);c.rotate(rot);S(c,'M-5,-4C-5,-6.6 5,-6.6 5,-3.4L5,2.4C4.6,5.4 -4.4,5.4 -5,2.4Z',skin,2.2);L(c,'M-1,-2.4L4,-2.4M-1,.6L4,.6',INK,1.1);c.restore()}
 // 战斗模型
