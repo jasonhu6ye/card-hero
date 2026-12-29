@@ -64,6 +64,7 @@ huonan:['cave',['#2a0c14','#ff7a2a','#6a2630','#38141e','#ff9a3a'],'sun','#ffb23
 mengyan:['night',['#0e0a26','#4a3fa8','#1f1a48','#151035','#7ff5e6'],'smoke','#7a6af0','soul','#7ff5e6','up','#7ff5e6','cold'],
 chongzi:['cave',['#160b30','#8a44c8','#33205a','#1f1238','#ff5ac0'],'smoke','#b45aff','tooth','#fff3dc','up','#d8ff5a','roar'],
 zhenyu:['gate',['#1b1230','#7a4fb0','#3d3656','#241c3a','#58306e'],'rays','#b98aff','link','#c3ccda','up','#6a3fa0','cold'],
+fushen:['sky',['#2f5fb8','#ffe6a0','#fff6da','#ffe9b0','#ffcf3f'],'sun','#ffe27a','spark','#fff3b0','up','#2f8fe8','smile'],
 hanjiang:['peak',['#3a1220','#f0703a','#7a2f38','#4a1c28','#e2432f'],'slash','#ffb04a','fire','#ff8a1f','up','#c0301a','roar'],
 shuangzhang:['snow',['#5f8fc4','#e8f6ff','#7fa8cf','#5a86b4','#ffffff'],'rays','#dff6ff','snow','#ffffff','up','#3f86c0','cold'],
 chixiao:['war',['#7a2a1a','#ffc06a','#a8542f','#7a3a26','#d8322a'],'sun','#ffd890','spark','#ffe0a0','up','#a8501a','roar'],
@@ -149,10 +150,10 @@ function whole(c,id,pose){const[hat,,hg,skin,co,tr,sh]=P[id],x=parts(id),{b,big}
   if(sh=='a'||hat=='helm'||hat=='warlord')for(const k of[-1,1])S(c,`M${k*(b-5)},-20C${k*(b-1)},-26 ${k*(b+7)},-23 ${k*(b+6)},-15C${k*(b+2)},-13 ${k*(b-2)},-14 ${k*(b-5)},-20Z`,sh=='a'?tr:'#8d95a3',2.4),L(c,`M${k*(b+1)},-21L${k*(b+4)},-18`,'#ffffffa0',1.6);
   if(x.bando){L(c,'M-9,-19L10,-9',INK,7);L(c,'M-9,-19L10,-9','#6b4428',4.4);for(const k of[0,1,2,3])E(c,-6.5+k*4.6,-17.6+k*2.4,1.7,2.3,k%2?'#ffcf3f':'#e2432f',1.2)}if(x.scarf)S(c,'M-11,-19C-5,-15 8,-15 13,-20L11,-13L3,-5L-6,-12Z','#e2432f',2.2),L(c,'M-3,-13L2,-10L7,-14','#ff9a8a',1.4);
     c.save();c.translate(0,-3.5);c.scale(1.04,1.04);if(pose)c.rotate(pose=='up'?.05:-.03);head(c,id);c.restore();if(x.immortal)immortalFront(c)}
-function figure(c,id){if(id=='huonan'){c.save();c.translate(94,300);c.scale(3.35,3.35);c.rotate(-.03);blaze(c,1);c.save();c.translate(21,-18);c.scale(1.1,1.1);palmFire(c);c.restore();return c.restore()}if(id=='mengyan'){c.save();c.translate(112,296);c.scale(3.4,3.4);c.rotate(-.04);wraith(c,1);c.save();c.translate(23,-20);c.rotate(.12);c.scale(1.05,1.05);scythe(c);c.restore();return c.restore()}if(id=='chongzi'){c.save();c.translate(108,300);c.scale(3.35,3.35);worm(c,1);c.save();c.translate(20,-17);c.rotate(-.25);c.scale(1.15,1.15);hookArm(c);c.restore();return c.restore()}if(id=='langren_w'){c.save();c.translate(104,306);c.scale(3.5,3.5);c.rotate(-.06);beast(c,1);c.save();c.translate(26,-13);c.rotate(.85);c.scale(1.2,1.2);claw(c);c.restore();return c.restore()}const[,,,skin,co,tr,sh,wp]=P[id],[,,,,,bc,pose]=C[id],{b,big}=setup(id),col=sh=='a'?tr:co;
+function figure(c,id){if(id=='fushen'){c.save();c.translate(104,306);c.scale(3.05,3.05);c.rotate(-.03);axegod(c,1,0,c=>{c.save();c.translate(27,-17);c.rotate(.3);W.greataxe(c);c.restore()});c.save();c.translate(27,-22);c.rotate(.3);godAxe(c,1);c.restore();return c.restore()}if(id=='huonan'){c.save();c.translate(94,300);c.scale(3.35,3.35);c.rotate(-.03);blaze(c,1);c.save();c.translate(21,-18);c.scale(1.1,1.1);palmFire(c);c.restore();return c.restore()}if(id=='mengyan'){c.save();c.translate(112,296);c.scale(3.4,3.4);c.rotate(-.04);wraith(c,1);c.save();c.translate(23,-20);c.rotate(.12);c.scale(1.05,1.05);scythe(c);c.restore();return c.restore()}if(id=='chongzi'){c.save();c.translate(108,300);c.scale(3.35,3.35);worm(c,1);c.save();c.translate(20,-17);c.rotate(-.25);c.scale(1.15,1.15);hookArm(c);c.restore();return c.restore()}if(id=='langren_w'){c.save();c.translate(104,306);c.scale(3.5,3.5);c.rotate(-.06);beast(c,1);c.save();c.translate(26,-13);c.rotate(.85);c.scale(1.2,1.2);claw(c);c.restore();return c.restore()}const[,,,skin,co,tr,sh,wp]=P[id],[,,,,,bc,pose]=C[id],{b,big}=setup(id),col=sh=='a'?tr:co;
  c.save();c.translate((pose=='up'?98:pose=='low'?98:112)-(big?6:0),304);c.scale(big?3.35:3.6,big?3.35:3.6);c.rotate(pose=='up'?-.05:pose=='low'?.05:0);whole(c,id,pose);
  if(pose=='cast'){const X=-b-9,Y=-31,g=c.createRadialGradient(X,Y,1,X,Y,10);g.addColorStop(0,'#fff');g.addColorStop(.4,bc.slice(0,7)+'c0');g.addColorStop(1,bc.slice(0,7)+'00');c.fillStyle=g;c.fillRect(X-10,Y-10,20,20);c.save();c.translate(X,Y);c.scale(.5,.5);BIT[C[id][4]](c,bc);c.restore()}
- const H=wp=='jug'?[b+10,-7]:wp=='gun'?[b+9,-17]:wp=='dao'?[b+11,-20]:pose=='up'?[b+8,-24]:pose=='low'?[b+4,-10]:[b+5,-12],q=pose=='up'?[b+11,-13]:[b+5,-16],rot=wp=='jug'?.3:wp=='gun'?-.7:wp=='dao'?.36:wp=='moon'?.42:pose=='up'?.12:pose=='low'?.3:.14;
+ const H=wp=='jug'?[b+10,-7]:wp=='gun'?[b+9,-17]:/dao|greataxe/.test(wp)?[b+11,-20]:pose=='up'?[b+8,-24]:pose=='low'?[b+4,-10]:[b+5,-12],q=pose=='up'?[b+11,-13]:[b+5,-16],rot=wp=='jug'?.3:wp=='gun'?-.7:/dao|greataxe/.test(wp)?.36:wp=='moon'?.42:pose=='up'?.12:pose=='low'?.3:.14;
  c.save();c.translate(...H);c.rotate(rot);wp=='jug'?c.scale(.86,.86):c.scale(.92,.92);W[wp](c);c.restore();
  const a=`M${b-3},-16Q${q[0]},${q[1]} ${H[0]},${H[1]}`;L(c,a,INK,10);L(c,a,col,6.2);L(c,`M${b-2},-17Q${q[0]-1},${q[1]-1} ${H[0]-1},${H[1]+2}`,'#ffffff40',1.5);E(c,(q[0]+H[0]*2)/3,(q[1]+H[1]*2)/3,3.9,3.5,tr,2);
  c.translate(...H);c.rotate(rot);S(c,'M-5,-4C-5,-6.6 5,-6.6 5,-3.4L5,2.4C4.6,5.4 -4.4,5.4 -5,2.4Z',skin,2.2);L(c,'M-1,-2.4L4,-2.4M-1,.6L4,.6',INK,1.1);c.restore()}
@@ -217,9 +218,52 @@ function blaze(c,big){for(const k of[-8,9]){S(c,`M${k-4.4},-10L${k+4.4},-10L${k+
 // 前手：摊开手掌，掌心搓出一团火苗
 const palmFire=c=>{ball(c,13,-12,1.08);for(const[x,y,r]of[[3,-23,1.3],[23,-22,1.6],[19,-31,1.1]])E(c,x,y,r,r,F3,1.2);L(c,'M-9,-1Q0,8 9,0',INK,10);L(c,'M-9,-1Q0,8 9,0',CH,5.8);S(c,'M0,1.500L6,6L3.500,9.500L-3,5Z','#d9982f',2);S(c,'M4,-1C2,-6 5,-8 7,-4.500L16,-4.500C18,-8.500 22,-6 20,-1.500C18,4.500 7,5.500 4,-1Z',CH,2.4);L(c,'M10,-1.500L10,1.500M14,-1.500L14,1.500',INK,1.1);L(c,'M7,-3.400L17,-3.400','#ffb03a',1.6)};
 Art.A.huonan={fine:1,glow:GRADE.S.l,hx:20,hy:-17,rest:0,b(c){Art.lw(.8);blaze(c);Art.lw(1)},w(c){Art.lw(.85);palmFire(c);Art.lw(1)}};
+// 爆气：头发全部向上炸开
+function godHair(c){S(c,'M-15,-31C-23,-33 -27,-41 -33,-43C-27,-45 -26,-48 -30,-56C-23,-54 -21,-57 -23,-68C-15,-62 -11,-65 -11,-79C-4,-71 0,-74 3,-88C8,-74 12,-72 19,-79C18,-66 22,-63 30,-68C27,-57 29,-54 37,-55C31,-48 31,-45 37,-42C30,-41 27,-34 20,-31C21,-39 18,-43 14,-45L9,-41L5,-47L0,-41L-4,-46C-10,-44 -14,-38 -15,-31Z','#ffdf5a',2.8);S(c,'M-15,-37C-22,-40 -21,-47 -24,-51C-17,-50 -15,-54 -16,-61C-9,-57 -6,-60 -5,-69C0,-62 2,-64 4,-75C7,-63 11,-62 15,-68C15,-58 19,-56 25,-60C22,-52 24,-49 29,-48C24,-44 23,-39 20,-37C20,-42 16,-47 13,-48L9,-44L5,-50L0,-44L-4,-49C-10,-47 -14,-42 -15,-37Z','#fff6b8',0);L(c,'M-20,-45L-14,-46M-12,-59L-8,-52M3,-72L4,-58M16,-63L13,-54M27,-51L20,-48',HA,1.8)}
+// 斧神：金发男神。背后日轮，金甲白袍蓝披风，桂冠金发
+const HA='#ffcf45',HD='#dd9428',HL='#fff0a0',SK='#f6cba2',SD2='#d9976c',AU='#ffd24a',AD='#c98a1c',BL='#2f5fc8',BD='#1f3f8f';
+function axegod(c,big,g,mid){
+ // 日轮
+ c.save();c.translate(2,-44);for(let i=0;i<16;i++){c.save();c.rotate(i*.3927);S(c,i%2?'M-2.6,-30L0,-37L2.6,-30Z':'M-4,-30L0,-45L4,-30Z',i%2?'#fff0a0':AU,1.9);c.restore()}c.lineWidth=7;c.strokeStyle=INK;c.beginPath();c.arc(0,0,29,0,7);c.stroke();c.lineWidth=3.8;c.strokeStyle='#ffe27a';c.stroke();c.lineWidth=1.2;c.strokeStyle='#fff';c.beginPath();c.arc(0,0,29.5,3.4,5);c.stroke();c.restore();
+ // 披风
+ c.save();c.translate(0,-5);S(c,'M-12,-25C-27,-20 -27,-10 -37,-4C-32,0 -28,-1 -25,3C-19,-1 -14,4 -8,1L12,1C17,3 22,1 25,-1C21,-8 21,-17 14,-25Z',BL,3);S(c,'M-37,-4C-32,0 -28,-1 -25,3C-19,-1 -14,4 -8,1L-8,-3C-14,0 -19,-5 -25,-1C-28,-5 -31,-4 -34,-7Z',AU,1.8);L(c,'M-17,-19C-23,-13 -23,-8 -28,-5M-13,-14C-16,-9 -16,-5 -18,-3M19,-15L21,-5',BD,1.9);if(mid)mid(c);
+ // 披在背后的长发
+ S(c,'M-15,-52C-27,-44 -21,-33 -29,-25C-25,-24 -24,-22 -27,-17C-21,-17 -18,-20 -14,-16L17,-17C21,-19 24,-17 28,-19C24,-23 27,-26 29,-28C22,-33 26,-45 18,-52Z',HD,2.8);L(c,'M-19,-40C-18,-32 -22,-28 -24,-23M22,-40C22,-33 24,-29 25,-26',HA,2.2);
+ c.restore();
+ // 腿：白袍裙摆、金护胫、凉鞋
+ for(const k of[-6.5,8]){S(c,`M${k-4.2},-9L${k+4.2},-9L${k+3.8},-2L${k-3.8},-2Z`,SK,2.4);S(c,`M${k-4.6},-6.6L${k+4.6},-6.6L${k+4.2},-1.6L${k-4.2},-1.6Z`,AU,2.2);L(c,`M${k},-6L${k},-2.4`,'#fff3b8',1.4);S(c,`M${k-5},.6L${k-5},-2.4L${k+4},-2.4C${k+8.6},-1.8 ${k+8.6},.6 ${k+7},.6Z`,'#8a5236',2.2)}
+ c.save();c.translate(0,-5);
+ // 后手：叉腰握拳，金护腕
+ const h=big?[-22,-10]:[-21,-8.5];L(c,`M-13,-20Q-25,-18 ${h[0]},${h[1]}`,INK,10.4);L(c,`M-13,-20Q-25,-18 ${h[0]},${h[1]}`,SK,6.4);L(c,'M-20,-18.6L-22.4,-14.6',SD2,1.4);S(c,`M${h[0]-5},${h[1]-6}L${h[0]+3.6},${h[1]-6.6}L${h[0]+4},${h[1]-1.6}L${h[0]-4.4},${h[1]-1.2}Z`,AU,2.2);E(c,h[0]-.4,h[1]-4,1.3,1.3,'#58c8ff',.8);E(c,h[0]+.4,h[1]+1.6,4.1,3.7,SK,2.2);L(c,`M${h[0]-1.6},${h[1]+3}L${h[0]-1.4},${h[1]+.6}M${h[0]+1.4},${h[1]+3.2}L${h[0]+1.4},${h[1]+.8}`,SD2,1);
+ // 战裙和胸甲
+ for(const[k,f]of[[-12,'#fff'],[14,'#fff'],[-6,'#e9eef8'],[8,'#e9eef8'],[1,BL]])S(c,`M${k-4.4},-10L${k+4.4},-10L${k+4.8},-3.4L${k},-1.4L${k-4.8},-3.4Z`,f,2),S(c,`M${k-4.8},-4.6L${k+4.8},-4.6L${k+4.8},-3.2L${k},-1.2L${k-4.800},-3.2Z`,AU,0);
+ S(c,'M-16,-9C-19,-26 21,-26 18,-9C8,-6 -6,-6 -16,-9Z',AU,2.8);S(c,'M9,-22C17,-20 18,-14 17,-9.500L10,-8.200C14,-13 13,-18 9,-22Z',AD,0);L(c,'M-11,-15.500C-7,-11.500 -1,-12 1,-15C3,-12 9,-11.500 13,-15.500M1,-15L1,-10.500',AD,1.8);L(c,'M-12,-19C-9,-21 -7,-21.500 -5,-21.500','#fff8d0',2);
+ S(c,'M-13,-22L-6,-23L13,-11.500L9,-8.800Z','#fff',2.2);L(c,'M-8,-20.500L9,-10.400','#c4cde0',1.3);
+ S(c,'M-16.600,-11L18.600,-11L18,-7.200L-16,-7.200Z','#7a4a30',2.2);S(c,'M-4.600,-12.600L6.600,-12.600L7.600,-9L1,-4.600L-5.600,-9Z',AU,2);E(c,1,-9.200,2.400,2.400,'#58c8ff',1.3);E(c,.3,-10,.7,.7,'#fff',0);
+ // 肩甲：狮鬃样的三层金片
+ for(const k of[-1,1]){c.save();c.translate(1+k*17,-19);c.scale(k,1);S(c,'M-6,-5C0,-11 11,-8 11,3L6,1L4,6L0,2L-4,5Z',AU,2.4);S(c,'M-6,-5C-1,-9 7,-7 8,0L4,-1.600L2,2L-2,-1Z','#ffe990',1.5);E(c,0,-4,1.800,1.800,'#58c8ff',1.200);c.restore()}
+ c.save();c.translate(0,big?-1:0);
+ // 脸
+ E(c,-13,-35,3.400,4,SK,2.2);S(c,'M-14,-40C-14,-57 19,-57 19,-40C19,-31 14.500,-25 10,-22.200C7,-20.600 1,-20.600 -2,-22.200C-9,-25 -14,-31 -14,-40Z',SK,2.6);S(c,'M-13.500,-38C-13,-30 -7,-23.500 -1,-22C2,-21.200 6,-21.200 8,-21.800C0,-24 -8,-30 -9.500,-41Z',SD2+'70',0);
+ for(const k of[-1,1]){const x=4.200+k*6.600,y=-35.500;c.save();c.beginPath();c.ellipse(x,y,4,4.300,0,0,7);c.fillStyle='#fff';c.fill();c.clip();E(c,x+.6,y+.3,3,3.900,'#1f6fd0',0);E(c,x+.6,y+1.500,2.200,2.200,'#6fd0ff',0);E(c,x+.600,y-.200,1.500,2,INK,0);c.restore();L(c,`M${x-4.400},${y-1.800}C${x-2.400},${y-5.400} ${x+2.400},${y-5.400} ${x+4.400},${y-1.800}`,INK,2.300);L(c,`M${x-2.500},${y+4.500}L${x+2.500},${y+4.500}`,SD2,1.200);E(c,x-.600,y-1.800,1.300,1.500,'#fff',0);S(c,`M${x-k*4},${y-5.200}L${x+k*4.800},${y-8.400}L${x+k*5.400},${y-6.600}L${x-k*3.400},${y-3.400}Z`,HD,1.300)}
+ L(c,'M5,-32.500L6.600,-29.600L4.400,-29',SD2,1.600);S(c,'M-.5,-26.600C3,-25.200 8,-25.400 11,-27.800C10.200,-23.600 2,-22.800 -.5,-26.600Z','#8a2a2a',1.500);S(c,'M1,-26C4,-25.200 8,-25.500 10,-26.800C9,-24.800 3,-24.600 1,-26Z','#fff',0);E(c,-6.500,-29.500,2.400,1.300,'#ff7a5a50',0);E(c,14.500,-29.800,1.900,1.300,'#ff7a5a50',0);
+ if(g){for(const k of[-1,1]){const x=4.2+k*6.6;E(c,x,-35.5,3.6,3.8,'#bff0ff',0);E(c,x,-35.5,2,2.2,'#fff',0);L(c,`M${x+k*3},-37L${x+k*11},-42`,'#8fe4ff',2)}godHair(c)}else{
+ // 前发：中分、两侧垂到胸前的大波浪
+ S(c,'M4,-57C-9,-64 -23,-55 -20,-41C-19,-35 -24,-32 -22,-26C-20,-27 -18,-26 -20,-19C-13,-20 -9,-25 -12,-31C-13,-35 -9,-37 -8,-42C-3,-43 2,-47 4,-52C7,-46 12,-43 15,-42C15,-37 19,-35 18,-30C17,-25 20,-21 26,-20C24,-25 26,-27 27,-28C25,-32 22,-35 23,-41C26,-55 14,-64 4,-57Z',HA,2.700);
+ S(c,'M-19,-41C-18,-35 -22,-32 -21,-28C-19,-28 -17,-27 -18,-21C-14,-22 -12,-26 -14,-31C-15,-35 -14,-38 -15,-43Z',HD,0);S(c,'M22,-41C21,-35 23,-32 25,-28.500C23,-27 23,-25 24,-21.500C20,-23 19,-26 20,-30C20,-34 18,-37 19,-42Z',HD,0);
+ L(c,'M0,-56C-8,-58 -15,-53 -16,-45M3,-53C-1,-50 -6,-47 -10,-46M9,-56C15,-56 19,-51 20,-45M6,-52C9,-48 13,-46 16,-45',HD,1.600);L(c,'M-6,-57C-11,-56 -14,-52 -15,-49M12,-56.500C15,-55 17,-52 18,-50',HL,2.400);S(c,'M2,-58C1,-65 -6,-65 -9,-62C-5,-62 -4,-60 -4,-57ZM5,-58C5,-67 13,-67 16,-63C12,-63 11,-60 10,-57Z',HA,2.200);
+ }
+ // 金桂冠
+ for(const k of[-1,1])for(let i=0;i<5;i++){const a=.32+i*.36,x=3.500+k*Math.sin(a)*20.500,y=-36-Math.cos(a)*18.500;c.save();c.translate(x,y);c.rotate(k*(a+.55));S(c,'M0,4C-4.200,0 -3.200,-5.500 0,-8.500C3.200,-5.500 4.200,0 0,4Z',i%2?'#ffe27a':'#ffbf2a',1.700);L(c,'M0,2.500L0,-5','#fff6c8',.900);c.restore()}
+ S(c,'M3.500,-62.500L8.500,-55.500L3.500,-48.500L-1.500,-55.500Z',AU,2.200);S(c,'M3.500,-59.500L6.300,-55.500L3.500,-51.500L.700,-55.500Z','#58c8ff',1.200);E(c,2.700,-56.800,.900,1.100,'#fff',0);
+ if(!g)L(c,'M-14.500,-31L-14.500,-27',INK,2.200);S(c,'M-14.500,-28L-12.500,-24.500L-14.500,-21.500L-16.500,-24.500Z','#58c8ff',1.300);c.restore();c.restore()}
+// 前臂：光膀子、金护腕，握着双刃巨斧
+const godAxe=(c,no)=>{no||(c.save(),c.scale(.8,.8),W.greataxe(c),c.restore());L(c,'M-12,-5Q-7,2 -1,1',INK,11);L(c,'M-12,-5Q-7,2 -1,1',SK,7);S(c,'M-10,-4.500L-4,-3L-5,4.500L-10.500,2Z',AU,2.100);E(c,-7.300,0,1.300,1.300,'#58c8ff',.900);S(c,'M-5.400,-4.400C-5.400,-7 5.400,-7 5.400,-3.600L5.400,2.600C5,5.800 -4.800,5.800 -5.400,2.600Z',SK,2.200);L(c,'M-1,-2.600L4.400,-2.600M-1,.600L4.400,.600',SD2,1.300)};
 Art.A.langren_w={fine:1,glow:GRADE.S.l,hx:22,hy:-14,rest:.75,b(c){Art.lw(.8);beast(c);Art.lw(1)},w(c){Art.lw(.85);claw(c);Art.lw(1)}};
-for(const id of Object.keys(P)){const[,,,skin,co,tr,sh]=P[id],a=Art.A[id],w0=a.w,{big}=setup(id);a.fine=1;a.glow=GRADE[HERO[id].g].l;a.hx=big?19:15.5;if(P[id][7]=='dao')a.hx=23,a.rest=.42;a.hy=-13;if(P[id][7]=='jug')a.hx=21,a.hy=-6,a.rest=.32;a.b=c=>{Art.lw(.8);whole(c,id);Art.lw(1)};
+for(const id of Object.keys(P)){const[,,,skin,co,tr,sh]=P[id],a=Art.A[id],w0=a.w,{big}=setup(id);a.fine=1;a.glow=GRADE[HERO[id].g].l;a.hx=big?19:15.5;if(/dao|greataxe/.test(P[id][7]))a.hx=23,a.rest=.42;a.hy=-13;if(P[id][7]=='jug')a.hx=21,a.hy=-6,a.rest=.32;a.b=c=>{Art.lw(.8);whole(c,id);Art.lw(1)};
  a.w=c=>{Art.lw(.85);w0(c);L(c,'M-9,-3Q-5,1 -1,1',INK,9);L(c,'M-9,-3Q-5,1 -1,1',sh=='a'?tr:co,5.2);S(c,'M-5,-4C-5,-6.6 5,-6.6 5,-3.4L5,2.4C4.6,5.4 -4.4,5.4 -5,2.4Z',skin,2.2);L(c,'M-1,-2.4L4,-2.4M-1,.6L4,.6',INK,1.1);Art.lw(1)}}
+Object.assign(Art.A.fushen,{back:1,hx:27,hy:-19,rest:.62,b(c){Art.lw(.75);axegod(c);Art.lw(1)},w(c){Art.lw(.8);godAxe(c);Art.lw(1)}});
+Art.A.fushen_g={...Art.A.fushen,glow:'#fff3a0',b(c){Art.lw(.75);axegod(c,0,1);Art.lw(1)}};
 const memo={};
 function paint(id){const cv=document.createElement('canvas'),Q=2;cv.width=w*Q;cv.height=h*Q;const c=cv.getContext('2d'),[sc,q,au,ac,bit,bc]=C[id],r=rnd(id.length*31+id.charCodeAt(1)*7+id.charCodeAt(2));Art.lw(.8);c.scale(Q,Q);
  c.fillStyle=Gr(c,0,0,0,250,q[0],q[1]);c.fillRect(0,0,w,h);BG[sc](c,q,r);c.fillStyle=Gr(c,0,120,0,h,q[0]+'00',q[0]+'d0');c.fillRect(0,0,w,h);
