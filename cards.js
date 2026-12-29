@@ -28,6 +28,7 @@ candy(c,q,r){S(c,'M-10,300L-10,220C40,190 90,226 130,206C180,184 220,214 250,200
 const star=(x,y,k)=>{let d='';for(let i=0;i<10;i++){const a=i*.628-1.57,q=i%2?k*.45:k;d+=(i?'L':'M')+(x+Math.cos(a)*q)+','+(y+Math.sin(a)*q)}return d+'Z'};
 // 飘在身前身后的小物件
 const BIT={
+gear:(c,f)=>{let d='';for(let i=0;i<32;i++){const a=i*.19635,q=i%4<2?10:7.6;d+=(i?'L':'M')+Math.cos(a)*q+','+Math.sin(a)*q}S(c,d+'Z',f,2);E(c,0,0,3.200,3.200,'#7a4a2a',1.600)},
 qi:(c,f)=>{E(c,0,0,9,9,f,2);L(c,'M4,-3C0,-7 -6,-3 -4,2C-2,6 4,5 5,1','#aab6cc',2)},
 shell:(c,f)=>{S(c,'M-5,-11L5,-11L5,5L-5,5Z',f,2);S(c,'M-6,4L6,4L6,10L-6,10Z','#ffcf3f',2);L(c,'M-2,-8L-2,1','#ffffff90',1.6)},
 bolt:(c,f)=>S(c,'M3,-12L-7,2L-1,2L-4,13L8,-3L2,-3L6,-12Z',f,2),petal:(c,f)=>S(c,'M0,-9C9,-7 8,5 0,9C-7,4 -7,-6 0,-9Z',f,1.8),leaf:(c,f)=>{S(c,'M-10,0C-5,-9 5,-9 11,0C5,8 -5,8 -10,0Z',f,1.8);L(c,'M-7,0L7,0',INK,1.2)},
@@ -54,6 +55,7 @@ const C={
 langren:['night',['#141a3a','#5a6fb8','#26305c','#1a2246','#3a4680'],'sun','#e4eaff','spark','#dfeaff','up','#f0b020','cold'],
 langren_w:['night',['#1a0f2a','#a83a4a','#321a3a','#220f26','#5a2a4a'],'claws','#ff6a5a','spark','#ffb0a0','up','#ffd020','roar'],
 kuangtu:['war',['#4a1a34','#ff9a4a','#8f3f34','#5f2830','#2b1a24'],'rays','#ffd070','shell','#e2432f','up','#d8701a','grin'],
+faming:['shop',['#2f3f6a','#ff9e5a','#6a5a8a','#3a2f58','#ffcf3f'],'rays','#ffd890','gear','#ffcf3f','up','#2f8f7a','grin'],
 jiushen:['sky',['#3a3f9a','#f2a0b8','#ffffff','#dfe6ff','#ffcf3f'],'rays','#ffe9b0','qi','#ffffff','cast','#2f9ad0','grin'],
 hanjiang:['peak',['#3a1220','#f0703a','#7a2f38','#4a1c28','#e2432f'],'slash','#ffb04a','fire','#ff8a1f','up','#c0301a','roar'],
 hongyue:['peak',['#2a3566','#8d7fd0','#4d5590','#3a3f70','#e2432f'],'flash','#ffe066','bolt','#ffe066','up','#d8902a','roar'],
@@ -122,8 +124,9 @@ function backArm(c,id,pose,b,col,skin,tr){const h=pose=='cast'?[-b-9,-20]:pose==
 function immortalBack(c){c.lineWidth=5.500;c.strokeStyle=INK;c.beginPath();c.arc(0,-34,27,0,7);c.stroke();c.lineWidth=2.400;c.strokeStyle='#ffe07a';c.stroke();for(let i=0;i<8;i++){const a=i*.785+.39;E(c,Math.cos(a)*27,-34+Math.sin(a)*27,2.300,2.300,'#fff3b8',1.500)}
  const d='M-10,-17C-34,-26 -40,-6 -30,-2C-22,1 -20,-8 -27,-10';L(c,d,INK,8.500);L(c,d,'#8fe6ee',4.600);const e='M12,-17C30,-30 38,-16 33,-9C30,-3 36,2 42,-3';L(c,e,INK,8.500);L(c,e,'#8fe6ee',4.600);
  S(c,'M-11,-36C-24,-28 -20,-16 -27,-5C-24,-6 -22,-5 -20,-3C-18,-6 -15,-7 -12,-3L14,-4C16,-7 18,-6 21,-3C22,-8 25,-8 27,-8C20,-16 23,-28 14,-36Z','#eba92e',3);L(c,'M-17,-22C-17,-15 -19,-11 -21,-8M18,-22C18,-16 19,-13 21,-10','#c98420',1.700)}
+function gadgetPack(c){const g=(x,y,r,f)=>{let d='';for(let i=0;i<32;i++){const a=i*.19635,q=i%4<2?r:r*.78;d+=(i?'L':'M')+(x+Math.cos(a)*q)+','+(y+Math.sin(a)*q)}S(c,d+'Z',f,2.400);E(c,x,y,r*.34,r*.34,'#7a4a2a',2)};L(c,'M-20,-22C-30,-34 -32,-44 -27,-54',INK,7);L(c,'M-20,-22C-30,-34 -32,-44 -27,-54','#aab4c2',3.400);E(c,-27,-57,5,5,'#ff5a3c',2.400);E(c,-28.500,-58.500,1.500,1.500,'#fff',0);g(20,-14,11,'#ffcf3f');S(c,'M-25,-2L-27,-25C-26,-31 -13,-31 -12,-25L-10,-2Z','#59809a',3);L(c,'M-25,-9L-11,-9M-26,-20L-12,-20','#ffcf3f',2.800);g(-24,-6,7.500,'#e8a82a')}
 function immortalFront(c){S(c,'M-27,4C-33,1 -29,-6 -23,-4C-21,-9 -13,-8 -12,-4C-8,-8 0,-7 1,-3C5,-7 13,-7 14,-3C20,-7 28,-3 25,2C24,6 18,6 15,5C8,8 -14,8 -27,4Z','#fff',2.600);L(c,'M-23,0C-20,-3 -16,-1 -17,1M4,1C7,-2 11,0 10,2','#9fd8ea',1.800)}
-function whole(c,id,pose){const[hat,,hg,skin,co,tr,sh]=P[id],x=parts(id),{b,big}=setup(id);if(x.immortal)immortalBack(c);if(x.cape){S(c,'M-10,-22C-24,-15 -23,-4 -28,1C-22,3 -17,-1 -12,2C-6,-1 2,2 8,0L12,-22Z',x.cape,3);L(c,'M-13,-16C-18,-10 -18,-4 -20,-1M-6,-14L-9,-1','#00000038',2)}
+function whole(c,id,pose){const[hat,,hg,skin,co,tr,sh]=P[id],x=parts(id),{b,big}=setup(id);if(x.immortal)immortalBack(c);if(x.pack)gadgetPack(c);if(x.cape){S(c,'M-10,-22C-24,-15 -23,-4 -28,1C-22,3 -17,-1 -12,2C-6,-1 2,2 8,0L12,-22Z',x.cape,3);L(c,'M-13,-16C-18,-10 -18,-4 -20,-1M-6,-14L-9,-1','#00000038',2)}
   const leg=sh=='a'?'#5b6478':'#5a463c';if(sh!='r')for(const k of[-6,7]){S(c,`M${k-4},-9L${k+4},-9L${k+4},-2L${k-4},-2Z`,leg,2.6);S(c,`M${k-5},0L${k-5},-5L${k+4},-5C${k+9},-4 ${k+9},0 ${k+7},0Z`,sh=='a'?tr:'#7a4a2f',2.6);L(c,`M${k-3},-3.6L${k+3},-3.6`,'#ffffff50',1.2)}
   else for(const k of[-5,6])E(c,k,-1,5,3,'#4a3a34',2.4);
   backArm(c,id,pose,b,sh=='a'?tr:co,skin,tr);
