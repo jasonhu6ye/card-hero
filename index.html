@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>卡片英雄</title>
+<meta name="claude:search" content="卡片英雄: a cartoon top-down auto-battler roguelike game in Chinese. Pick a card to grow your squad, choose the normal or hard portal, and watch your troops fight skeletons, frost kings and an ice dragon boss. Portrait, thick-outlined hand-drawn canvas art. Also: auto battle, card pick, 自动战斗, 选卡, 肉鸽, 闯关小游戏.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#1d1420;--gold:#ffcf3f;--red:#e2432f;--card:#7f8798;--bone:#fff6e0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#352a3a;color:var(--bone);font:17px/1.4 "ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;padding:0;border:0;background:none}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.out{text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 3px 0 var(--ink),0 -2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink)}
+#hud{position:fixed;top:8px;left:50%;transform:translateX(-50%);width:min(100%,640px);padding:0 10px;display:flex;align-items:center;gap:8px;pointer-events:none}
+#hud>*{pointer-events:auto}
+.pill{height:44px;border:3px solid var(--ink);border-radius:14px;background:#5b4a63;padding:0 12px;display:flex;align-items:center;gap:7px;box-shadow:0 3px 0 var(--ink);white-space:nowrap}
+button.pill:active{transform:translateY(3px);box-shadow:none}
+#stage{flex:1;justify-content:center}
+.coin{width:20px;height:20px;border-radius:50%;background:var(--gold);border:3px solid var(--ink);box-shadow:inset -3px -2px 0 #e39a1c;flex:none}
+#spd{min-width:52px;justify-content:center}
+#snd{width:48px;padding:0;justify-content:center}
+#snd svg{width:24px;height:24px}
+#sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,620px);padding:0 12px 16px;text-align:center}
+#sheet h2{margin:0 0 10px;font-size:27px;font-weight:400;line-height:1.1}
+#cards{display:flex;justify-content:center;gap:12px}
+.card{flex:0 1 168px;border:4px solid var(--ink);border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 4px #c3c9d6,0 6px 0 var(--ink);padding:12px 6px 12px;display:flex;flex-direction:column;align-items:center;animation:deal .4s backwards cubic-bezier(.2,1.5,.5,1);transition:transform .15s,opacity .2s}
+.card.t3{background:#3f86d2;box-shadow:inset 0 0 0 4px #9fd0ff,0 6px 0 var(--ink)}
+.card.adv{position:relative}.card.adv::before{content:'困难奖励';position:absolute;top:-17px;background:var(--red);border:3px solid var(--ink);border-radius:10px;padding:0 8px;font-size:15px}
+.card canvas{width:104px;height:104px;max-width:100%;object-fit:contain}
+.card b{font-weight:400;font-size:27px;line-height:1}
+.card i{font-style:normal;font-size:20px;line-height:1.3}
+.card small{font-size:14px;line-height:1.25;min-height:2.5em;padding:0 4px;color:#fff}
+.card.sel{transform:scale(1.07);box-shadow:inset 0 0 0 4px #fff,0 0 0 5px #fff27a,0 0 30px #fff27a}
+.card.no{opacity:0;transform:translateY(60px)}
+@keyframes deal{from{transform:translateY(140px) rotate(14deg);opacity:0}}
+.row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.btn{min-height:48px;border:3px solid var(--ink);border-radius:16px;padding:0 16px;background:#6d5877;box-shadow:0 4px 0 var(--ink);display:inline-flex;align-items:center;gap:7px;font-size:18px}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.btn:disabled{opacity:.45}
+.big{background:var(--red);font-size:26px;min-height:62px;padding:0 38px;border-width:4px;border-radius:20px;box-shadow:inset 0 4px 0 #ff8b6b,0 6px 0 var(--ink)}
+#title,#over{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9vh 18px 7vh}
+#title h1{margin:0;font-size:clamp(58px,17vw,92px);line-height:1;font-weight:400;color:var(--gold);transform:rotate(-3deg);text-shadow:-4px -4px 0 var(--ink),4px -4px 0 var(--ink),-4px 4px 0 var(--ink),4px 4px 0 var(--ink),0 -5px 0 var(--ink),5px 0 0 var(--ink),-5px 0 0 var(--ink),0 10px 0 var(--ink)}
+#title p{margin:16px 0 0;font-size:19px}
+.push{flex:1}
+#over{background:#1d1420b8;justify-content:center;gap:12px;overflow:auto}
+#over h2{font-size:46px;margin:0;font-weight:400;line-height:1.1}
+#over p{margin:0;max-width:20em;font-size:18px}
+#squad{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}
+#squad span{display:flex;flex-direction:column;align-items:center;width:64px;font-size:17px}
+#squad canvas{width:58px;height:58px}
+.door{position:fixed;border-radius:24px}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:380px){.pill{padding:0 9px}.card canvas{width:84px;height:84px}}
+@media(max-height:640px){.card canvas{width:72px;height:72px}.card small{min-height:0}.row{margin-top:12px}#title{padding:5vh 18px 4vh}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+</style></head><body>
+<canvas id="cv" aria-label="战场"></canvas>
+<div id="hud" hidden>
+ <div class="pill"><span class="coin"></span><span id="gold">0</span></div>
+ <div class="pill" id="stage"></div>
+ <button class="pill" id="spd" aria-label="战斗速度">1倍</button>
+ <button class="pill" id="snd" aria-label="声音开关"></button>
+</div>
+<section id="sheet" hidden><h2 class="out" id="sheetT"></h2><div id="cards"></div>
+ <div class="row"><button class="btn" id="reroll">换一批 <span class="coin"></span><span id="rc"></span></button><button class="btn" id="both">全都要 <span class="coin"></span><span id="bc"></span></button></div></section>
+<div id="doors" hidden><button class="door" id="d0"></button><button class="door" id="d1"></button></div>
+<section id="title"><h1>卡片英雄</h1><p class="out">选卡招兵，选门闯关，六关见真章</p><div class="push"></div>
+ <button class="btn big out" id="go">出征</button><button class="btn" id="cont" style="margin-top:14px" hidden></button></section>
+<section id="over" hidden><h2 class="out" id="ot"></h2><p id="op"></p><div id="squad"></div><div class="row"><button class="btn big out" id="again"></button><button class="btn" id="back">退回选门</button></div></section>
+<div id="live" aria-live="polite"></div>
+<script src="art.js"></script><script src="game.js"></script>
+</body></html>
