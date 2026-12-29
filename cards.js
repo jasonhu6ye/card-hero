@@ -65,6 +65,12 @@ mengyan:['night',['#0e0a26','#4a3fa8','#1f1a48','#151035','#7ff5e6'],'smoke','#7
 chongzi:['cave',['#160b30','#8a44c8','#33205a','#1f1238','#ff5ac0'],'smoke','#b45aff','tooth','#fff3dc','up','#d8ff5a','roar'],
 zhenyu:['gate',['#1b1230','#7a4fb0','#3d3656','#241c3a','#58306e'],'rays','#b98aff','link','#c3ccda','up','#6a3fa0','cold'],
 hanjiang:['peak',['#3a1220','#f0703a','#7a2f38','#4a1c28','#e2432f'],'slash','#ffb04a','fire','#ff8a1f','up','#c0301a','roar'],
+shuangzhang:['snow',['#5f8fc4','#e8f6ff','#7fa8cf','#5a86b4','#ffffff'],'rays','#dff6ff','snow','#ffffff','up','#3f86c0','cold'],
+chixiao:['war',['#7a2a1a','#ffc06a','#a8542f','#7a3a26','#d8322a'],'sun','#ffd890','spark','#ffe0a0','up','#a8501a','roar'],
+jinghua:['night',['#2a1f52','#a890e8','#4a3a86','#352a66','#e2536a'],'ring','#d9c8ff','petal','#ffc0d8','low','#8a5ad8','smile'],
+lingyu:['sky',['#3f78c0','#d8f0ff','#7fb0e0','#4f88c4','#fff'],'wing','#ffffff','arrow','#ffd35a','up','#3f6fb0','cold'],
+liunian:['star',['#1f2350','#7a6ac0','#3f3f86','#2a2a62','#ffcf3f'],'ring','#ffd976','spark','#ffdf8a','cast','#ffc84a','calm'],
+danqing:['town',['#6aa8a0','#f7f0d8','#8fb8a8','#6a948a','#d8483a'],'smoke','#ffffff','paper','#fff','up','#2f7f7a','smile'],
 hongyue:['peak',['#2a3566','#8d7fd0','#4d5590','#3a3f70','#e2432f'],'flash','#ffe066','bolt','#ffe066','up','#d8902a','roar'],
 qinghe:['wood',['#8fe0c0','#eaffd8','#5fae5a','#3f8a4a','#7ccf5f'],'sun','#fff6c0','leaf','#b5ee7a','cast','#3f9a4a','smile'],
 wuying:['night',['#1c1838','#6a4fa0','#2a2350','#1c1838','#4a3a80'],'wing','#2b2445','feather','#4a3d70','low','#c04ae0','cold'],
@@ -228,4 +234,5 @@ Art.sky=(cv,id,n)=>{const W0=360,H0=210,pt=star6(id).map(([x,y])=>[x*3.6,y*2.1])
  const s=memo[id]=memo[id]||paint(id);c.globalAlpha=.2;c.drawImage(s,60,120,360,315,0,0,W0,H0*1.5);c.globalAlpha=1;for(let i=0;i<60;i++)E(c,r(0,W0),r(0,H0),r(.4,1.5),r(.4,1.5),i%4?'#ffffffa0':g,0);
  for(let i=0;i<5;i++){const on=i+1<n;L(c,`M${pt[i]}L${pt[i+1]}`,on?g+'50':'#ffffff10',on?9:4);L(c,`M${pt[i]}L${pt[i+1]}`,on?g:'#8f86b8',on?2.6:1.4)}
  pt.forEach(([x,y],i)=>{const on=i<n;if(on){const z=c.createRadialGradient(x,y,1,x,y,26);z.addColorStop(0,'#fff');z.addColorStop(.3,g+'b0');z.addColorStop(1,g+'00');c.fillStyle=z;c.fillRect(x-26,y-26,52,52)}S(c,star(x,y,on?15:11),on?'#fff6c0':'#4a4178',2.4)});return cv};
+Art.A.shade=Art.A.jinghua;
 Art.card=(cv,id)=>{const s=memo[id]=memo[id]||paint(id);cv.width=s.width;cv.height=s.height;cv.getContext('2d').drawImage(s,0,0);return cv}})();
