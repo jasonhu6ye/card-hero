@@ -28,6 +28,7 @@ candy(c,q,r){S(c,'M-10,300L-10,220C40,190 90,226 130,206C180,184 220,214 250,200
 const star=(x,y,k)=>{let d='';for(let i=0;i<10;i++){const a=i*.628-1.57,q=i%2?k*.45:k;d+=(i?'L':'M')+(x+Math.cos(a)*q)+','+(y+Math.sin(a)*q)}return d+'Z'};
 // 飘在身前身后的小物件
 const BIT={
+soul:(c,f)=>{S(c,'M-8,7C-12,-3 -2,-7 2,-15C9,-7 12,0 8,7C4,12 -4,12 -8,7Z',f,2);E(c,-2.6,3,1.7,2.4,INK,0);E(c,3.4,3,1.7,2.4,INK,0)},
 tooth:(c,f)=>{S(c,'M-6,-7C-2,-10 3,-10 7,-7C7,1 4,8 0,13C-4,8 -7,1 -6,-7Z',f,2);L(c,'M-2,-5L-1,3','#fff',1.6)},
 link:(c,f)=>{for(const[x,k]of[[-6,1],[4,.5]]){c.lineWidth=7;c.strokeStyle=INK;c.beginPath();c.ellipse(x,0,7,5*k,0,0,7);c.stroke();c.lineWidth=3;c.strokeStyle=f;c.stroke()}},
 gear:(c,f)=>{let d='';for(let i=0;i<32;i++){const a=i*.19635,q=i%4<2?10:7.6;d+=(i?'L':'M')+Math.cos(a)*q+','+Math.sin(a)*q}S(c,d+'Z',f,2);E(c,0,0,3.200,3.200,'#7a4a2a',1.600)},
@@ -59,6 +60,7 @@ langren_w:['night',['#1a0f2a','#a83a4a','#321a3a','#220f26','#5a2a4a'],'claws','
 kuangtu:['war',['#4a1a34','#ff9a4a','#8f3f34','#5f2830','#2b1a24'],'rays','#ffd070','shell','#e2432f','up','#d8701a','grin'],
 faming:['shop',['#2f3f6a','#ff9e5a','#6a5a8a','#3a2f58','#ffcf3f'],'rays','#ffd890','gear','#ffcf3f','up','#2f8f7a','grin'],
 jiushen:['sky',['#3a3f9a','#f2a0b8','#ffffff','#dfe6ff','#ffcf3f'],'rays','#ffe9b0','qi','#ffffff','cast','#2f9ad0','grin'],
+mengyan:['night',['#0e0a26','#4a3fa8','#1f1a48','#151035','#7ff5e6'],'smoke','#7a6af0','soul','#7ff5e6','up','#7ff5e6','cold'],
 chongzi:['cave',['#160b30','#8a44c8','#33205a','#1f1238','#ff5ac0'],'smoke','#b45aff','tooth','#fff3dc','up','#d8ff5a','roar'],
 zhenyu:['gate',['#1b1230','#7a4fb0','#3d3656','#241c3a','#58306e'],'rays','#b98aff','link','#c3ccda','up','#6a3fa0','cold'],
 hanjiang:['peak',['#3a1220','#f0703a','#7a2f38','#4a1c28','#e2432f'],'slash','#ffb04a','fire','#ff8a1f','up','#c0301a','roar'],
@@ -140,7 +142,7 @@ function whole(c,id,pose){const[hat,,hg,skin,co,tr,sh]=P[id],x=parts(id),{b,big}
   if(sh=='a'||hat=='helm'||hat=='warlord')for(const k of[-1,1])S(c,`M${k*(b-5)},-20C${k*(b-1)},-26 ${k*(b+7)},-23 ${k*(b+6)},-15C${k*(b+2)},-13 ${k*(b-2)},-14 ${k*(b-5)},-20Z`,sh=='a'?tr:'#8d95a3',2.4),L(c,`M${k*(b+1)},-21L${k*(b+4)},-18`,'#ffffffa0',1.6);
   if(x.bando){L(c,'M-9,-19L10,-9',INK,7);L(c,'M-9,-19L10,-9','#6b4428',4.4);for(const k of[0,1,2,3])E(c,-6.5+k*4.6,-17.6+k*2.4,1.7,2.3,k%2?'#ffcf3f':'#e2432f',1.2)}if(x.scarf)S(c,'M-11,-19C-5,-15 8,-15 13,-20L11,-13L3,-5L-6,-12Z','#e2432f',2.2),L(c,'M-3,-13L2,-10L7,-14','#ff9a8a',1.4);
     c.save();c.translate(0,-3.5);c.scale(1.04,1.04);if(pose)c.rotate(pose=='up'?.05:-.03);head(c,id);c.restore();if(x.immortal)immortalFront(c)}
-function figure(c,id){if(id=='chongzi'){c.save();c.translate(108,300);c.scale(3.35,3.35);worm(c,1);c.save();c.translate(20,-17);c.rotate(-.25);c.scale(1.15,1.15);hookArm(c);c.restore();return c.restore()}if(id=='langren_w'){c.save();c.translate(104,306);c.scale(3.5,3.5);c.rotate(-.06);beast(c,1);c.save();c.translate(26,-13);c.rotate(.85);c.scale(1.2,1.2);claw(c);c.restore();return c.restore()}const[,,,skin,co,tr,sh,wp]=P[id],[,,,,,bc,pose]=C[id],{b,big}=setup(id),col=sh=='a'?tr:co;
+function figure(c,id){if(id=='mengyan'){c.save();c.translate(112,296);c.scale(3.4,3.4);c.rotate(-.04);wraith(c,1);c.save();c.translate(23,-20);c.rotate(.12);c.scale(1.05,1.05);scythe(c);c.restore();return c.restore()}if(id=='chongzi'){c.save();c.translate(108,300);c.scale(3.35,3.35);worm(c,1);c.save();c.translate(20,-17);c.rotate(-.25);c.scale(1.15,1.15);hookArm(c);c.restore();return c.restore()}if(id=='langren_w'){c.save();c.translate(104,306);c.scale(3.5,3.5);c.rotate(-.06);beast(c,1);c.save();c.translate(26,-13);c.rotate(.85);c.scale(1.2,1.2);claw(c);c.restore();return c.restore()}const[,,,skin,co,tr,sh,wp]=P[id],[,,,,,bc,pose]=C[id],{b,big}=setup(id),col=sh=='a'?tr:co;
  c.save();c.translate((pose=='up'?98:pose=='low'?98:112)-(big?6:0),304);c.scale(big?3.35:3.6,big?3.35:3.6);c.rotate(pose=='up'?-.05:pose=='low'?.05:0);whole(c,id,pose);
  if(pose=='cast'){const X=-b-9,Y=-31,g=c.createRadialGradient(X,Y,1,X,Y,10);g.addColorStop(0,'#fff');g.addColorStop(.4,bc.slice(0,7)+'c0');g.addColorStop(1,bc.slice(0,7)+'00');c.fillStyle=g;c.fillRect(X-10,Y-10,20,20);c.save();c.translate(X,Y);c.scale(.5,.5);BIT[C[id][4]](c,bc);c.restore()}
  const H=wp=='jug'?[b+10,-7]:wp=='gun'?[b+9,-17]:wp=='dao'?[b+11,-20]:pose=='up'?[b+8,-24]:pose=='low'?[b+4,-10]:[b+5,-12],q=pose=='up'?[b+11,-13]:[b+5,-16],rot=wp=='jug'?.3:wp=='gun'?-.7:wp=='dao'?.36:wp=='moon'?.42:pose=='up'?.12:pose=='low'?.3:.14;
@@ -175,6 +177,19 @@ function worm(c,big){S(c,'M-50,-20C-60,-22 -62,-33 -54,-40C-54,-32 -50,-30 -45,-
  for(const[x,y,r]of[[1,-51.500,5.200],[14,-52.500,5.200],[-9.500,-48,2.800],[23.500,-50,2.800]]){E(c,x,y,r,r*1.05,'#d8ff5a',2);E(c,x+r*.22,y+.3,r*.26,r*.72,INK,0);E(c,x-r*.3,y-r*.4,r*.24,r*.24,'#fff',0)}L(c,'M-6,-59L5,-55.500M21,-60L10.500,-56',INK,3);c.restore()}
 const hookArm=c=>{L(c,'M-9,-2Q0,4 6,-3',INK,11);L(c,'M-9,-2Q0,4 6,-3',VO,6.800);S(c,'M2,-7C14,-12 22,-6 25,8C18,2 12,1 4,2Z','#ff5ac0',2.600);L(c,'M8,-6C13,-7 17,-4 20,0','#ffc0ea',1.500);E(c,4,-3,4.600,4.600,VL,2.200)};
 Art.A.chongzi={fine:1,glow:GRADE.S.l,hx:18,hy:-16,rest:-.2,b(c){Art.lw(.8);worm(c);Art.lw(1)},w(c){Art.lw(.85);hookArm(c);Art.lw(1)}};
+// 梦魇：没有脚的幽魂，破面具，雾做的斗篷
+const GD='#2a2454',GL='#4d4296',GC='#7ff5e6';
+function wraith(c,big){S(c,'M-13,-20C-24,-16 -30,-5 -46,-9C-42,-2 -36,1 -30,0C-33,5 -26,7 -19,3C-17,9 -8,9 -5,3C-1,9 7,8 9,2C15,4 20,-3 19,-9L16,-22Z',GD);L(c,'M-30,-5C-24,-6 -20,-10 -17,-15M-14,2C-12,-3 -11,-8 -11,-12M4,3C4,-2 5,-8 4,-12',GL,2.4);
+ c.globalAlpha=.8;S(c,'M-48,-17C-52,-23 -46,-26 -45,-32C-40,-27 -38,-22 -41,-18C-43,-15 -46,-15 -48,-17Z',GC,2);c.globalAlpha=1;
+ L(c,'M-13,-17Q-25,-18 -26,-9',INK,10);L(c,'M-13,-17Q-25,-18 -26,-9',GL,5.8);for(const[x,y]of[[-31,-1],[-26.500,1.500],[-22,0]])S(c,`M${x+3},-9L${x-1},${y+2}L${x+6.500},-7.500Z`,'#dfe4ff',1.6);
+ S(c,'M-20,-11C-26,-30 25,-32 21,-11C15,-13 13,-6 8,-8C4,-3 -2,-4 -5,-8C-10,-4 -14,-7 -20,-11Z',GL);S(c,'M-6,-24L2,-12L11,-24Z',GD,2);E(c,2.500,-17,3.600,3.600,GC,2);E(c,2.500,-17,1.200,2.600,INK,0);
+ c.save();c.translate(0,big?-1:1);S(c,'M-23,-25C-31,-46 -22,-63 -1,-65C-7,-73 -18,-76 -28,-71C-20,-86 8,-85 17,-66C29,-58 32,-40 25,-26C15,-18 -12,-17 -23,-25Z',GD);S(c,'M-20,-30C-26,-48 -16,-60 0,-62C-10,-52 -14,-38 -11,-22C-15,-23 -18,-25 -20,-30Z',GL,0);L(c,'M-1,-65C6,-66 12,-64 16,-61','#8f82d8',2.4);
+ S(c,'M-11,-43C-10,-58 23,-60 25,-43C25,-31 16,-22 7,-21C-3,-22 -11,-32 -11,-43Z','#0f0a22',2.4);
+ S(c,'M-8,-44C-6,-55 8,-57 14,-55L11,-49L15,-45L11,-40L14,-34L9,-23C1,-24 -8,-33 -8,-44Z','#eef0ff',2.4);S(c,'M-7,-42C-6,-33 1,-26 8,-24.500L9,-28C2,-30 -4,-35 -7,-42Z','#b9bfe6',0);
+ S(c,'M-5,-46L7,-42C7,-37 1,-35.500 -2,-38C-4,-40 -5,-43 -5,-46Z',INK,0);E(c,2,-40.500,2.300,2.300,GC,0);E(c,2.600,-41.200,.9,.9,'#fff',0);S(c,'M14,-41.500L24,-46.500C24,-41 21,-37 17,-37C15,-38 14,-39.500 14,-41.500Z',GC,0);E(c,19,-41.500,1.200,2.600,'#fff',0);
+ L(c,'M-1,-31L9,-29.500M1,-33L.4,-29.500M4.500,-32.500L4,-28.800M8,-32L7.600,-28',INK,1.600);L(c,'M13,-31C16,-31 19,-32 21,-34',GC,1.800);L(c,'M3,-55L5,-50L2,-47','#7a80b0',1.600);L(c,'M-7,-50.500L4,-46.500',INK,2.400);c.restore()}
+const scythe=c=>{L(c,'M-3,24C-5,6 3,-14 0,-40',INK,7.500);L(c,'M-3,24C-5,6 3,-14 0,-40','#7a6ad0',3.800);S(c,'M-5,-37C3,-58 25,-58 34,-31C24,-42 11,-41 4,-29Z','#e8ecff',2.600);L(c,'M31,-34C22,-42 11,-40 5,-31',GC,2.600);S(c,'M-3,-32C-12,-33 -18,-40 -19,-48C-13,-44 -7,-43 -2,-41Z','#cfd6ff',2.200);E(c,0,-36,4.400,4.400,GD,2.200);E(c,0,-36,1.800,1.800,GC,0);L(c,'M-9,-3Q-5,1 -1,1',INK,9);L(c,'M-9,-3Q-5,1 -1,1',GL,5.200);S(c,'M-5,-4C-5,-6.600 5,-6.600 5,-3.400L5,2.400C4.600,5.400 -4.400,5.400 -5,2.400Z','#dfe4ff',2.200);L(c,'M-1,-2.400L4,-2.400M-1,.6L4,.6',INK,1.100)};
+Art.A.mengyan={fine:1,glow:GRADE.S.l,hx:20,hy:-15,rest:.3,b(c){Art.lw(.8);wraith(c);Art.lw(1)},w(c){Art.lw(.85);scythe(c);Art.lw(1)}};
 Art.A.langren_w={fine:1,glow:GRADE.S.l,hx:22,hy:-14,rest:.75,b(c){Art.lw(.8);beast(c);Art.lw(1)},w(c){Art.lw(.85);claw(c);Art.lw(1)}};
 for(const id of Object.keys(P)){const[,,,skin,co,tr,sh]=P[id],a=Art.A[id],w0=a.w,{big}=setup(id);a.fine=1;a.glow=GRADE[HERO[id].g].l;a.hx=big?19:15.5;if(P[id][7]=='dao')a.hx=23,a.rest=.42;a.hy=-13;if(P[id][7]=='jug')a.hx=21,a.hy=-6,a.rest=.32;a.b=c=>{Art.lw(.8);whole(c,id);Art.lw(1)};
  a.w=c=>{Art.lw(.85);w0(c);L(c,'M-9,-3Q-5,1 -1,1',INK,9);L(c,'M-9,-3Q-5,1 -1,1',sh=='a'?tr:co,5.2);S(c,'M-5,-4C-5,-6.6 5,-6.6 5,-3.4L5,2.4C4.6,5.4 -4.4,5.4 -5,2.4Z',skin,2.2);L(c,'M-1,-2.4L4,-2.4M-1,.6L4,.6',INK,1.1);Art.lw(1)}}
