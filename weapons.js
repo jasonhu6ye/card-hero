@@ -4,16 +4,17 @@
 at 是 1 级属性码，f1 是开局就有的效果，f2 是武器 10 级解锁的效果（效果码见 trees.js） */
 const WGR={S:GRADE.S,A:GRADE.A,B:GRADE.B},WRATE={S:2,A:8,B:30,N:60},WCAP=20,WREF=5,W2LV=10;
 const WPN={
+w_langren:{h:'langren',g:'S',n:'苍白之爪',at:'c15a12',f1:['苍白撕裂','x>bleed0.3@4'],f2:['月蚀狂猎','c>buf:c10C40@9;k>cd1']},
 w_hongyue:{h:'hongyue',g:'A',n:'震山鼓槌',at:'H18d10',f1:['余威','c>Tbuf:a12d10@6'],f2:['皮糙鼓厚','g15>sh6']},
-w_qinghe:{h:'qinghe',g:'A',n:'百草灵杖',at:'H16r10',f1:['露泽','c>Tsh8'],f2:['回春','t10>Wheal12x3']},
-w_wuying:{h:'wuying',g:'A',n:'夜鸦双匕',at:'a18c6',f1:['噬影','k>buf:a7@6'],f2:['饮夜','x>heal3']},
+w_qinghe:{h:'qinghe',g:'A',n:'百草灵杖',at:'H16r10M8',f1:['露泽','c>Tsh8'],f2:['回春','t10>Wheal12x3']},
+w_wuying:{h:'wuying',g:'A',n:'夜鸦双匕',at:'a18c6C20',f1:['噬影','k>buf:a7@6'],f2:['饮夜','x>heal3']},
 w_hongxiao:{h:'hongxiao',g:'A',n:'赤霞长绫',at:'a16v5',f1:['护身绫','c>sh15 buf:D12@8'],f2:['越战越勇','k>heal3']},
 w_modou:{h:'modou',g:'A',n:'天工弩匣',at:'a18R15',f1:['急令','c>Tbuf:r12@6'],f2:['自动上弦','k>cd0.5']},
 w_chengyuan:{h:'chengyuan',g:'A',n:'苍龙枪',at:'a16d12',f1:['龙吟','c>!weak15@6'],f2:['龙血','l50>heal20 buf:a25@8']},
-w_guanwei:{h:'guanwei',g:'A',n:'二十八宿盘',at:'a18c6',f1:['星轨','x>cd0.3'],f2:['凶兆','c>*vul15@5']},
-w_kongji:{h:'kongji',g:'A',n:'伏魔禅杖',at:'H18d10',f1:['梵音','c>Theal8'],f2:['不坏','l50>inv2 Tsh10']},
+w_guanwei:{h:'guanwei',g:'A',n:'二十八宿盘',at:'a18c6C20',f1:['星轨','x>cd0.3'],f2:['凶兆','c>*vul15@5']},
+w_kongji:{h:'kongji',g:'A',n:'伏魔禅杖',at:'H18M14',f1:['梵音','c>Theal8'],f2:['不坏','l50>inv2 Tsh10']},
 w_xiaochuan:{h:'xiaochuan',g:'A',n:'白虎战刀',at:'a16r8',f1:['啸林','c>Tbuf:a12@6'],f2:['虎步','s>buf:a20m20@8']},
-w_cangyin:{h:'cangyin',g:'A',n:'沧海珠',at:'a16H12',f1:['寒潮','c>!slow20@5 !vul10@5'],f2:['潮生','t9>Theal4']},
+w_cangyin:{h:'cangyin',g:'A',n:'沧海珠',at:'a16H10M10',f1:['寒潮','c>!slow20@5 !vul10@5'],f2:['潮生','t9>Theal4']},
 g_tank:{r:'tank',g:'B',n:'玄铁重盾',at:'H12',f1:['硬挡','s>sh15'],f2:['站稳','l50>sh15']},
 g_war:{r:'war',g:'B',n:'百炼长刀',at:'a12',f1:['血勇','k>heal2'],f2:['开阵','s>buf:a10@8']},
 g_sin:{r:'sin',g:'B',n:'淬毒短刃',at:'a12',f1:['毒锋','x>poison0.2@4'],f2:['疾步','s>buf:r15@8']},
@@ -21,12 +22,17 @@ g_arc:{r:'arc',g:'B',n:'铁胎弓',at:'a12',f1:['瞄准','s>buf:c10@8'],f2:['追
 g_mag:{r:'mag',g:'B',n:'青木法杖',at:'a12',f1:['聚灵','s>cd3'],f2:['余烬','c>*burn0.2@3']},
 g_sup:{r:'sup',g:'B',n:'安神香炉',at:'H12',f1:['安神','c>Theal3'],f2:['暖香','t12>Wheal8x2']}};
 for(const id in WPN){const w=WPN[id];w.id=id;w.role=w.h?HERO[w.h].role:w.r;w.p1=EFX.parse(w.f1[1]);w.p2=EFX.parse(w.f2[1]);w.base=EFX.parse(w.at)[0].a[0].o;w.d1=EFX.text(w.f1[1]);w.d2=EFX.text(w.f2[1])}
-const WNAME={atk:'攻击',hp:'生命',rate:'攻速',crit:'暴击率',ar:'护甲',rng:'射程',ls:'吸血',spd:'移速',dr:'减伤'};
+const WNAME={atk:'攻击',hp:'生命',rate:'攻速',crit:'暴击率',cdmg:'暴击伤害',ar:'护甲',mr:'魔抗',rng:'射程',ls:'吸血',spd:'移速',dr:'减伤'};
 /* 武器图：竖着画（头朝上，范围约 ±88），再统一斜放 */
 Art.weapon=(()=>{const{S,E,L}=Art,W='#fff',ST='#dfe6ee',SD='#9fb0c4',GO='#ffcf3f',GD='#d98f1c',WD='#8a5630';
 const rod=(c,a,b,col,w=9)=>{L(c,`M0,${a}L0,${b}`,INK,w+6);L(c,`M0,${a}L0,${b}`,col,w);L(c,`M-2,${a}L-2,${b}`,'#ffffff50',2.4)};
 const wrap=(c,a,b,col)=>{for(let y=a;y<b;y+=8)L(c,`M-5,${y+4}L5,${y}`,col,2.6)},gem=(c,x,y,r,col)=>{E(c,x,y,r,r,col,3.4);E(c,x-r*.3,y-r*.35,r*.3,r*.24,W,0)};
 const D={
+w_langren(c){E(c,4,-8,74,74,'#e9f1ff30',0);
+ S(c,'M-34,30C-38,62 -34,80 -26,90L28,90C36,78 38,58 34,30Z','#4a5678',4);S(c,'M-38,52L38,48L38,60L-38,64Z','#6b2f3a',3);S(c,'M-38,72L37,68L35,78L-36,82Z','#6b2f3a',3);E(c,0,57,8,8,'#ffcf3f',3);
+ for(const[x,r,k]of[[-29,-.2,.9],[-10,-.05,1.08],[11,.09,1.08],[30,.24,.92]]){c.save();c.translate(x,2);c.rotate(r);c.scale(k,k);S(c,'M-10,10C-15,-26 -8,-62 14,-88C9,-58 13,-24 9,10Z','#eef4ff',4);S(c,'M2,8C1,-26 4,-52 12,-78C7,-54 11,-24 7,8Z','#a9bbe0',0);L(c,'M-5,2C-8,-24 -4,-46 3,-62',W,2.6);S(c,'M-12,4L11,4L10,18L-11,18Z','#8fa0c8',3);c.restore()}
+ S(c,'M-42,40L-46,22L-36,26L-32,8L-20,18L-10,4L0,17L11,4L20,17L32,7L36,25L46,21L42,40C22,50 -22,50 -42,40Z','#dfe8fa',4);S(c,'M-30,36C-14,42 14,42 30,35L26,30C10,35 -12,35 -26,31Z','#b3c2e2',0);
+ S(c,'M9,24C-8,20 -14,36 -3,43C6,48 16,42 16,36C8,40 -1,33 9,24Z','#e2432f',3)},
 w_hongyue(c){for(const s of[-1,1]){c.save();c.rotate(s*.42);rod(c,-20,84,'#a3452c',9);wrap(c,44,78,GO);S(c,'M-24,-66C-24,-86 24,-86 24,-66L22,-28C20,-14 -20,-14 -22,-28Z','#d8392b',4);S(c,'M-24,-60L24,-60L23,-48L-23,-48Z',GO,3);S(c,'M-22,-36L22,-36L21,-26L-21,-26Z',GO,3);S(c,'M3,-76L-7,-60L0,-60L-4,-44L9,-62L2,-62Z','#fff6b0',2.2);E(c,-13,-70,4,6,'#ffffff80',0);c.restore()}},
 w_qinghe(c){rod(c,-30,86,WD);S(c,'M-4,-26C-40,-34 -38,-82 0,-84C34,-84 40,-46 18,-40C8,-38 4,-52 14,-54C10,-68 -18,-66 -18,-50C-18,-40 -8,-36 5,-30Z','#8a5630',4);gem(c,0,-50,13,'#7ef06a');for(const[x,y,r]of[[-26,-20,-.5],[24,-18,.6],[-20,18,-.7],[20,34,.7]]){c.save();c.translate(x*.55,y);c.rotate(r);S(c,`M0,4C-13,-6 -9,-22 0,-28C9,-22 13,-6 0,4Z`,'#5fbf4a',3);L(c,'M0,2L0,-18','#d6f7a8',2);c.restore()}for(let k=0;k<5;k++)E(c,-24+Math.cos(k*1.26)*7,-74+Math.sin(k*1.26)*7,5,5,'#ffb3cf',2);E(c,-24,-74,4,4,GO,1.6)},
 w_wuying(c){for(const s of[-1,1]){c.save();c.translate(s*20,s*4);c.rotate(s*.34);S(c,'M-9,14C-14,-26 -8,-64 6,-88C12,-60 14,-20 9,14Z','#4a3f74',4);S(c,'M1,12C-2,-28 1,-60 6,-84C11,-56 12,-20 8,12Z','#a79ae0',0);S(c,'M-26,10C-14,16 14,16 26,8L20,24C8,28 -8,28 -20,24Z','#2f2b45',3.4);rod(c,28,64,'#2f2b45',8);wrap(c,32,60,'#8f6bff');E(c,0,72,8,8,'#8f6bff',3);gem(c,0,18,6,'#e2432f');c.restore()}S(c,'M-34,80C-26,62 -14,66 -10,80C-18,76 -26,78 -34,80Z','#4a3f74',2.6)},

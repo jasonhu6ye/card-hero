@@ -2,6 +2,8 @@
 const GRADE={S:{n:'S',c:'#d8392b',l:'#ffcf3f',hp:17000,atk:1300},A:{n:'A',c:'#c9791a',l:'#ffe08a',hp:12000,atk:950},B:{n:'B',c:'#7a49b8',l:'#d6b4ff',hp:8500,atk:700},C:{n:'C',c:'#2f7fb8',l:'#a5dcff',hp:6000,atk:500}};
 const RATE={S:2,A:10,B:28,C:60},TAL_COST=[20,40,80],TAL2_COST=[15,30,60],ULT_COST=100,BT_COST=[[2000,5],[5000,10],[10000,20],[20000,30],[40000,50]];
 // 职业对英雄基础值的影响：[生命倍数,攻击倍数,攻击间隔,射程,爆炸半径]
+// 英雄暴击：职业基础 + 级别加成；每次突破再加 [暴击率, 暴击伤害]；mr 是魔抗的级别加成
+const HCRIT={role:{tank:1.8,war:2,sin:2.2,arc:2.1,mag:2,sup:1.8},mr:{S:10,A:6,B:3,C:0},rate:{S:.07,A:.05,B:.02,C:0},dmg:{S:.2,A:.1,B:.05,C:0},bt:[.01,.06]};
 const HROLE={tank:[1.35,.75,1,0,0],war:[1.1,1,.9,0,26],sin:[.8,1.15,.7,0,0],arc:[.7,1.15,.9,190,0],mag:[.65,1.2,1.5,175,40],sup:[.75,.7,1.2,165,0]};
 const HERO=(()=>{const H={};
 // add(id,级别,职业,称号,名字,[技能,冷却,说明],[带队说明,效果],[[天赋,说明]×4],施放函数)。B 是战斗接口，u 英雄，k 技能倍数，t(1|'a'|'b'|3) 是否点了天赋
@@ -48,7 +50,7 @@ add('dazhuang','C','tank','城门卒','大壮',['顶住',16,'自己获得 40% �
 add('xiaotang','C','mag','冰糖匠','小糖',['糖衣',14,'冻住最强的一个敌人 3 秒，对 Boss 是 1 秒'],['所有敌人移速 -5%',{eslow:.05}],[['厚糖','多冻 0.5 秒'],['碎糖','解冻时造成 3 倍伤害'],['分糖','一次冻 2 个'],['糖雨','每场第一次糖衣冻住 5 个']],(B,u,k,t)=>{const n=t(3)&&u.casts==1?5:t('b')?2:1;B.snd('ice');B.foes().sort((a,b)=>b.hp-a.hp).slice(0,n).forEach(q=>{const d=((q.d.boss?1:3)+(t(1)?.5:0))*k;B.beam(u,q,'#ffc4e6');q.frz=Math.max(q.frz,d);if(t('a'))B.later(d,()=>q.hp>0&&B.hit(u,q,3*k))})});
 return H})();
 const HEROES=Object.keys(HERO);
-for(const h of Object.values(HERO)){const g=GRADE[h.g],r=HROLE[h.role],o=ROLE[h.role];D[h.id]={n:h.n,role:h.role,hero:1,hp:g.hp*r[0],atk:g.atk*r[1],cd:r[2],rng:r[3],splash:r[4]||undefined,shot:h.role=='mag'?({pixiaoli:'wisp',cangyin:'ice',xiaotang:'ice',lanpopo:'leaf'}[h.id]||'fire'):h.role=='sup'?'leaf':undefined,r:h.role=='tank'?17:14,s:1.08,spd:o.spd,ar:o.ar,crit:o.crit,row:o.row,n1:1}}
+for(const h of Object.values(HERO)){const g=GRADE[h.g],r=HROLE[h.role],o=ROLE[h.role];D[h.id]={n:h.n,role:h.role,hero:1,hp:g.hp*r[0],atk:g.atk*r[1],cd:r[2],rng:r[3],splash:r[4]||undefined,shot:h.role=='mag'?({pixiaoli:'wisp',cangyin:'ice',xiaotang:'ice',lanpopo:'leaf'}[h.id]||'fire'):h.role=='sup'?'leaf':undefined,r:h.role=='tank'?17:14,s:1.08,spd:o.spd,ar:o.ar,mr:o.mr+HCRIT.mr[h.g],crit:o.crit+HCRIT.rate[h.g],cdmg:HCRIT.role[h.role]+HCRIT.dmg[h.g],row:o.row,n1:1}}
 
 /* ---------- 英雄形象：共用身体骨架，头饰、衣着、武器各不相同 ---------- */
 (()=>{const{S,E,L,A}=Art;
