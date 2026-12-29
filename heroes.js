@@ -1,4 +1,4 @@
-/* ---------- 英雄卡片：A 10 名、B 12 名、C 14 名。S 级由策划另行设计，加在这里即可 ---------- */
+/* ---------- 英雄卡片。S 级由用户定概念，加在这里即可 ---------- */
 const GRADE={S:{n:'S',c:'#d8392b',l:'#ffcf3f',hp:17000,atk:1300},A:{n:'A',c:'#c9791a',l:'#ffe08a',hp:12000,atk:950},B:{n:'B',c:'#7a49b8',l:'#d6b4ff',hp:8500,atk:700},C:{n:'C',c:'#2f7fb8',l:'#a5dcff',hp:6000,atk:500}};
 const RATE={S:2,A:10,B:28,C:60},TAL_COST=[20,40,80],TAL2_COST=[15,30,60],ULT_COST=100,BT_COST=[[2000,5],[5000,10],[10000,20],[20000,30],[40000,50]];
 // 职业对英雄基础值的影响：[生命倍数,攻击倍数,攻击间隔,射程,爆炸半径]
@@ -10,6 +10,9 @@ const HERO=(()=>{const H={};
 const add=(id,g,role,ti,n,sk,lead,tal,cast)=>H[id]={id,g,role,ti,n,sk,lead,tal,cast};
 // S 级由策划定方向：狼人能在人形态和狼形态之间变化
 add('langren','S','war','月下狼人','苍牙',['月夜变身',18,'变成狼形态 9 秒：立刻回复 25% 生命并扑向最强的敌人，造成 5 倍伤害；期间攻击 +60%、攻速 +25%、移速 +40%、吸血 12%，每次攻击打中身前一片。时间到变回人形态'],['全军暴击率 +8%',{crit:.08}],[['月圆','狼形态多持续 3 秒'],['狂性','狼形态攻速再 +30%'],['厚皮','狼形态受到的伤害 -25%'],['双魂','变成狼和变回人时都会狼嚎：打晕附近敌人 1 秒，全军攻击 +15%，持续 6 秒']],(B,u,k,t)=>{B.morph(u,'langren_w',{atk:.6*k,rate:t('a')?.55:.25,spd:.4,ls:.12,dr:t('b')?.25:0,claw:1},t(1)?12:9,t(3));B.heal(u,u.max*.25*k);const q=B.strong();if(q){B.dash(u,q);B.slash(q.x,q.y);B.hit(u,q,5*k)}});
+// S 级狂徒：双管霰弹枪，中距离，两发打完要装填（弹匣和弹丸数值写在下面的 GUN 里）
+add('kuangtu','S','arc','双管枪客','狂徒',['烟雾弹',16,'往敌人后排扔一颗烟雾弹，炸开时造成一次 0.8 倍法术伤害，留下 5 秒烟雾。烟里的敌人失去视野，停止移动、攻击和放技能；Boss 失去视野的时间减半'],['全军暴击伤害 +20%',{cdmg:.2}],[['加厚烟罐','烟雾多持续 1.5 秒'],['催泪瓦斯','烟里的敌人受到的伤害 +25%'],['借烟装弹','扔出后立刻装满子弹，6 秒内不用装填'],['双份大礼','同时往敌人最多的地方再扔一颗']],(B,u,k,t)=>{const q=B.back();if(!q)return false;const d=(t(1)?6.5:5)*k,go=(q,w)=>B.fly(u,q,'smk',w,()=>{const a={x:q.x,y:q.y,r:95,side:1},f=q=>{q.blind=Math.max(q.blind,.6);if(t('a'))B.buff(q,{vul:.25},.7,'tear')};B.snd('boom');for(const e of B.near(a,95))B.hit(u,e,.8*k,{magic:1});B.area({...a,d,kind:'smog',f:q=>q.d.boss||f(q)});B.area({...a,d:d/2,f:q=>q.d.boss&&f(q)})});go(q,0);if(t(3)){const p=B.cluster();if(p)go(p,.15)}if(t('b')){B.reload(u);B.buff(u,{noload:1},6)}});
+H.kuangtu.trait=['双管霰弹枪','中距离攻击。一枪打出 6 颗弹丸，散成一片，离得越近打中的越多。枪里只有 2 发子弹，打完要花 1.7 秒装填，攻速越高装得越快。'];
 add('hongyue','A','tank','雷鼓将军','轰岳',['雷鼓',18,'全军获得 20% 生命的护盾，持续 6 秒'],['全军护甲 +15',{ar:15}],[['厚鼓皮','护盾再加 5% 生命'],['回音','护盾破裂时震晕周围敌人 1 秒'],['激昂','有护盾的兵攻速 +15%'],['三通鼓','雷鼓隔 3 秒再响一次']],(B,u,k,t)=>{const f=()=>{B.wave(u.x,u.y,260,'#ffcf3f');B.snd('boom');for(const q of B.allies())B.shield(q,q.max*(t(1)?.25:.2)*k,6,{boom:t('a'),fast:t('b')})};f();if(t(3))B.later(3,f)});
 add('qinghe','A','sup','百草仙','青禾',['春回',20,'全军回复 35% 生命'],['全军每秒回复 0.6% 生命',{regen:.006}],[['采露','回复量再加 8%'],['百花','同时解除减速和冰冻'],['播种','之后 5 秒每秒再回 3%'],['枯木逢春','春回还会复活 3 个本场倒下的兵']],(B,u,k,t)=>{B.wave(u.x,u.y,300,'#7ef06a');for(const q of B.allies()){B.heal(q,q.max*(t(1)?.43:.35)*k);if(t('a'))B.cleanse(q);if(t('b'))B.buff(q,{regen:.03},5)}if(t(3))B.revive(3,u)});
 add('wuying','A','sin','夜鸦','无影',['鸦群',16,'追击生命最低的 6 个敌人，各 4 倍伤害'],['全军暴击率 +6%',{crit:.06}],[['利喙','多追 2 个敌人'],['不祥','被啄的敌人 5 秒内受伤 +15%'],['归巢','每击杀 1 个，冷却 -1 秒'],['遮天','鸦群飞过时，全场敌人先各受 2 倍伤害']],(B,u,k,t)=>{if(t(3))for(const q of B.foes())B.hit(u,q,2*k);B.foes().sort((a,b)=>a.hp-b.hp).slice(0,t(1)?8:6).forEach((q,i)=>B.fly(u,q,'crow',i*.06,()=>{if(q.hp<=0)return;B.hit(u,q,4*k);if(q.hp<=0){if(t('b'))u.sk-=1}else if(t('a'))B.buff(q,{vul:.15},5)}))});
@@ -51,6 +54,8 @@ add('xiaotang','C','mag','冰糖匠','小糖',['糖衣',14,'冻住最强的一�
 return H})();
 const HEROES=Object.keys(HERO);
 for(const h of Object.values(HERO)){const g=GRADE[h.g],r=HROLE[h.role],o=ROLE[h.role];D[h.id]={n:h.n,role:h.role,hero:1,hp:g.hp*r[0],atk:g.atk*r[1],cd:r[2],rng:r[3],splash:r[4]||undefined,shot:h.role=='mag'?({pixiaoli:'wisp',cangyin:'ice',xiaotang:'ice',lanpopo:'leaf'}[h.id]||'fire'):h.role=='sup'?'leaf':undefined,r:h.role=='tank'?17:14,s:1.08,spd:o.spd,ar:o.ar,mr:o.mr+HCRIT.mr[h.g],crit:o.crit+HCRIT.rate[h.g],cdmg:HCRIT.role[h.role]+HCRIT.dmg[h.g],row:o.row,n1:1}}
+// 双管霰弹枪：mag 弹匣，load 装填秒数，cd 两枪间隔，pel 每枪弹丸数，pm 每颗倍数，fan 散开角度；pcd 只用来算战力
+Object.assign(D.kuangtu,{hp:GRADE.S.hp*.9,rng:115,row:1,spd:62,ar:12,cd:.5,mag:2,load:1.7,pel:6,pm:.58,fan:.62,pcd:1});
 
 /* ---------- 英雄形象：共用身体骨架，头饰、衣着、武器各不相同 ---------- */
 (()=>{const{S,E,L,A}=Art;
@@ -95,6 +100,7 @@ fist(c){E(c,1,-3,9,8.5,'#e2432f');L(c,'M-3,-7L-3,-2M2,-8L2,-3','#8f2f22',2)},
 basket(c){S(c,'M-13,-10L13,-10L9,7L-9,7Z','#c98a3f');L(c,'M-11,-3L11,-3','#8a5a2b',2);S(c,'M-10,-10C-14,-22 -4,-22 -3,-14C-2,-26 8,-24 6,-13C12,-22 16,-14 11,-10Z','#7ed957',2.2)},
 hall(c){pole(c,20,-36,'#6b4428');S(c,'M-5,-34L0,-54L5,-34Z','#dfe6ee');S(c,'M4,-40C16,-44 18,-26 4,-24Z','#dfe6ee',2.6)},
 moon(c){c.scale(.84,.84);L(c,'M0,8L0,-6',INK,8);L(c,'M0,8L0,-6','#6b4428',4);S(c,'M-4,-7C-20,-26 -8,-50 16,-52C2,-42 0,-26 9,-10Z','#dfe8f4');L(c,'M-3,-12C-13,-26 -7,-40 5,-47','#fff',2);S(c,'M-9,-8L11,-8L9,-3L-7,-3Z','#ffcf3f',2.4)},
+gun(c){c.save();c.rotate(-.25);S(c,'M-3,-5L-12,-2L-24,7L-20,15L-8,8L3,4Z','#8a4a2a');L(c,'M-19,9L-9,3','#c98a5a',2);for(const y of[-6.4,-1.2]){L(c,`M4,${y}L42,${y}`,INK,8.4);L(c,`M4,${y}L42,${y}`,y<-3?'#aab4c2':'#7d8796',4.6)}L(c,'M8,-7.4L40,-7.4','#ffffffb0',1.4);S(c,'M-4,-9.4L9,-9.4L9,3L-2,3.400Z','#5b6478',2.4);S(c,'M14,.8L29,.8L27,5.4L15,5.400Z','#8a4a2a',2.4);S(c,'M38,-10.6L42.500,-10.6L42.500,3L38,3Z','#ffcf3f',1.8);E(c,2.500,-3,2,2,'#ffcf3f',1.4);c.restore()},
 candy(c){pole(c,14,-46,'#d8b070',2.4);for(const k of[0,1,2])E(c,0,-14-k*13,7.5,7,'#ff5a5a',2.6),E(c,-2.4,-16-k*13,2,2,'#fff',0)}};
 // 头饰
 const T={
@@ -119,10 +125,12 @@ band(c,f,g){T.short(c,f);L(c,'M-14,-32L15,-34',INK,7);L(c,'M-13,-32L14,-34',g,4)
 spike(c,f){S(c,'M-14,-22L-20,-34L-13,-34L-16,-48L-5,-42L1,-55L6,-43L17,-47L14,-34L15,-28C8,-34 -3,-35 -6,-28Z',f)},
 witch(c,f,g){S(c,'M-20,-31C-10,-37 12,-37 21,-30C12,-26 -12,-26 -20,-31Z',f);S(c,'M-11,-33C-9,-46 -10,-54 -16,-60C0,-60 9,-50 12,-33Z',f);L(c,'M-9,-36L11,-36',g,3.4)},
 wolfh(c,f,g){S(c,'M-14,-10L-21,-14L-17,-19L-24,-25L-17,-29L-21,-39L-11,-40L-9,-50L0,-44L9,-50L11,-41L18,-36L14,-27C8,-34 -2,-35 -6,-27C-6,-19 -9,-13 -14,-10Z',f);for(const k of[-8,8]){S(c,`M${k-5},-41L${k-1+k*.35},-57L${k+6},-41Z`,f);S(c,`M${k-1.600},-43L${k-.4+k*.3},-51L${k+2.600},-43Z`,g,0)}L(c,'M-13,-30L-9,-37M-3,-41L1,-38','#ffffff50',1.600)},
+cowboy(c,f,g){T.short(c,'#33232a');S(c,'M-27,-39C-20,-31.500 -8,-31 2,-31.500C14,-32 24,-33 30,-41C23,-38.500 17,-39 13,-40L-11,-39C-16,-37 -21,-37 -27,-39Z',f);S(c,'M-12,-37.500C-14,-52 -8,-57 -1,-52.500C5,-57 14,-55 14.600,-38.500C6,-35.500 -4,-35.500 -12,-37.500Z',f);S(c,'M-12.400,-42L14.300,-43L14.600,-38.500C6,-35.500 -4,-35.500 -12,-37.500Z',g,2);E(c,2,-39.500,2.200,2.200,'#ffcf3f',1.4);L(c,'M-1,-51L0,-46','#00000050',2)},
 candy(c,f,g){T.short(c,f);E(c,-9,-43,7,7,g);E(c,8,-44,7,7,g);E(c,-11,-45,2,2,'#fff',0);E(c,6,-46,2,2,'#fff',0)}};
 // [头饰,头饰色,配色,肤色,衣色,衣边色,身形 r袍 a甲 b壮 t短衣,武器,附加]
 const P={
 langren:['wolfh','#7d8aa8','#e8a0a8','#e8b890','#3a4258','#c9d2e4','a','moon','cape:#4a5270 scar brow'],
+kuangtu:['cowboy','#6b4430','#d8392b','#e2a878','#4a3440','#c9832e','t','gun','cape:#7a2420 scar brow scarf bando'],
 hongyue:['helm','#5b6478','#e2432f','#e0a06e','#3f5f9a','#ffcf3f','b','drum','beard:#3a2f38 cape:#a3271f'],
 qinghe:['bun','#5fae5a','#ff9ac0','#f8d3b0','#eaf7d8','#7cc24f','r','herb','soft'],
 wuying:['hood','#2f2b45','#6a5a9e','#e8c0a0','#3a3558','#8b6fd0','t','claw','mask:#1f1c30 cape:#241f38 feather'],

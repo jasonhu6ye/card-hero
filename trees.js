@@ -2,11 +2,12 @@
 每条写成「名字 效果码」，说明文字由效果码自动生成，写什么就是什么。
 self 自身三层｜lead 带队三层｜ult 终极｜star 星座名｜con 六层命座（第 3 层固定技能效果 +25%，第 5 层固定带队效果 +50%，只起名字）
 效果码：触发>动作 动作;触发>动作。没有触发就是常驻。
-常驻：a攻击 H生命 r攻速 c暴击率 C暴击伤害 d护甲 M魔抗 m移速 R射程 v吸血 D减伤（自己）；L:谁:效果 = 上阵就给全军某类兵；G名字数值 = 全局；K冷却减 S技能效果 E再放一次几率 O开战就绪
-触发：hN每第N次普攻 k击杀 x暴击 s开战 c放技能 lN生命首次低于N% tN每N秒 gN受击N%几率
+常驻：a攻击 H生命 r攻速 c暴击率 C暴击伤害 d护甲 M魔抗 m移速 R射程 v吸血 D减伤 q装填加快 p弹丸（自己，q 和 p 只有狂徒能用）；L:谁:效果 = 上阵就给全军某类兵；G名字数值 = 全局；K冷却减 S技能效果 E再放一次几率 O开战就绪
+触发：hN每第N次普攻 k击杀 x暴击 s开战 c放技能 lN生命首次低于N% tN每N秒 gN受击N%几率 r装填完成 e打空子弹
 动作：前缀 *目标附近 !全体敌人 无前缀=目标；dmg伤害 burn/poison/bleed每秒伤害@秒 slow stun frz vul weak arm push pull gold cd heal/Theal/Wheal sh/Tsh/Wsh inv buf/Tbuf:效果@秒 sum:兵数量 */
 const TREES={
 langren:{star:'天狼座',self:['猎印 h3>vul12@4','裂爪 h4>*dmg1.5 bleed0.4@4','孤狼 l50>heal25 buf:r30@8'],lead:['狼王 L:melee:a8m8','嗜血 L:melee:v4','夜战 L::c4'],ult:'月食 t12>!stun0.8 Tbuf:a12@6',con:['初嚎 s>!weak15@6','血月 k>heal4 buf:a6@6','獠牙','唤群 c>sum:wolf3','头狼','月神化身 O;K4;c>!vul20@8']},
+kuangtu:{star:'猎户座',self:['快手 q20','加料铁砂 p2','困兽 l50>heal25 buf:a30r20@8'],lead:['火药味 L:rng:a8','亡命徒 L::C12','先下手 Gfirst25'],ult:'最后一发 e>*dmg1.2 *push',con:['子弹上膛 s>buf:a30r20@8','穿甲弹 h2>*arm20@4','浓烟滚滚','血债 k>ammo1','恶名','法外之徒 O;K4;p2;r>buf:a25D15@4']},
 hongyue:{star:'雷鼓座',self:['铁胆 H15','震击 h5>*dmg1.5 *stun0.5','不退 l50>sh30 buf:D25@6'],lead:['军威 L::H6','同鼓 s>Tsh8','山岳阵 L:tank:H15d10'],ult:'万鼓齐鸣 c>!slow35@4 Tbuf:a20@6',con:['先声 s>!stun1','鼓面生雷 c>!dmg1.5','重槌','护鼓 t8>Wsh20x4','千军同心','天雷降世 K4;c>!dmg2 !stun0.8']},
 qinghe:{star:'百草座',self:['露珠 h3>Wheal6x1','藤缚 h6>*slow40@3','灵根 r15;H10M8'],lead:['沃土 L::H5','药香 Gheal12','四季常青 Gregen0.4'],ult:'万物生 t10>Theal6 Tbuf:d15@5',con:['嫩芽 s>Tsh6','花粉 c>!weak15@5','深根','晨露 t6>Wheal15x2','繁茂','神农 K4;l99>Theal20;c>Tbuf:a20@6']},
 wuying:{star:'夜鸦座',self:['暗羽 c12C20','割喉 h4>dmg1.8 bleed0.4@4','影遁 l50>inv1.5 cd6'],lead:['夜行 L:sin:a12m10','猎杀令 L::c4','无声 Gfirst25'],ult:'永夜 k>buf:a8r8@6',con:['鸦羽刃 x>bleed0.3@4','双翼 S15;r10','群鸦','收割 k>cd0.6 heal5','鸦巢','影杀 E30;c>buf:c40@5']},
@@ -45,21 +46,21 @@ dazhuang:{star:'城垣座',self:['盾墙 D12','长戟 h4>*dmg1.2','壮实 H18'],
 xiaotang:{star:'糖霜座',self:['糖珠 h3>*slow25@2','甜心 h5>Wheal6x2','脆皮 l50>sh30 *frz1'],lead:['零嘴 L::H4','糖分 L::r4','冰镇 Geslow4'],ult:'糖果屋 t10>*frz1 Theal4',con:['见面糖 s>Tsh6','黏牙 c>vul25@5','厚糖衣','跳跳糖 k>*dmg0.7','糖铺','冰糖葫芦 K4;c>!slow35@5 *dmg3']}};
 TREES.chengyuan.lead[2]='龙威 s>!weak18@8';
 const TREE=(()=>{
-const F={'':'全军','melee':'近战兵','rng':'远程兵','t0':'普通兵种',tank:'坦克',war:'战士',sin:'刺客',arc:'射手',mag:'法师',sup:'辅助'},ST={a:['攻击','%','atk'],H:['生命','%','hp'],r:['攻速','%','rate'],c:['暴击率','%','crit'],C:['暴击伤害','%','cdmg'],d:['护甲','','ar'],M:['魔抗','','mr'],m:['移速','%','spd'],R:['射程','','rng'],v:['吸血','%','ls'],D:['受到的伤害','%','dr']};
+const F={'':'全军','melee':'近战兵','rng':'远程兵','t0':'普通兵种',tank:'坦克',war:'战士',sin:'刺客',arc:'射手',mag:'法师',sup:'辅助'},ST={a:['攻击','%','atk'],H:['生命','%','hp'],r:['攻速','%','rate'],c:['暴击率','%','crit'],C:['暴击伤害','%','cdmg'],d:['护甲','','ar'],M:['魔抗','','mr'],m:['移速','%','spd'],R:['射程','','rng'],v:['吸血','%','ls'],D:['受到的伤害','%','dr'],q:['装填时间','%','load'],p:['每枪弹丸',' 颗','pel']};
 const GL={coin:'击杀金币',heal:'所有治疗效果',regen:'全军每秒回复生命',boss:'全军对 Boss 伤害',dot:'所有持续伤害',ccr:'全军被控制的时间',cdr:'全军招牌技能冷却',first:'每个兵第一次攻击伤害',eslow:'所有敌人移速',low:'生命低于一半的友军攻击'};
-const stats=s=>[...s.matchAll(/([aHrcCdMmRvD])([\d.]+)/g)].map(m=>[m[1],+m[2]]).filter(q=>q[1]);
-const sTxt=s=>stats(s).map(([k,v])=>`${ST[k][0]} ${k=='D'?'-':'+'}${v}${ST[k][1]}`).join('、');
-const sObj=s=>Object.fromEntries(stats(s).map(([k,v])=>[ST[k][2],ST[k][1]?v/100:v]));
+const stats=s=>[...s.matchAll(/([aHrcCdMmRvDqp])([\d.]+)/g)].map(m=>[m[1],+m[2]]).filter(q=>q[1]);
+const sTxt=s=>stats(s).map(([k,v])=>`${ST[k][0]} ${k=='D'||k=='q'?'-':'+'}${v}${ST[k][1]}`).join('、');
+const sObj=s=>Object.fromEntries(stats(s).map(([k,v])=>[ST[k][2],ST[k][1]=='%'?v/100:v]));
 // 解析一条效果码
 const parse=code=>code.split(';').map(q=>{const i=q.indexOf('>');if(i<0)return{t:'',a:[one(q)]};const tr=q.slice(0,i);return{t:tr[0],n:+tr.slice(1)||0,a:q.slice(i+1).split(' ').map(one)}});
 function one(s){let z='';if(s[0]=='*'||s[0]=='!'){z=s[0];s=s.slice(1)}let m;
  if(m=s.match(/^L:(\w*):(.+)$/))return{k:'L',f:m[1],o:sObj(m[2]),x:sTxt(m[2])};if(m=s.match(/^G([a-z]+)([\d.]+)$/))return{k:'G',g:m[1],v:+m[2]/100,w:+m[2]};if(m=s.match(/^(T?)buf:([^@]+)@([\d.]+)$/))return{k:'buf',team:!!m[1],o:sObj(m[2]),x:sTxt(m[2]),s:+m[3]};if(m=s.match(/^sum:([a-z]+)(\d+)$/))return{k:'sum',u:m[1],v:+m[2]};if(m=s.match(/^(T|W)?(heal|sh)([\d.]+)(?:x(\d+))?$/))return{k:m[2],w:m[1]||'',v:+m[3],n:+m[4]||0};
- if(m=s.match(/^(dmg|burn|poison|bleed|slow|stun|frz|vul|weak|arm|push|pull|gold|cd|inv)([\d.]+)?(?:@([\d.]+))?$/))return{k:m[1],v:+m[2]||0,s:+m[3]||0,z};if(m=s.match(/^([KSE])([\d.]+)$/))return{k:m[1],v:+m[2]};if(s=='O')return{k:'O'};if(/^([aHrcCdMmRvD][\d.]+)+$/.test(s))return{k:'P',o:sObj(s),x:sTxt(s)};throw Error('效果码写错：'+s)}
-const TR={h:n=>`每第 ${n} 次普攻，`,k:()=>'每击杀 1 个，',x:()=>'暴击时，',s:()=>'开战时，',c:()=>'放主动技能时，',l:n=>n>=99?'每场首次受伤时，':`每场生命首次低于 ${n}% 时，`,t:n=>`每 ${n} 秒，`,g:n=>`受到攻击时有 ${n}% 几率，`};
+ if(m=s.match(/^(dmg|burn|poison|bleed|slow|stun|frz|vul|weak|arm|push|pull|gold|cd|inv|ammo)([\d.]+)?(?:@([\d.]+))?$/))return{k:m[1],v:+m[2]||0,s:+m[3]||0,z};if(m=s.match(/^([KSE])([\d.]+)$/))return{k:m[1],v:+m[2]};if(s=='O')return{k:'O'};if(/^([aHrcCdMmRvDqp][\d.]+)+$/.test(s))return{k:'P',o:sObj(s),x:sTxt(s)};throw Error('效果码写错：'+s)}
+const TR={r:()=>'每次装填完，',e:()=>'打空子弹时，',h:n=>`每第 ${n} 次普攻，`,k:()=>'每击杀 1 个，',x:()=>'暴击时，',s:()=>'开战时，',c:()=>'放主动技能时，',l:n=>n>=99?'每场首次受伤时，':`每场生命首次低于 ${n}% 时，`,t:n=>`每 ${n} 秒，`,g:n=>`受到攻击时有 ${n}% 几率，`};
 function say(e){const z=e.z=='!'?'所有敌人':e.z=='*'?'目标附近的敌人':'目标';switch(e.k){
 case'P':return'自己'+e.x;case'L':return F[e.f]+e.x;case'G':return`${GL[e.g]} ${'ccr cdr eslow'.includes(e.g)?'-':'+'}${e.w}%`;case'K':return`主动技能冷却 -${e.v} 秒`;case'S':return`主动技能效果 +${e.v}%`;case'E':return`放技能后有 ${e.v}% 几率马上再放一次`;case'O':return'开战时主动技能已经就绪';
 case'buf':return`${e.team?'全军':'自己'}${e.x}，持续 ${e.s} 秒`;case'sum':return`召来 ${e.v} ${{turret:'座弩塔',wolf:'只影牙狼',axe:'个獠牙斧兵',shield:'个磐石卫',bers:'个双斧狂徒'}[e.u]}，只打这一场`;case'heal':return`${e.w=='T'?'全军':e.w=='W'?`生命最低的 ${e.n} 个友军`:'自己'}回复 ${e.v}% 生命`;case'sh':return`${e.w=='T'?'全军':e.w=='W'?`生命最低的 ${e.n} 个友军`:'自己'}获得 ${e.v}% 生命的护盾`;
-case'dmg':return`对${z}造成 ${e.v} 倍伤害`;case'burn':case'poison':case'bleed':return`让${z}${{burn:'灼烧',poison:'中毒',bleed:'流血'}[e.k]} ${e.s} 秒，每秒 ${e.v} 倍伤害`;case'slow':return`${z}移速 -${e.v}%，持续 ${e.s} 秒`;case'stun':return`打晕${z} ${e.v} 秒`;case'frz':return`冰冻${z} ${e.v} 秒`;case'vul':return`${z}受到的伤害 +${e.v}%，持续 ${e.s} 秒`;case'weak':return`${z}攻击 -${e.v}%，持续 ${e.s} 秒`;case'arm':return`${z}护甲 -${e.v}%，持续 ${e.s} 秒`;case'push':return`推开${z}`;case'pull':return`把${z}拉到一起`;case'gold':return`多得 ${e.v} 金币`;case'cd':return`主动技能冷却 -${e.v} 秒`;case'inv':return`自己无敌 ${e.v} 秒`}}
+case'dmg':return`对${z}造成 ${e.v} 倍伤害`;case'burn':case'poison':case'bleed':return`让${z}${{burn:'灼烧',poison:'中毒',bleed:'流血'}[e.k]} ${e.s} 秒，每秒 ${e.v} 倍伤害`;case'slow':return`${z}移速 -${e.v}%，持续 ${e.s} 秒`;case'stun':return`打晕${z} ${e.v} 秒`;case'frz':return`冰冻${z} ${e.v} 秒`;case'vul':return`${z}受到的伤害 +${e.v}%，持续 ${e.s} 秒`;case'weak':return`${z}攻击 -${e.v}%，持续 ${e.s} 秒`;case'arm':return`${z}护甲 -${e.v}%，持续 ${e.s} 秒`;case'push':return`推开${z}`;case'pull':return`把${z}拉到一起`;case'gold':return`多得 ${e.v} 金币`;case'cd':return`主动技能冷却 -${e.v} 秒`;case'ammo':return`立刻装回 ${e.v} 发子弹`;case'inv':return`自己无敌 ${e.v} 秒`}}
 const text=code=>parse(code).map(q=>(q.t?TR[q.t](q.n):'')+q.a.map(say).join('，')).join('；');
 const split=s=>{const i=s.indexOf(' ');return i<0?[s,'']:[s.slice(0,i),s.slice(i+1)]};
 // 统一成 {n 名字, d 说明, fx 解析后的效果}
