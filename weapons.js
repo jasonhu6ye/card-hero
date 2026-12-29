@@ -7,7 +7,7 @@ const WPN={
 w_langren:{h:'langren',g:'S',n:'苍白之爪',at:'c15a6',f1:['苍白撕裂','x>bleed0.2@4'],f2:['月蚀狂猎','c>buf:c10C40@9;k>cd1'],f3:['满月共鸣','K2;S15']},
 w_hanjiang:{h:'hanjiang',g:'S',n:'断岳',at:'a18H10',f1:['开刃','w>*bleed0.3@4 buf:D10@4'],f2:['饮血','w>heal6;k>cd0.5'],f3:['断岳共鸣','W2;S20']},
 w_kuangtu:{h:'kuangtu',g:'S',n:'亡命双响',at:'C24a8',f1:['滚烫枪管','r>buf:a18c8@4'],f2:['火药灼痕','h2>*burn0.3@3;k>cd0.4'],f3:['亡命共鸣','q25;K2']},
-w_jiushen:{h:'jiushen',g:'S',n:'壶中日月',at:'H16r10',f1:['敬君一杯','c>Tbuf:a8r8@8'],f2:['暖酒护身','c>Wsh15x3;k>cd0.4'],f3:['壶中共鸣','J1;K2']},
+w_jiushen:{h:'jiushen',g:'S',n:'壶中日月',at:'H16r10',f1:['敬君一杯','c>Tbuf:a8r8@8'],f2:['暖酒护身','c>Wsh15x3;k>cd0.4'],f3:['壶中共鸣','V25;K2']},
 w_hongyue:{h:'hongyue',g:'A',n:'震山鼓槌',at:'H18d12',f1:['余威','c>Tbuf:a15d12@8'],f2:['皮糙鼓厚','g20>sh6'],f3:['鼓心共鸣','S20']},
 w_qinghe:{h:'qinghe',g:'A',n:'百草灵杖',at:'H14M10r8',f1:['露泽','c>Tsh14 Tbuf:a15@8'],f2:['回春','t8>Wheal12x3'],f3:['百草共鸣','K3']},
 w_wuying:{h:'wuying',g:'A',n:'夜鸦双匕',at:'a14C20',f1:['噬影','k>buf:a10r10@6'],f2:['饮夜','x>heal3'],f3:['鸦群共鸣','S20']},
