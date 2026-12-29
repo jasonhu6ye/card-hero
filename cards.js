@@ -28,6 +28,7 @@ candy(c,q,r){S(c,'M-10,300L-10,220C40,190 90,226 130,206C180,184 220,214 250,200
 const star=(x,y,k)=>{let d='';for(let i=0;i<10;i++){const a=i*.628-1.57,q=i%2?k*.45:k;d+=(i?'L':'M')+(x+Math.cos(a)*q)+','+(y+Math.sin(a)*q)}return d+'Z'};
 // 飘在身前身后的小物件
 const BIT={
+link:(c,f)=>{for(const[x,k]of[[-6,1],[4,.5]]){c.lineWidth=7;c.strokeStyle=INK;c.beginPath();c.ellipse(x,0,7,5*k,0,0,7);c.stroke();c.lineWidth=3;c.strokeStyle=f;c.stroke()}},
 gear:(c,f)=>{let d='';for(let i=0;i<32;i++){const a=i*.19635,q=i%4<2?10:7.6;d+=(i?'L':'M')+Math.cos(a)*q+','+Math.sin(a)*q}S(c,d+'Z',f,2);E(c,0,0,3.200,3.200,'#7a4a2a',1.600)},
 qi:(c,f)=>{E(c,0,0,9,9,f,2);L(c,'M4,-3C0,-7 -6,-3 -4,2C-2,6 4,5 5,1','#aab6cc',2)},
 shell:(c,f)=>{S(c,'M-5,-11L5,-11L5,5L-5,5Z',f,2);S(c,'M-6,4L6,4L6,10L-6,10Z','#ffcf3f',2);L(c,'M-2,-8L-2,1','#ffffff90',1.6)},
@@ -57,6 +58,7 @@ langren_w:['night',['#1a0f2a','#a83a4a','#321a3a','#220f26','#5a2a4a'],'claws','
 kuangtu:['war',['#4a1a34','#ff9a4a','#8f3f34','#5f2830','#2b1a24'],'rays','#ffd070','shell','#e2432f','up','#d8701a','grin'],
 faming:['shop',['#2f3f6a','#ff9e5a','#6a5a8a','#3a2f58','#ffcf3f'],'rays','#ffd890','gear','#ffcf3f','up','#2f8f7a','grin'],
 jiushen:['sky',['#3a3f9a','#f2a0b8','#ffffff','#dfe6ff','#ffcf3f'],'rays','#ffe9b0','qi','#ffffff','cast','#2f9ad0','grin'],
+zhenyu:['gate',['#1b1230','#7a4fb0','#3d3656','#241c3a','#58306e'],'rays','#b98aff','link','#c3ccda','up','#6a3fa0','cold'],
 hanjiang:['peak',['#3a1220','#f0703a','#7a2f38','#4a1c28','#e2432f'],'slash','#ffb04a','fire','#ff8a1f','up','#c0301a','roar'],
 hongyue:['peak',['#2a3566','#8d7fd0','#4d5590','#3a3f70','#e2432f'],'flash','#ffe066','bolt','#ffe066','up','#d8902a','roar'],
 qinghe:['wood',['#8fe0c0','#eaffd8','#5fae5a','#3f8a4a','#7ccf5f'],'sun','#fff6c0','leaf','#b5ee7a','cast','#3f9a4a','smile'],
