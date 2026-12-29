@@ -103,12 +103,37 @@ em{position:absolute;top:3px;right:6px;width:15px;height:15px;border-radius:50%;
 .cn p small{flex:1;font-size:14px;color:#d8c8dc}
 .cn canvas{width:36px;height:36px;border:3px solid var(--ink);border-radius:10px;background:var(--c)}
 .cn p button{min-height:40px;padding:0 14px;border:3px solid var(--ink);border-radius:12px;background:#6d5a78;font-size:16px}
-.cn div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-.cn div button{display:flex;align-items:center;gap:5px;min-height:42px;padding:3px 5px;border:3px solid var(--ink);border-radius:11px;background:#362b3e;color:#b9a9c0;font-size:14px;line-height:1.15;text-align:left}
-.cn div i{flex:none;font-style:normal;width:20px;height:20px;line-height:20px;border-radius:50%;background:#1d1420;text-align:center;font-size:13px}
-.cn div .on{background:#c9791a;color:#fff;box-shadow:inset 0 0 0 2px #ffe08a}
+.cn .cg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.cn .cg button{display:flex;align-items:center;gap:5px;min-height:42px;padding:3px 5px;border:3px solid var(--ink);border-radius:11px;background:#362b3e;color:#b9a9c0;font-size:14px;line-height:1.15;text-align:left}
+.cn .cg i{flex:none;font-style:normal;width:20px;height:20px;line-height:20px;border-radius:50%;background:#1d1420;text-align:center;font-size:13px}
+.cn .cg .on{background:#c9791a;color:#fff;box-shadow:inset 0 0 0 2px #ffe08a}
 .cn .cd{display:block;margin:8px 0 0;font-size:15px;line-height:1.45;color:#eadfee}
 .cn .cd b{color:var(--gold)}
+.cn dl{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;align-items:center;margin:0 0 8px;font-size:15px}
+.cn dt{color:#d8c8dc}
+.cn dd{margin:0}
+.sg{display:flex;gap:4px}
+.sg button,.ca{flex:1;min-width:0;min-height:38px;padding:0 2px;border:3px solid var(--ink);border-radius:10px;background:#362b3e;color:#cbbbd2;font-size:14px;white-space:nowrap}
+.ca{width:100%}
+.sg .on{background:#c5402e;color:#fff;box-shadow:inset 0 0 0 2px #ff8b6b}
+.md{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.md button{border:3px solid var(--ink);border-radius:14px;background:#4a3d52;padding:7px 4px;line-height:1.25;text-align:center}
+.md span,.md small{display:block}
+.md span{font-size:17px}
+.md small{font-size:13px;color:#d8c8dc}
+.md .on,.tg2 .on{background:#c5402e;box-shadow:inset 0 0 0 3px #ff8b6b}
+.md .on small{color:#fff}
+.bs{margin:8px 0 0}
+.lvr{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;text-align:center;font-size:19px}
+.lvr button{min-height:46px;border:3px solid var(--ink);border-radius:12px;background:#6d5a78;font-size:26px}
+.lvr button:disabled{opacity:.4}
+.lvr small{margin-left:8px;font-size:15px;color:#d8c8dc}
+.tg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tg2 button{min-height:44px;border:3px solid var(--ink);border-radius:12px;background:#4a3d52;font-size:16px}
+#train h4{margin:2px 0 0;font-weight:400;font-size:28px;text-align:center}
+#train .en{justify-content:center;gap:6px;margin-bottom:6px}
+#train .ds2{font-size:13px;color:#d8c8dc}
+#train.end{background:#1d1420ee;border-color:var(--gold)}
 .stk{position:sticky;bottom:0;background:#3a2f42;padding:10px 0 4px;margin-top:12px}.grn{background:#4c9a4a}
 .skyw{border:3px solid var(--ink);border-radius:16px;overflow:hidden}.skyw canvas{display:block;width:100%}.cl{list-style:none;margin:10px 0 0;padding:0}.cl li{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:7px;border:3px solid var(--ink);border-radius:14px;background:#4a3d52}.cl li>b{flex:none;width:32px;height:32px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-weight:400;background:#2b2232;color:#a89ab0}.cl li.on{background:#4b4280}.cl li.on>b{background:var(--gold);color:var(--ink)}.cl div{flex:1}.cl h3{margin:0;font-weight:400;font-size:18px}.cl p{margin:0;font-size:15px;line-height:1.35;color:#e8dcea;text-wrap:pretty}
 #pull{display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:20px 10px;z-index:5;background:#1d1420f2}.pg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:470px}.fl{position:relative;width:min(27vw,120px);aspect-ratio:.63;perspective:700px;animation:deal .35s backwards}.n1 .fl{width:min(62vw,270px)}.n10 .fl{width:min(21.500vw,104px);max-width:calc((100vh - 190px)/4.900)}
@@ -139,5 +164,5 @@ em{position:absolute;top:3px;right:6px;width:15px;height:15px;border-radius:50%;
 <section id="over" hidden><h2 class="out" id="ot"></h2><p id="op"></p><div id="loot"></div><div class="row"><button class="btn big out" id="again"></button><button class="btn" id="back">退回选门再试</button></div></section>
 <section id="quitBox" hidden><p style="font-size:26px">现在回营地？</p><p>会带走已经得到的材料，这次出征就结束了。</p><div class="row"><button class="btn hot" id="stay">继续打</button><button class="btn" id="leave">回营地</button></div></section>
 <div id="toast" role="status"></div><div id="live" aria-live="polite"></div>
-<script src="data.js?v=12"></script><script src="art.js?v=12"></script><script src="heroes.js?v=12"></script><script src="cards.js?v=12"></script><script src="trees.js?v=12"></script><script src="weapons.js?v=12"></script><script src="meta.js?v=12"></script><script src="home.js?v=12"></script><script src="game.js?v=12"></script>
+<script src="data.js?v=13"></script><script src="art.js?v=13"></script><script src="heroes.js?v=13"></script><script src="cards.js?v=13"></script><script src="trees.js?v=13"></script><script src="weapons.js?v=13"></script><script src="meta.js?v=13"></script><script src="home.js?v=13"></script><script src="game.js?v=13"></script>
 </body></html>

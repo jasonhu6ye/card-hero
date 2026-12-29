@@ -27,7 +27,12 @@ for(const d of Object.values(D))if(d.role){const r=ROLE[d.role];d.spd=r.spd;d.ar
 const UNITS=Object.keys(D).filter(k=>D[k].role);
 // 召唤物
 // 训练场的对手
-const SPAR={d1:{n:'稻草人',d:'一个，不还手',i:'dummy',l:[['dummy',1]]},d5:{n:'稻草人群',d:'五个，试范围技能',i:'dummy',l:[['dummy',5]]},bone:{n:'骨兵队',d:'会还手，打完再来',i:'bone',l:[['bone',10],['bbow',4]]},boss:{n:'枯骨王',d:'两个，会还手',i:'bking',l:[['bking',2]]}};
+const SPAR={d1:{n:'稻草人',d:'一个，不还手',i:'dummy',l:[['dummy',1]]},d5:{n:'稻草人群',d:'五个，试范围技能',i:'dummy',l:[['dummy',5]]},
+iron:{n:'铁甲木桩',d:'三个，护甲 200',i:'dummy',l:[['dummy',3]],o:{ar:200},tag:'甲'},rune:{n:'符文木桩',d:'三个，魔抗 200',i:'dummy',l:[['dummy',3]],o:{mr:200},tag:'抗'},
+bone:{n:'骨兵队',d:'近战为主，带弓手',i:'bone',l:[['bone',10],['bbow',4]]},shoot:{n:'远程队',d:'弓手和磷火',i:'bbow',l:[['bbow',8],['wisp',4]]},heavy:{n:'重甲队',d:'铁盔骨将，皮厚',i:'brute',l:[['brute',6]]},swarm:{n:'骨兵潮',d:'24 个一起上',i:'bone',l:[['bone',24]]},
+boss:{n:'枯骨王',d:'两个大个子',i:'bking',l:[['bking',2]]},ice:{n:'霜甲王',d:'四个，魔抗高',i:'fking',l:[['fking',4]]},dragon:{n:'霜翼巨龙',d:'会放冰冻法阵',i:'whelp',l:[['dragon',1]]}};
+// 训练模式；无尽模式的敌人每波换一种，越来越强
+const TMODE={free:{n:'自由练习',d:'随便打，不限时间'},t30:{n:'限时测伤',d:'30 秒打出最多伤害'},wave:{n:'无尽波次',d:'敌人一波比一波强'}},WAVES=[[['bone',8]],[['bone',8],['bbow',4]],[['brute',3],['bone',6]],[['bbow',6],['wisp',3]],[['bking',1],['bone',8]],[['brute',5],['wisp',3]],[['fking',3],['bbow',4]],[['bking',2],['wisp',4]]],WGAIN=1.22;
 Object.assign(D,{dummy:{n:'稻草人',hp:20000,atk:0,cd:9,rng:0,spd:0,ar:0,r:17,s:1.25,row:0,coin:0,crit:0},whelp:{n:'幼龙',hp:3000,atk:300,cd:1,rng:120,spd:90,ar:10,r:14,s:.9,row:0,splash:30,shot:'fire',crit:.1},turret:{n:'弩塔',hp:1800,atk:130,cd:1,rng:230,spd:0,ar:20,r:12,s:.85,row:2,crit:.1},wall:{n:'石墙',hp:5000,atk:0,cd:9,rng:0,spd:0,ar:20,r:24,s:1,row:-1,crit:0,obj:1},puppet:{n:'木偶',hp:5000,atk:0,cd:1,rng:0,spd:55,ar:0,r:13,s:.95,row:-1,crit:0,obj:1}});
 const CHAPTERS=['枯骨墓园','断碑荒坡','枯藤沼泽','鬼火渡口','骸骨大殿','霜风隘口','冰封湖','雪狼岭','寒冰王庭','霜龙巢穴'],CH_THEME=[0,1,2,2,0,3,3,1,3,3];
 const FOE_HP=2.6,FOE_ATK=1.7,GROW=1.6;
