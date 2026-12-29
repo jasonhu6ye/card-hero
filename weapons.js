@@ -1,27 +1,27 @@
 /* ---------- 英雄武器 ----------
 只加属性和特殊效果，不改变英雄的攻击方式。A 级以上英雄才能装备。
 专属武器 g:'A'（h 是主人）；S 级专属武器由策划设计，写进这里并把 g 设为 'S' 就会自动进卡池。通用武器 g:'B'（r 是职业）。
-at 是 1 级属性码，f1 是开局就有的效果，f2 是武器 10 级解锁的效果（效果码见 trees.js） */
-const WGR={S:GRADE.S,A:GRADE.A,B:GRADE.B},WRATE={S:2,A:8,B:30,N:60},WCAP=20,WREF=5,W2LV=10;
+at 是 1 级属性码，f1 是开局就有的效果，f2 是 40 级解锁的效果，f3 是 80 级解锁的共鸣（只有专属武器有，强化主人的技能）（效果码见 trees.js） */
+const WGR={S:GRADE.S,A:GRADE.A,B:GRADE.B},WRATE={S:2,A:8,B:30,N:60},WCAP=90,WREF=5,WGROW=.02,WREFV=.1,W2LV=40,W3LV=80;
 const WPN={
-w_langren:{h:'langren',g:'S',n:'苍白之爪',at:'c15a12',f1:['苍白撕裂','x>bleed0.3@4'],f2:['月蚀狂猎','c>buf:c10C40@9;k>cd1']},
-w_hongyue:{h:'hongyue',g:'A',n:'震山鼓槌',at:'H18d10',f1:['余威','c>Tbuf:a12d10@6'],f2:['皮糙鼓厚','g15>sh6']},
-w_qinghe:{h:'qinghe',g:'A',n:'百草灵杖',at:'H16r10M8',f1:['露泽','c>Tsh8'],f2:['回春','t10>Wheal12x3']},
-w_wuying:{h:'wuying',g:'A',n:'夜鸦双匕',at:'a18c6C20',f1:['噬影','k>buf:a7@6'],f2:['饮夜','x>heal3']},
-w_hongxiao:{h:'hongxiao',g:'A',n:'赤霞长绫',at:'a16v5',f1:['护身绫','c>sh15 buf:D12@8'],f2:['越战越勇','k>heal3']},
-w_modou:{h:'modou',g:'A',n:'天工弩匣',at:'a18R15',f1:['急令','c>Tbuf:r12@6'],f2:['自动上弦','k>cd0.5']},
-w_chengyuan:{h:'chengyuan',g:'A',n:'苍龙枪',at:'a16d12',f1:['龙吟','c>!weak15@6'],f2:['龙血','l50>heal20 buf:a25@8']},
-w_guanwei:{h:'guanwei',g:'A',n:'二十八宿盘',at:'a18c6C20',f1:['星轨','x>cd0.3'],f2:['凶兆','c>*vul15@5']},
-w_kongji:{h:'kongji',g:'A',n:'伏魔禅杖',at:'H18M14',f1:['梵音','c>Theal8'],f2:['不坏','l50>inv2 Tsh10']},
-w_xiaochuan:{h:'xiaochuan',g:'A',n:'白虎战刀',at:'a16r8',f1:['啸林','c>Tbuf:a12@6'],f2:['虎步','s>buf:a20m20@8']},
-w_cangyin:{h:'cangyin',g:'A',n:'沧海珠',at:'a16H10M10',f1:['寒潮','c>!slow20@5 !vul10@5'],f2:['潮生','t9>Theal4']},
+w_langren:{h:'langren',g:'S',n:'苍白之爪',at:'c15a6',f1:['苍白撕裂','x>bleed0.2@4'],f2:['月蚀狂猎','c>buf:c10C40@9;k>cd1'],f3:['满月共鸣','K2;S15']},
+w_hongyue:{h:'hongyue',g:'A',n:'震山鼓槌',at:'H18d12',f1:['余威','c>Tbuf:a15d12@8'],f2:['皮糙鼓厚','g20>sh6'],f3:['鼓心共鸣','S20']},
+w_qinghe:{h:'qinghe',g:'A',n:'百草灵杖',at:'H14M10r8',f1:['露泽','c>Tsh14 Tbuf:a15@8'],f2:['回春','t8>Wheal12x3'],f3:['百草共鸣','K3']},
+w_wuying:{h:'wuying',g:'A',n:'夜鸦双匕',at:'a14C20',f1:['噬影','k>buf:a10r10@6'],f2:['饮夜','x>heal3'],f3:['鸦群共鸣','S20']},
+w_hongxiao:{h:'hongxiao',g:'A',n:'赤霞长绫',at:'a20v5',f1:['护身绫','c>sh10 buf:D10@8'],f2:['越战越勇','k>heal3 buf:r12@5'],f3:['绫舞共鸣','S20']},
+w_modou:{h:'modou',g:'A',n:'天工弩匣',at:'a14R20',f1:['急令','c>Tbuf:r12@6'],f2:['自动上弦','k>cd0.5'],f3:['木鸢共鸣','S20']},
+w_chengyuan:{h:'chengyuan',g:'A',n:'苍龙枪',at:'a20d12',f1:['龙吟','c>!weak15@6'],f2:['龙血','l50>heal20 buf:a25@10'],f3:['龙息共鸣','S20']},
+w_guanwei:{h:'guanwei',g:'A',n:'二十八宿盘',at:'a12c5C10',f1:['星轨','x>cd0.1'],f2:['凶兆','c>*vul12@5'],f3:['星坠共鸣','S15']},
+w_kongji:{h:'kongji',g:'A',n:'伏魔禅杖',at:'H16M14',f1:['梵音','c>Theal10 Tsh8 Tbuf:a15@8'],f2:['不坏','l50>inv2 Tsh10'],f3:['金钟共鸣','K4']},
+w_xiaochuan:{h:'xiaochuan',g:'A',n:'白虎战刀',at:'a18r8',f1:['啸林','c>Tbuf:a12@6 sh20'],f2:['虎步','s>buf:a20m20@8;k>heal3'],f3:['虎啸共鸣','K3']},
+w_cangyin:{h:'cangyin',g:'A',n:'沧海珠',at:'a18H10M8',f1:['寒潮','c>!slow20@5 !vul10@5'],f2:['潮生','t8>Theal6'],f3:['潮歌共鸣','S20']},
 g_tank:{r:'tank',g:'B',n:'玄铁重盾',at:'H12',f1:['硬挡','s>sh15'],f2:['站稳','l50>sh15']},
 g_war:{r:'war',g:'B',n:'百炼长刀',at:'a12',f1:['血勇','k>heal2'],f2:['开阵','s>buf:a10@8']},
 g_sin:{r:'sin',g:'B',n:'淬毒短刃',at:'a12',f1:['毒锋','x>poison0.2@4'],f2:['疾步','s>buf:r15@8']},
 g_arc:{r:'arc',g:'B',n:'铁胎弓',at:'a12',f1:['瞄准','s>buf:c10@8'],f2:['追猎','k>buf:r5@5']},
 g_mag:{r:'mag',g:'B',n:'青木法杖',at:'a12',f1:['聚灵','s>cd3'],f2:['余烬','c>*burn0.2@3']},
 g_sup:{r:'sup',g:'B',n:'安神香炉',at:'H12',f1:['安神','c>Theal3'],f2:['暖香','t12>Wheal8x2']}};
-for(const id in WPN){const w=WPN[id];w.id=id;w.role=w.h?HERO[w.h].role:w.r;w.p1=EFX.parse(w.f1[1]);w.p2=EFX.parse(w.f2[1]);w.base=EFX.parse(w.at)[0].a[0].o;w.d1=EFX.text(w.f1[1]);w.d2=EFX.text(w.f2[1])}
+for(const id in WPN){const w=WPN[id];w.id=id;w.role=w.h?HERO[w.h].role:w.r;w.p1=EFX.parse(w.f1[1]);w.p2=EFX.parse(w.f2[1]);w.base=EFX.parse(w.at)[0].a[0].o;w.d1=EFX.text(w.f1[1]);w.d2=EFX.text(w.f2[1]);if(w.f3){w.p3=EFX.parse(w.f3[1]);w.d3=EFX.text(w.f3[1])}}
 const WNAME={atk:'攻击',hp:'生命',rate:'攻速',crit:'暴击率',cdmg:'暴击伤害',ar:'护甲',mr:'魔抗',rng:'射程',ls:'吸血',spd:'移速',dr:'减伤'};
 /* 武器图：竖着画（头朝上，范围约 ±88），再统一斜放 */
 Art.weapon=(()=>{const{S,E,L}=Art,W='#fff',ST='#dfe6ee',SD='#9fb0c4',GO='#ffcf3f',GD='#d98f1c',WD='#8a5630';
