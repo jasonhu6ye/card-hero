@@ -3,12 +3,12 @@ const Meta=(()=>{
 const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const one=()=>({lv:1,bt:0,con:0,dup:0,tal:[0,0,0],t2:{s:0,l:0,u:0}});
 // 旧存档：以前用重复卡做的突破保留，同样的次数直接换成命座
-const norm=m=>{for(const o of Object.values(m.own)){if(o.con==null){o.con=Math.min(6,o.bt+o.dup);o.dup=0}if(!o.t2)o.t2={s:0,l:0,u:0}}return m};
+const norm=m=>{for(const o of Object.values(m.own)){if(o.con==null){o.con=Math.min(6,o.bt+o.dup);o.dup=0}if(!o.t2)o.t2={s:0,l:0,u:0};o.lv=Math.min(90,o.lv)}return m};
 const fresh=()=>({v:2,gold:600,book:120,crystal:0,stone:0,ticket:10,emblem:{},own:{amu:one()},team:['amu'],ch:1,sel:1,last:Date.now()-2*36e5,day:day(),runs:0,gear:{},bag:{},tal:{},pA:0,pS:0,wpn:{},wt:10,iron:0,pW:0,drawn:0,auto:1});
 let m=fresh();try{const s=JSON.parse(localStorage.ch_meta||'null');if(s&&s.v==2)m=norm({...m,...s})}catch{}
 const save=()=>{try{localStorage.ch_meta=JSON.stringify(m)}catch{}};
 const tick=()=>{if(m.day!=day()){m.day=day();m.runs=0;m.ticket+=2;m.wt++;save();return true}};tick();
-const T=k=>m.tal[k]||0,cap=id=>20+16*m.own[id].bt,slots=()=>1+(m.ch>1)+(m.ch>2);
+const T=k=>m.tal[k]||0,cap=id=>20+14*m.own[id].bt,slots=()=>1+(m.ch>1)+(m.ch>2);
 const gearV=k=>{const g=m.gear[k];return g?GEAR[k].v[g.tier]*(1+(g.plus||0)*.1):0};
 const grow=o=>(1+.05*(o.lv-1))*(1+.2*o.bt);
 // 兵种跟着上阵英雄的平均成长走
