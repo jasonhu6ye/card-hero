@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <title>卡片英雄</title>
-<meta name="claude:search" content="卡片英雄: a cartoon hero-collection game in Chinese. Draw hero cards, level them up, light their own talent trees, then lead them into auto battles against skeletons and an ice dragon. Portrait, thick-outlined hand-drawn canvas art. Also: 英雄养成, 抽卡, 自动战斗, 天赋树, 选卡闯关.">
+<meta name="claude:search" content="卡片英雄: a cartoon hero-collection game in Chinese. Draw hero cards, level them up, light their own talent trees, then lead a team of heroes into battles against skeletons and an ice dragon. Portrait, thick-outlined hand-drawn canvas art. Also: 英雄养成, 抽卡, 自动战斗, 天赋树, 闯关.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
 <style>
@@ -22,18 +22,6 @@ button.pill:active{transform:translateY(3px);box-shadow:none}
 #spd{min-width:52px;justify-content:center}
 #snd{width:48px;padding:0;justify-content:center}
 #snd svg{width:24px;height:24px}
-#sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,620px);padding:0 12px 16px;text-align:center}
-#sheet h2{margin:0 0 10px;font-size:27px;font-weight:400;line-height:1.1}
-#cards{display:flex;justify-content:center;gap:12px}
-.card{flex:0 1 168px;border:4px solid var(--ink);border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 4px var(--lit,#c3c9d6),0 6px 0 var(--ink);padding:12px 6px 12px;display:flex;flex-direction:column;align-items:center;animation:deal .4s backwards cubic-bezier(.2,1.5,.5,1);transition:transform .15s,opacity .2s}
-.card.adv{position:relative}.card.adv::before{content:'困难奖励';position:absolute;top:-17px;background:var(--red);border:3px solid var(--ink);border-radius:10px;padding:0 8px;font-size:15px}
-.card canvas{width:104px;height:104px;max-width:100%;object-fit:contain}
-.card b{font-weight:400;font-size:27px;line-height:1}
-.card i{font-style:normal;font-size:20px;line-height:1.3}
-.card small{font-size:14px;line-height:1.25;min-height:2.5em;padding:0 4px;color:#fff}
-.card.sel{transform:scale(1.07);box-shadow:inset 0 0 0 4px #fff,0 0 0 5px #fff27a,0 0 30px #fff27a}
-.card.no{opacity:0;transform:translateY(60px)}
-@keyframes deal{from{transform:translateY(140px) rotate(14deg);opacity:0}}
 .row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
 .btn{min-height:48px;border:3px solid var(--ink);border-radius:16px;padding:0 16px;background:#6d5877;box-shadow:0 4px 0 var(--ink);display:inline-flex;align-items:center;gap:7px;font-size:18px}
 .btn:active{transform:translateY(4px);box-shadow:none}
@@ -163,10 +151,10 @@ em{position:absolute;top:3px;right:6px;width:15px;height:15px;border-radius:50%;
 #toast{position:fixed;left:50%;top:24%;transform:translateX(-50%);background:#1d1420f0;border:3px solid var(--gold);border-radius:14px;padding:8px 18px;opacity:0;pointer-events:none;z-index:9;width:max-content;max-width:88vw;text-align:center}#toast.go{animation:toast 2s}@keyframes toast{0%{opacity:0;transform:translate(-50%,14px)}12%,75%{opacity:1;transform:translate(-50%,0)}}
 .door{position:fixed;border-radius:24px}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:380px){.pill{padding:0 9px}.card canvas{width:84px;height:84px}}
-@media(max-height:640px){.card canvas{width:72px;height:72px}.card small{min-height:0}.row{margin-top:12px}}
+@media(max-width:380px){.pill{padding:0 9px}}
+@media(max-height:640px){.row{margin-top:12px}}
 @media(max-height:600px){.grow{min-height:30px}#nav button{height:54px}#nav .on{height:60px}.big{min-height:52px;font-size:22px}}
-@media(prefers-reduced-motion:reduce){.card,.fl{animation:none}.bk,.ft{transition:none}}
+@media(prefers-reduced-motion:reduce){.fl{animation:none}.bk,.ft{transition:none}}
 </style></head><body>
 <canvas id="cv" aria-label="战场"></canvas>
 <div id="hud" hidden>
@@ -177,13 +165,11 @@ em{position:absolute;top:3px;right:6px;width:15px;height:15px;border-radius:50%;
  <button class="pill" id="spd" aria-label="战斗速度">1倍</button>
 </div>
 <div id="skills" hidden></div><div id="train" hidden></div>
-<section id="sheet" hidden><h2 class="out" id="sheetT"></h2><div id="cards"></div><p class="out" id="pop" style="margin:10px 0 0"></p>
- <div class="row"><button class="btn" id="reroll">换一批 <span class="coin"></span><span id="rc"></span></button><button class="btn" id="both">全都要 <span class="coin"></span><span id="bc"></span></button><button class="btn" id="skip">不要，换 20 金币</button></div></section>
 <div id="doors" hidden><button class="door" id="d0"></button><button class="door" id="d1"></button></div>
 <section id="home" hidden><div id="res"></div><div id="body"></div><nav id="nav"></nav></section>
 <section id="detail" hidden></section><section id="dojo" hidden></section><section id="pull" hidden></section>
 <section id="over" hidden><h2 class="out" id="ot"></h2><p id="op"></p><div id="loot"></div><div class="row"><button class="btn big out" id="again"></button><button class="btn" id="back">退回选门再试</button></div></section>
 <section id="quitBox" hidden><p style="font-size:26px">现在回营地？</p><p>会带走已经得到的材料，这次出征就结束了。</p><div class="row"><button class="btn hot" id="stay">继续打</button><button class="btn" id="leave">回营地</button></div></section>
 <div id="toast" role="status"></div><div id="live" aria-live="polite"></div>
-<script src="data.js?v=43"></script><script src="art.js?v=43"></script><script src="heroes.js?v=43"></script><script src="cards.js?v=43"></script><script src="trees.js?v=43"></script><script src="weapons.js?v=43"></script><script src="meta.js?v=43"></script><script src="home.js?v=43"></script><script src="game.js?v=43"></script>
+<script src="data.js?v=44"></script><script src="art.js?v=44"></script><script src="heroes.js?v=44"></script><script src="cards.js?v=44"></script><script src="trees.js?v=44"></script><script src="weapons.js?v=44"></script><script src="meta.js?v=44"></script><script src="home.js?v=44"></script><script src="game.js?v=44"></script>
 </body></html>

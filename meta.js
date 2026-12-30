@@ -1,4 +1,4 @@
-// 养成存档：只存在这台设备的浏览器里。能养成的只有英雄，兵种没有等级
+// 养成存档：只存在这台设备的浏览器里。出战和养成的都是英雄卡片
 const Meta=(()=>{
 const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const one=()=>({lv:1,bt:0,con:0,dup:0,tal:[0,0,0],t2:{s:0,l:0,u:0}});
@@ -8,7 +8,7 @@ const drop=m=>{let n=0;for(const id in m.own)if(!HERO[id]){const o=m.own[id],l=(
  for(const w in m.wpn)if(!WPN[w]){const q=m.wpn[w];for(let l=1;l<q.lv;l++)m.iron+=Math.ceil(l/6);m.wt+=10*(1+q.ref);n++;delete m.wpn[w];for(const o of Object.values(m.own))if(o.wp==w)delete o.wp}
  const ok=L=>L.filter(h=>HERO[h]);m.team=ok(m.team);if(!m.team.length){m.own.amu=m.own.amu||one();m.team=['amu']}const g=m.dojo;if(g){if(g.team&&!(g.team=ok(g.team)).length)g.team=[...m.team];if(g.duel){g.duel.team=g.duel.team.map(ok);if(g.duel.team.some(L=>!L.length))delete g.duel}}m.pX=m.pX||0;if(n)m.refund=1;return m};
 const norm=m=>{drop(m);for(const o of Object.values(m.own)){if(o.con==null){o.con=Math.min(6,o.bt+o.dup);o.dup=0}if(!o.t2)o.t2={s:0,l:0,u:0};o.lv=Math.min(90,o.lv)}if(m.wv!=2){for(const q of Object.values(m.wpn||{}))q.lv=Math.min(90,1+Math.round((q.lv-1)*89/19));m.wv=2}return m};
-const fresh=()=>({v:2,gold:600,book:120,crystal:0,stone:0,ticket:10,emblem:{},own:{amu:one()},team:['amu'],ch:1,sel:1,last:Date.now()-2*36e5,day:day(),runs:0,gear:{},bag:{},tal:{},pA:0,pS:0,pX:0,wpn:{},wv:2,wt:10,iron:0,pW:0,drawn:0,auto:1});
+const fresh=()=>({v:2,gold:600,book:120,crystal:0,stone:0,ticket:10,emblem:{},own:{amu:one(),laowang:one(),doudou:one()},team:['amu','laowang','doudou'],ch:1,sel:1,last:Date.now()-2*36e5,day:day(),runs:0,gear:{},bag:{},tal:{},pA:0,pS:0,pX:0,wpn:{},wv:2,wt:10,iron:0,pW:0,drawn:0,auto:1});
 let m=fresh();try{const s=JSON.parse(localStorage.ch_meta||'null');if(s&&s.v==2)m=norm({...m,wv:0,...s})}catch{}
 // 训练场配装：开练时临时换掉上场英雄的等级、天赋、命座和武器，结束后换回来；期间存档写的仍是真实数据
 let trial=null;/* 退还只算一次 */setTimeout(()=>m.refund&&save(),0);
@@ -19,10 +19,10 @@ function setDuel(L){endTrial();const v=L.map(b=>{setTrial(b);const q={own:m.own,
 const view=i=>{if(trial&&trial.v){m.own=trial.v[i].own;m.wpn=trial.v[i].wpn}};
 function setTrial(b){endTrial();if(!b)return;trial={m,own:m.own,wpn:m.wpn,gear:m.gear,tal:m.tal};m.own={...m.own};m.wpn={...m.wpn};for(const id in b){const q=b[id],o=JSON.parse(JSON.stringify(m.own[id]||one()));if(q.lv){o.lv=q.lv;o.bt=Math.max(0,Math.min(5,Math.ceil((q.lv-20)/14)))}if(q.tal=='0'){o.tal=[0,0,0];o.t2={s:0,l:0,u:0}}else if(q.tal=='a'||q.tal=='b'){o.tal=[1,q.tal,1];o.t2={s:3,l:3,u:1}}if(q.con)o.cons=q.con;if(q.wp>=0&&q.wp!=null&&wUse(id)){delete o.wp;if(q.wp>0){const w=wList(id).find(w=>WPN[w].h)||wList(id)[0];m.wpn[w]={lv:q.wp,ref:(trial.wpn[w]||{ref:0}).ref};o.wp=w}}m.own[id]=o}}
 const tick=()=>{if(m.day!=day()){m.day=day();m.runs=0;m.ticket+=2;m.wt++;save();return true}};tick();
-const T=k=>m.tal[k]||0,cap=id=>20+14*m.own[id].bt,slots=()=>1+(m.ch>1)+(m.ch>2);
+const T=k=>m.tal[k]||0,cap=id=>20+14*m.own[id].bt,slots=()=>3;
 const gearV=k=>{const g=m.gear[k];return g?GEAR[k].v[g.tier]*(1+(g.plus||0)*.1):0};
 const grow=o=>(1+.05*(o.lv-1))*(1+.2*o.bt);
-// 兵种跟着上阵英雄的平均成长走
+// 英雄召来的帮手跟着上阵英雄的平均成长走
 const troop=()=>m.team.reduce((a,t)=>a+grow(m.own[t]),0)/m.team.length;
 // 武器：属性随等级和精炼长，效果随等级解锁，都不改变攻击方式
 const wAttr=w=>{const q=m.wpn[w]||{lv:1,ref:0},k=(1+WGROW*(q.lv-1))*(1+WREFV*q.ref),o={};for(const e in WPN[w].base)o[e]=WPN[w].base[e]*k;return o};
