@@ -43,3 +43,6 @@ D.page={n:'学徒',hp:4000,atk:0,cd:9,rng:0,spd:0,ar:0,mr:0,r:13,s:1,row:3,crit:
 const TBOSS={bking:'枯骨王',fking:'霜甲王',dragon:'霜翼巨龙'},TCURE={dot:['持续伤害','每半秒掉一点血'],burst:['间歇爆发','每 4 秒重击一个人'],all:['全队伤害','每 3 秒全队一起挨打']};
 // 护卫：每 gap 秒来一批，T 秒内学徒不倒就算成功；治疗：lv 三档强度，伤害按最大生命的比例；生存：每 up 秒敌人攻击再涨一半
 const TNUM={guard:{T:60,gap:7,list:[['bone',5],['brute',1],['bbow',2]],up:1.12},cure:{T:60,lv:[.6,1,1.6],dot:.025,burst:.5,all:.2},boss:{T:180,k:[1,10,50]},surv:{T:300,gap:3,max:16,up:20,list:['bone','bone','bbow','brute','bone','wisp','fking']}};
+
+// 大数字统一用 万、亿、万亿；满 100 就不带小数
+const NUM=n=>{n=Math.round(n);const a=Math.abs(n),f=(v,u)=>(Math.abs(v)>=99.95?v.toFixed(0):v.toFixed(1).replace('.0',''))+u;return a<1e4?''+n:a<99995e3?f(n/1e4,'万'):a<99995e7?f(n/1e8,'亿'):f(n/1e12,'万亿')};
