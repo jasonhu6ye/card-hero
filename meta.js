@@ -6,9 +6,9 @@ const one=()=>({lv:1,bt:0,con:0,dup:0,tal:[0,0,0],t2:{s:0,l:0,u:0}});
 // 已下架的英雄和武器：从存档里清掉，花掉的材料全退，每张英雄卡退 10 张英雄令、每把武器退 10 张武器令
 const drop=m=>{let n=0;for(const id in m.own)if(!HERO[id]){const o=m.own[id],l=(o.lv||1)-1,k=l*(l+1)/2,t=o.t2||{s:0,l:0,u:0};m.gold+=100*k;m.book+=20*k;for(let i=0;i<(o.bt||0);i++){m.gold+=BT_COST[i][0];m.stone+=BT_COST[i][1]}let e=t.u?ULT_COST:0;(o.tal||[]).forEach((v,i)=>{if(v)e+=TAL_COST[i]});for(const b of['s','l'])for(let i=0;i<t[b];i++)e+=TAL2_COST[i];m.emblem.mag=(m.emblem.mag||0)+e;const c=1+(o.con||0)+(o.dup||0);m.ticket+=10*c;n+=c;delete m.own[id]}
  for(const w in m.wpn)if(!WPN[w]){const q=m.wpn[w];for(let l=1;l<q.lv;l++)m.iron+=Math.ceil(l/6);m.wt+=10*(1+q.ref);n++;delete m.wpn[w];for(const o of Object.values(m.own))if(o.wp==w)delete o.wp}
- const ok=L=>L.filter(h=>HERO[h]);m.team=ok(m.team);if(!m.team.length){m.own.amu=m.own.amu||one();m.team=['amu']}const g=m.dojo;if(g){if(g.team&&!(g.team=ok(g.team)).length)g.team=[...m.team];if(g.duel){g.duel.team=g.duel.team.map(ok);if(g.duel.team.some(L=>!L.length))delete g.duel}}delete m.pX;if(n)m.refund=1;return m};
+ const ok=L=>L.filter(h=>HERO[h]);m.team=ok(m.team);if(!m.team.length){m.own.amu=m.own.amu||one();m.team=['amu']}const g=m.dojo;if(g){if(g.team&&!(g.team=ok(g.team)).length)g.team=[...m.team];if(g.duel){g.duel.team=g.duel.team.map(ok);if(g.duel.team.some(L=>!L.length))delete g.duel}}m.pX=m.pX||0;if(n)m.refund=1;return m};
 const norm=m=>{drop(m);for(const o of Object.values(m.own)){if(o.con==null){o.con=Math.min(6,o.bt+o.dup);o.dup=0}if(!o.t2)o.t2={s:0,l:0,u:0};o.lv=Math.min(90,o.lv)}if(m.wv!=2){for(const q of Object.values(m.wpn||{}))q.lv=Math.min(90,1+Math.round((q.lv-1)*89/19));m.wv=2}return m};
-const fresh=()=>({v:2,gold:600,book:120,crystal:0,stone:0,ticket:10,emblem:{},own:{amu:one()},team:['amu'],ch:1,sel:1,last:Date.now()-2*36e5,day:day(),runs:0,gear:{},bag:{},tal:{},pA:0,pS:0,wpn:{},wv:2,wt:10,iron:0,pW:0,drawn:0,auto:1});
+const fresh=()=>({v:2,gold:600,book:120,crystal:0,stone:0,ticket:10,emblem:{},own:{amu:one()},team:['amu'],ch:1,sel:1,last:Date.now()-2*36e5,day:day(),runs:0,gear:{},bag:{},tal:{},pA:0,pS:0,pX:0,wpn:{},wv:2,wt:10,iron:0,pW:0,drawn:0,auto:1});
 let m=fresh();try{const s=JSON.parse(localStorage.ch_meta||'null');if(s&&s.v==2)m=norm({...m,wv:0,...s})}catch{}
 // 训练场配装：开练时临时换掉上场英雄的等级、天赋、命座和武器，结束后换回来；期间存档写的仍是真实数据
 let trial=null;/* 退还只算一次 */setTimeout(()=>m.refund&&save(),0);
@@ -27,7 +27,7 @@ const troop=()=>m.team.reduce((a,t)=>a+grow(m.own[t]),0)/m.team.length;
 // 武器：属性随等级和精炼长，效果随等级解锁，都不改变攻击方式
 const wAttr=w=>{const q=m.wpn[w]||{lv:1,ref:0},k=(1+WGROW*(q.lv-1))*(1+WREFV*q.ref),o={};for(const e in WPN[w].base)o[e]=WPN[w].base[e]*k;return o};
 const wfx=w=>{const q=w&&m.wpn[w];return q?[{t:'',a:[{k:'P',o:wAttr(w)}]},...WPN[w].p1,...(q.lv>=W2LV?WPN[w].p2:[]),...(q.lv>=W3LV&&WPN[w].p3||[])]:[]};
-const wUse=id=>HERO[id].g=='A'||HERO[id].g=='S',wList=id=>wUse(id)?Object.keys(WPN).filter(w=>WPN[w].h?WPN[w].h==id:WPN[w].r==HERO[id].role):[];
+const wUse=id=>GI0(HERO[id].g)<3,wList=id=>wUse(id)?Object.keys(WPN).filter(w=>WPN[w].h?WPN[w].h==id:WPN[w].r==HERO[id].role):[];
 const wearer=w=>Object.keys(m.own).find(id=>m.own[id].wp==w);
 const equip=(id,w)=>{if(!m.own[id]||!m.wpn[w]||!wList(id).includes(w))return false;const x=wearer(w);if(x)delete m.own[x].wp;if(x!=id)m.own[id].wp=w;save();return true};
 const wCost=w=>Math.ceil(m.wpn[w].lv/6),canWLv=w=>!!m.wpn[w]&&m.wpn[w].lv<WCAP&&m.iron>=wCost(w),wUp=(w,n=1)=>{let k=0;while(k<n&&canWLv(w)){m.iron-=wCost(w);m.wpn[w].lv++;k++}if(k)save();return k};
@@ -56,12 +56,12 @@ const canTal=id=>[0,1,2].some(l=>talSt(id,l,'a')=='ok'||t2St(id,'s',l)=='ok'||t2
 const idle=()=>{const h=Math.max(0,Math.min(12,(Date.now()-m.last)/36e5));return{h,gold:Math.floor(600*m.ch*h),book:Math.floor(120*m.ch*h)}};
 const claim=()=>{const r=idle();m.gold+=r.gold;m.book+=r.book;m.last=Date.now();save();return r};
 // 抽卡：S 级还没有英雄时，它的概率并给 A 级，S 级保底也不计数
-const poolS=()=>HEROES.some(h=>HERO[h].g=='S'),rates=()=>poolS()?RATE:{S:0,A:RATE.A+RATE.S,B:RATE.B,C:RATE.C};
-function draw(){if(m.ticket<1)return null;m.ticket--;m.drawn++;m.pA++;const S=poolS();if(S)m.pS++;const q=rates();let r=Math.random()*100,g='C';for(const k of'SABC'){if(r<q[k]){g=k;break}r-=q[k]}if(S&&m.pS>=50)g='S';else if(m.pA>=10&&g>'A'&&g!='S')g='A';if(g=='A'||g=='S')m.pA=0;if(g=='S')m.pS=0;
+const poolS=()=>HEROES.some(h=>HERO[h].g=='S'),rates=()=>poolS()?RATE:{SS:0,S:0,A:RATE.A+RATE.S,B:RATE.B,C:RATE.C};
+function draw(){if(m.ticket<1)return null;m.ticket--;m.drawn++;m.pA++;const S=poolS();if(S)m.pS++;m.pX++;const q=rates();let r=Math.random()*100,g='C';for(const k of['SS','S','A','B','C']){if(r<q[k]){g=k;break}r-=q[k]}if(m.pX>=PITY.SS)g='SS';else if(S&&m.pS>=50&&g!='SS')g='S';else if(m.pA>=10&&GI0(g)>2)g='A';if(GI0(g)<3)m.pA=0;if(g=='S')m.pS=0;if(g=='SS')m.pX=0;
  const L=HEROES.filter(h=>HERO[h].g==g),id=L[Math.random()*L.length|0],o=m.own[id],r2={id,isNew:!o};if(!o){m.own[id]=one();if(m.team.length<slots())m.team.push(id)}else if(o.con+o.dup>=6){m.ticket++;r2.back=1}else o.dup++;save();return r2}
 // 武器池：S 级武器还没有时，它的概率并给 A 级；30 次必出专属武器
-const wS=()=>Object.values(WPN).some(w=>w.g=='S'),wRates=()=>wS()?WRATE:{S:0,A:WRATE.A+WRATE.S,B:WRATE.B,N:WRATE.N};
-function drawW(){if(m.wt<1)return null;m.wt--;m.pW++;const q=wRates();let r=Math.random()*100,g='N';for(const k of'SABN'){if(r<q[k]){g=k;break}r-=q[k]}if(m.pW>=30&&g>'A'&&g!='S')g='A';if(g=='A'||g=='S')m.pW=0;let out;if(g=='N'){m.iron+=10;out={g,iron:10}}else{const L=Object.keys(WPN).filter(w=>WPN[w].g==g),w=L[Math.random()*L.length|0],o=m.wpn[w];out={g,w,isNew:!o};if(!o)m.wpn[w]={lv:1,ref:0};else if(o.ref<WREF)out.ref=++o.ref;else m.iron+=out.iron=g=='B'?10:40}save();return out}
+const wS=()=>Object.values(WPN).some(w=>w.g=='S'),wRates=()=>wS()?WRATE:{SS:0,S:0,A:WRATE.A+WRATE.S,B:WRATE.B,N:WRATE.N};
+function drawW(){if(m.wt<1)return null;m.wt--;m.pW++;const q=wRates();let r=Math.random()*100,g='N';for(const k of['SS','S','A','B','N']){if(r<q[k]){g=k;break}r-=q[k]}if(m.pW>=30&&GI0(g)>2)g='A';if(GI0(g)<3)m.pW=0;let out;if(g=='N'){m.iron+=10;out={g,iron:10}}else{const L=Object.keys(WPN).filter(w=>WPN[w].g==g),w=L[Math.random()*L.length|0],o=m.wpn[w];out={g,w,isNew:!o};if(!o)m.wpn[w]={lv:1,ref:0};else if(o.ref<WREF)out.ref=++o.ref;else m.iron+=out.iron=g=='B'?10:40}save();return out}
 function addGear(tier){const k=Object.keys(GEAR)[Math.random()*4|0];if(!m.gear[k])m.gear[k]={tier,plus:0};else if(tier>m.gear[k].tier){bag(k,m.gear[k].tier,1);m.gear[k].tier=tier}else bag(k,tier,1);return GEAR[k].n}
 const bag=(k,t,n)=>{(m.bag[k]=m.bag[k]||[0,0,0,0,0])[t]+=n},bagN=(k,t)=>(m.bag[k]||[])[t]||0;
 // 合成：身上那件也算材料

@@ -2,9 +2,10 @@
 只加属性和特殊效果，不改变英雄的攻击方式。A 级以上英雄才能装备。
 专属武器 g:'A'（h 是主人）；S 级专属武器由策划设计，写进这里并把 g 设为 'S' 就会自动进卡池。通用武器 g:'B'（r 是职业）。
 at 是 1 级属性码，f1 是开局就有的效果，f2 是 40 级解锁的效果，f3 是 80 级解锁的共鸣（只有专属武器有，强化主人的技能）（效果码见 trees.js） */
-const WGR={S:GRADE.S,A:GRADE.A,B:GRADE.B},WRATE={S:2,A:8,B:30,N:60},WCAP=90,WREF=5,WGROW=.02,WREFV=.1,W2LV=40,W3LV=80;
+const WGR={SS:GRADE.SS,S:GRADE.S,A:GRADE.A,B:GRADE.B},WRATE={SS:.5,S:2,A:8,B:30,N:59.5},WCAP=90,WREF=5,WGROW=.02,WREFV=.1,W2LV=40,W3LV=80;
 const WPN={
 w_langren:{h:'langren',g:'S',n:'苍白之爪',at:'c15a6',f1:['苍白撕裂','x>bleed0.2@4'],f2:['月蚀狂猎','c>buf:c10C40@9;k>cd1'],f3:['满月共鸣','K2;S15']},
+w_jiansheng:{h:'jiansheng',g:'SS',n:'九霄问天',at:'a18C24',f1:['剑鸣','v>*dmg1 sh5'],f2:['天问','q>heal12 *vul12@6;k>cd0.4'],f3:['剑主共鸣','S18;K3']},
 w_bojue:{h:'bojue',g:'S',n:'猩红蔷薇',at:'a16C18',f1:['尝血','k>buf:a8r8@6 heal3'],f2:['蔷薇绽放','c>sh12;d>*dmg3 *weak20@5'],f3:['夜王共鸣','S20;K2']},
 w_fushen:{h:'fushen',g:'S',n:'日耀神斧',at:'a18C20',f1:['沉锋','p>*arm25@5 sh10'],f2:['破山','l30;k>cd1'],f3:['开天共鸣','S20;K5']},
 w_hanjiang:{h:'hanjiang',g:'S',n:'断岳',at:'a18H10',f1:['开刃','w>*bleed0.3@4 buf:D10@4'],f2:['饮血','w>heal6;k>cd0.5'],f3:['断岳共鸣','W2;S20']},
@@ -79,6 +80,7 @@ w_zhenyu(c){for(const k of[-1,1])for(let i=0;i<6;i++){const x=k*(44+i*7.5),y=20+
  S(c,'M-50,-20L50,-20L54,44C44,78 18,90 0,96C-18,90 -44,78 -54,44Z','#414a60',4.4);S(c,'M50,-18L54,44C44,78 18,90 2,95C34,70 38,20 34,-18Z','#2a3042',0);L(c,'M-42,-11L42,-11L45,42C37,68 16,78 0,84C-16,78 -37,68 -45,42Z','#d9ac48',5);
  let d='';for(let i=0;i<28;i++){const a=i*.2244,q=i%2?26:35;d+=(i?'L':'M')+Math.cos(a)*q+','+(28+Math.sin(a)*q)}S(c,d+'Z','#e8a82a',3.6);S(c,'M-20,18C-22,2 22,2 20,18L14,46C8,54 -8,54 -14,46Z','#ffd85a',3.4);for(const k of[-1,1])S(c,`M${k*17},18L${k*4},25L${k*14},29Z`,'#b06aff',2.4),L(c,`M${k*18},11L${k*5},17`,INK,4);S(c,'M-6,30L6,30L0,37Z','#7a4a2a',2);S(c,'M-4,41C-7,36 7,36 4,41L6,54L-6,54Z',INK,0);
  for(const[x,y]of[[-38,-4],[38,-4]])E(c,x,y,4,4,'#fff0b0',2.4)},
+w_jiansheng(c){c.translate(0,36);c.scale(2.2,2.2);Art.kit.W.holysword(c)},
 w_bojue(c){c.translate(0,34);c.scale(2.500,2.500);Art.kit.W.bloodrapier(c)},
 w_fushen(c){c.translate(0,8);c.scale(.8,.8);rod(c,-86,96,'#8a5238',13);wrap(c,34,80,GO);
 for(const k of[-1,1]){S(c,`M${k*10},-8C${k*32},2 ${k*48},0 ${k*62},18C${k*86},-20 ${k*84},-74 ${k*56},-104C${k*46},-84 ${k*28},-76 ${k*10},-74Z`,'#f2f6fd',4.6);S(c,`M${k*62},18C${k*86},-20 ${k*84},-74 ${k*56},-104C${k*69},-70 ${k*69},-26 ${k*51},5Z`,k>0?'#fff':'#c3d2e8',0);S(c,`M${k*14},-18C${k*28},-10 ${k*38},-10 ${k*47},-2C${k*59},-26 ${k*58},-58 ${k*45},-80C${k*37},-70 ${k*25},-66 ${k*14},-64Z`,'#2f58b8',3);L(c,`M${k*20},-54C${k*36},-56 ${k*46},-42 ${k*36},-34C${k*28},-29 ${k*24},-40 ${k*33},-42M${k*20},-26L${k*42},-18`,'#ffe27a',3.4);E(c,k*24,-38,2.6,2.6,'#ffe27a',0)}
