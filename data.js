@@ -19,7 +19,7 @@ iron:{n:'铁甲木桩',d:'三个，护甲 200',i:'dummy',l:[['dummy',3]],o:{ar:2
 bone:{n:'骨兵队',d:'近战为主，带弓手',i:'bone',l:[['bone',10],['bbow',4]]},shoot:{n:'远程队',d:'弓手和磷火',i:'bbow',l:[['bbow',8],['wisp',4]]},heavy:{n:'重甲队',d:'铁盔骨将，皮厚',i:'brute',l:[['brute',6]]},swarm:{n:'骨兵潮',d:'24 个一起上',i:'bone',l:[['bone',24]]},
 boss:{n:'枯骨王',d:'两个大个子',i:'bking',l:[['bking',2]]},ice:{n:'霜甲王',d:'四个，魔抗高',i:'fking',l:[['fking',4]]},dragon:{n:'霜翼巨龙',d:'会放冰冻法阵',i:'whelp',l:[['dragon',1]]}};
 // 训练模式；无尽模式的敌人每波换一种，越来越强
-const TMODE={free:{n:'自由练习',d:'随便打，不限时间'},t30:{n:'限时测伤',d:'30 秒打出最多伤害'},wave:{n:'无尽波次',d:'敌人一波比一波强'},duel:{n:'英雄对战',d:'双方英雄互打，最多 3 对 3'}},WAVES=[[['bone',8]],[['bone',8],['bbow',4]],[['brute',3],['bone',6]],[['bbow',6],['wisp',3]],[['bking',1],['bone',8]],[['brute',5],['wisp',3]],[['fking',3],['bbow',4]],[['bking',2],['wisp',4]]],WGAIN=1.22;
+const TMODE={free:{n:'自由练习',d:'随便打，不限时间'},t30:{n:'限时测伤',d:'30 秒打出最多伤害'},wave:{n:'无尽波次',d:'敌人一波比一波强'},duel:{n:'英雄对战',d:'双方英雄互打，最多 3 对 3'},exp:{n:'模拟出征',d:'按正式规则连打 6 关'},guard:{n:'护卫挑战',d:'保护后排的学徒 60 秒'},cure:{n:'治疗测试',d:'看谁能把队伍救回来'},boss:{n:'Boss 挑战',d:'打倒就结束，比谁快'},surv:{n:'极限生存',d:'敌人不停来，越打越疼'}},WAVES=[[['bone',8]],[['bone',8],['bbow',4]],[['brute',3],['bone',6]],[['bbow',6],['wisp',3]],[['bking',1],['bone',8]],[['brute',5],['wisp',3]],[['fking',3],['bbow',4]],[['bking',2],['wisp',4]]],WGAIN=1.22;
 Object.assign(D,{wolf:{n:'狼',role:'sin',hp:650,atk:100,cd:.6,rng:0,spd:110,ar:10,mr:10,crit:.3,r:12,s:.85,row:0},shade:{n:'镜影',hp:3000,atk:300,cd:.7,rng:0,spd:115,ar:10,r:13,s:1,row:0,crit:.25,cdmg:2.2},inktiger:{n:'墨虎',hp:6000,atk:400,cd:.9,rng:0,spd:95,ar:30,mr:30,r:17,s:1.05,row:-1,splash:34,crit:.1},dummy:{n:'稻草人',hp:20000,atk:0,cd:9,rng:0,spd:0,ar:0,r:17,s:1.25,row:0,coin:0,crit:0},whelp:{n:'幼龙',hp:3000,atk:300,cd:1,rng:120,spd:90,ar:10,r:14,s:.9,row:0,splash:30,shot:'fire',crit:.1},turret:{n:'弩塔',hp:1800,atk:130,cd:1,rng:230,spd:0,ar:20,r:12,s:.85,row:2,crit:.1},cannon:{n:'炮台',hp:1800,atk:130,cd:1.25,rng:245,spd:0,ar:30,r:16,s:1,row:2,crit:.1},supergun:{n:'超级大炮台',hp:1800,atk:130,cd:1.5,rng:300,spd:0,ar:40,r:25,s:1.6,row:2,crit:.1},wall:{n:'石墙',hp:5000,atk:0,cd:9,rng:0,spd:0,ar:20,r:24,s:1,row:-1,crit:0,obj:1},puppet:{n:'木偶',hp:5000,atk:0,cd:1,rng:0,spd:55,ar:0,r:13,s:.95,row:-1,crit:0,obj:1}});
 const CHAPTERS=['枯骨墓园','断碑荒坡','枯藤沼泽','鬼火渡口','骸骨大殿','霜风隘口','冰封湖','雪狼岭','寒冰王庭','霜龙巢穴'],CH_THEME=[0,1,2,2,0,3,3,1,3,3];
 const FOE_HP=2.6,FOE_ATK=1.7,GROW=1.6;
@@ -37,3 +37,9 @@ const DUEL={k:{mengyan:.65},dmg:.2,heal:.45,set:{lv:60,tal:'a',wp:40}},duelSet=(
 
 // 冷却返还：有效冷却至少走完 cap 这个比例才能再放；gap 是重置类技能两次释放的最短间隔（秒）
 const CDR={cap:.5,gap:1.5};
+
+// 训练场的新模式。page 是护卫和治疗测试里的学徒，不会动手
+D.page={n:'学徒',hp:4000,atk:0,cd:9,rng:0,spd:0,ar:0,mr:0,r:13,s:1,row:3,crit:0};
+const TBOSS={bking:'枯骨王',fking:'霜甲王',dragon:'霜翼巨龙'},TCURE={dot:['持续伤害','每半秒掉一点血'],burst:['间歇爆发','每 4 秒重击一个人'],all:['全队伤害','每 3 秒全队一起挨打']};
+// 护卫：每 gap 秒来一批，T 秒内学徒不倒就算成功；治疗：lv 三档强度，伤害按最大生命的比例；生存：每 up 秒敌人攻击再涨一半
+const TNUM={guard:{T:60,gap:7,list:[['bone',5],['brute',1],['bbow',2]],up:1.12},cure:{T:60,lv:[.6,1,1.6],dot:.025,burst:.5,all:.2},boss:{T:180,k:[1,10,50]},surv:{T:300,gap:3,max:16,up:20,list:['bone','bone','bbow','brute','bone','wisp','fking']}};

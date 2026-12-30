@@ -156,11 +156,23 @@ em{position:absolute;top:3px;right:6px;width:15px;height:15px;border-radius:50%;
 @media(max-height:600px){.grow{min-height:30px}#nav button{height:54px}#nav .on{height:60px}.big{min-height:52px;font-size:22px}}
 @media(prefers-reduced-motion:reduce){.fl{animation:none}.bk,.ft{transition:none}}
 .cdn{opacity:.65;font-size:.85em}
+#lab{position:fixed;inset:0;background:#1d1420d8;overflow-y:auto;z-index:7;scrollbar-width:none}
+#lab h3{font-weight:400;font-size:20px;margin:14px 0 6px}#lab h3 small{font-size:14px;color:#d8c8dc}
+.k3{grid-template-columns:1fr 1fr 1fr}#lab .note{margin-top:10px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.kv div{background:#2a2032;border-radius:10px;padding:6px 8px;line-height:1.25;min-width:0}.kv small{display:block;font-size:13px;color:#d8c8dc}.kv b{font-weight:400;font-size:18px;color:#fff6e0;white-space:nowrap}.kv.kbig b{font-size:24px;color:var(--gold)}.kv em{font-style:normal;font-size:13px;margin-left:5px}.kv .up{color:#8fe07a}.kv .dn{color:#ff9a86}
+.rt{display:flex;gap:6px;overflow-x:auto;margin:10px 0;scrollbar-width:none}.rt button{flex:1 0 64px;max-width:92px;border:3px solid var(--ink);border-radius:12px;background:#4a3d52;padding:3px;font-size:14px;line-height:1.2}.rt canvas{width:46px;height:46px;display:block;margin:0 auto}.rt .tm0{box-shadow:inset 0 -4px 0 #58c4ff}.rt .tm1{box-shadow:inset 0 -4px 0 #ff5a45}.rt .on{background:#2f6fb0}
+.kv.k4{grid-template-columns:repeat(4,1fr)}.kv.k4 div{padding:6px}
+.mx{display:flex;height:16px;border:3px solid var(--ink);border-radius:9px;overflow:hidden;background:#1d1420}.mk{display:flex;flex-wrap:wrap;gap:2px 12px;margin:6px 0 0;font-size:14px;color:#eadfee}.mk i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.sp{display:flex;align-items:flex-end;gap:2px;height:64px;margin-top:10px;border-bottom:2px solid #6d5a78}.sp i{flex:1;min-height:1px;background:#ffcf3f;border-radius:2px 2px 0 0}.ax{display:flex;justify-content:space-between;margin:3px 0 0;font-size:13px;color:#d8c8dc}
+.tl{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.4}.tl li{display:grid;grid-template-columns:46px 1fr;gap:6px;padding:4px 0;border-bottom:1px solid #54465d}.tl b{font-weight:400;color:#d8c8dc;text-align:right}.tl .crit span{color:#ffcf3f}.tl .dead span{color:#ff9a86}.tl .live span,.tl .save span{color:#8fe07a}
+.hl{display:grid;gap:7px}.hl button{display:grid;grid-template-columns:1fr auto;text-align:left;border:3px solid var(--ink);border-radius:12px;background:#4a3d52;padding:7px 10px;line-height:1.3}.hl b{font-weight:400;font-size:16px}.hl small{grid-column:1;font-size:13px;color:#d8c8dc}.hl span{grid-area:1/2/3/3;align-self:center;color:var(--gold);font-size:16px}
+.op div{display:grid;grid-template-columns:5.5em 1fr 3em;gap:8px;align-items:center;font-size:15px;line-height:1.7}.op i{height:10px;border-radius:5px;background:#1d1420;overflow:hidden}.op u{display:block;height:100%;background:#58c4ff}.op b{font-weight:400;text-align:right}
+.pb{height:22px;border:3px solid var(--ink);border-radius:12px;background:#1d1420;overflow:hidden;margin-top:20px}.pb i{display:block;height:100%;width:0;background:var(--gold)}
 </style></head><body>
 <canvas id="cv" aria-label="战场"></canvas>
 <div id="hud" hidden>
  <button class="pill" id="quit" aria-label="退出出征">‖</button>
- <button class="pill" id="tre" hidden>重来</button><button class="pill" id="tset" hidden>换阵容</button>
+ <button class="pill" id="tre" hidden>重来</button><button class="pill" id="tset" hidden>换阵容</button><button class="pill" id="trep" hidden>报告</button>
  <div class="pill" id="goldP"><span class="coin"></span><span id="gold">0</span></div>
  <div class="pill" id="stage"></div>
  <button class="pill" id="spd" aria-label="战斗速度">1倍</button>
@@ -168,9 +180,9 @@ em{position:absolute;top:3px;right:6px;width:15px;height:15px;border-radius:50%;
 <div id="skills" hidden></div><div id="train" hidden></div>
 <div id="doors" hidden><button class="door" id="d0"></button><button class="door" id="d1"></button></div>
 <section id="home" hidden><div id="res"></div><div id="body"></div><nav id="nav"></nav></section>
-<section id="detail" hidden></section><section id="dojo" hidden></section><section id="pull" hidden></section>
+<section id="detail" hidden></section><section id="dojo" hidden></section><section id="pull" hidden></section><section id="lab" hidden></section>
 <section id="over" hidden><h2 class="out" id="ot"></h2><p id="op"></p><div id="loot"></div><div class="row"><button class="btn big out" id="again"></button><button class="btn" id="back">退回选门再试</button></div></section>
 <section id="quitBox" hidden><p style="font-size:26px">现在回营地？</p><p>会带走已经得到的材料，这次出征就结束了。</p><div class="row"><button class="btn hot" id="stay">继续打</button><button class="btn" id="leave">回营地</button></div></section>
 <div id="toast" role="status"></div><div id="live" aria-live="polite"></div>
-<script src="data.js?v=48"></script><script src="art.js?v=48"></script><script src="heroes.js?v=48"></script><script src="cards.js?v=48"></script><script src="trees.js?v=48"></script><script src="weapons.js?v=48"></script><script src="meta.js?v=48"></script><script src="home.js?v=48"></script><script src="game.js?v=48"></script>
+<script src="data.js?v=49"></script><script src="art.js?v=49"></script><script src="heroes.js?v=49"></script><script src="cards.js?v=49"></script><script src="trees.js?v=49"></script><script src="weapons.js?v=49"></script><script src="meta.js?v=49"></script><script src="stats.js?v=49"></script><script src="home.js?v=49"></script><script src="lab.js?v=49"></script><script src="game.js?v=49"></script>
 </body></html>
