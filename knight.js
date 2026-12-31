@@ -2,7 +2,7 @@
 (()=>{const{S,E,L}=Art,K='#1d1420';
 const W='#eef1f8',WL='#ffffff',WD='#a9b4cf',WX='#7785a8',G='#ffd052',GL='#fff0a8',GD='#c07f1c',B='#2f62c9',BL='#6fa3f2',BD='#1c3a86',SK='#f6cda6',SD='#d59a76',H='#8a4b2a',HL='#c97f45',HD='#552a1a',LG='#fff6c8',DK='#3a4364';
 // 圣剑：剑尖朝上，手握在原点
-Art.greatsword=(c,glow)=>{if(glow){c.save();c.globalAlpha*=.5;S(c,'M-15,-8L-17,-66L0,-94L17,-66L15,-8Z','#ffe58a',0);c.restore()}
+Art.greatsword=(c,glow)=>{if(glow){c.save();c.globalCompositeOperation='lighter';for(const[w,h,col]of[[20,99,'#3a2606'],[16.500,93.500,'#54390c'],[13.500,90,'#7a5a1c']])S(c,`M${-w+2},-6L${-w},-66L0,${-h}L${w},-66L${w-2},-6Z`,col,0);c.restore()}
  S(c,'M-9,-12L-10.500,-64L0,-86L10.500,-64L9,-12Z',W,2.700);S(c,'M0,-84.500L9.200,-63.500L8,-13L0,-13Z',WD,0);S(c,'M-7.200,-14L-8.400,-62L-5.600,-67L-4.600,-14Z',WL,0);
  S(c,'M-2.600,-14L-2.800,-60L0,-68L2.800,-60L2.600,-14Z',glow?'#fff':G,1.300);L(c,'M-.9,-18L-.9,-58',GL,1.200);for(const y of[-26,-38,-50])S(c,`M0,${y-3.400}L2,${y}L0,${y+3.400}L-2,${y}Z`,glow?'#ffd052':'#fff',0);
  // 羽翼护手
@@ -11,13 +11,14 @@ Art.greatsword=(c,glow)=>{if(glow){c.save();c.globalAlpha*=.5;S(c,'M-15,-8L-17,-
  E(c,0,-10.500,5.200,5.200,G,2);E(c,0,-10.500,3,3,'#58b8ff',1.200);E(c,-1,-11.600,1,1,'#fff',0);E(c,0,14,4,4,G,2);E(c,-1,13,1.200,1.200,GL,0)};
 const eye=(c,x,y,k)=>{c.save();c.translate(x,y);c.scale(k,1);S(c,'M-4,1.600C-3.200,-3 2.200,-4.400 5.200,-2.800C5.200,2 2.600,4.300 -.4,4.300C-2.600,4.300 -3.800,3.200 -4,1.600Z','#fff',0);E(c,.5,.3,2.900,3.800,'#1f58b8',0);E(c,.5,1.700,2.100,2.100,'#6fc0ff',0);E(c,.5,.2,1.300,2.100,K,0);E(c,-.5,-1.400,1.100,1.200,'#fff',0);S(c,'M-4.800,1C-3.400,-3.800 2,-5.800 6.600,-4.300C3,-3.200 -1,-2.300 -4.800,1Z',K,0);c.restore()};
 const leg=(c,k)=>{S(c,`M${k-4.800},-15L${k+5},-15L${k+5},-5L${k-4.600},-5Z`,DK,2.300);S(c,`M${k-5.600},-9C${k-5.400},-12 ${k+5.400},-12 ${k+5.800},-9L${k+5.400},-3.600C${k+10},-3 ${k+10.500},1.500 ${k+8.500},1.500L${k-5.600},1.500Z`,W,2.400);S(c,`M${k+1.500},-10.500L${k+5.200},-9L${k+5},-4L${k+1.500},-4Z`,WD,0);S(c,`M${k-5},-12.500L${k},-15.500L${k+5.400},-12.500L${k},-7.500Z`,G,1.700);L(c,`M${k-5},-2.400L${k+8.500},-2.400`,GD,1.600);L(c,`M${k-3.800},-8L${k-3.800},-4`,WL,1.400)};
+const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v;let NA=0;
 function man(c,p){const on=k=>!p||p==k;
  if(on('cape')){S(c,'M-11,-27C-20,-18 -24,-8 -29,1L-22,-.5L-18,4L-11,0L-5,4L2,0L9,4L15,0L21,3L27,0C24,-9 21,-19 15,-27Z',B,2.800);S(c,'M-11,-24C-18,-15 -21,-7 -25,-1.500L-21.500,-2.500L-18.400,1L-14,-1.500C-14,-9 -12,-17 -8,-24Z',BL,0);S(c,'M14,-24C18,-15 20,-7 23,-1L20.500,.2L15,-2.500L9,1.500C12,-7 12,-16 10,-24Z',BD,0);L(c,'M-26.500,-.8L-21.600,-2L-18,2L-11,-2L-5,2L2,-2L9,2L15,-2L21,1L25,-1',G,1.600)}
  if(on('hair')){S(c,'M-13,-52C-19,-47 -19,-38 -16,-29C-13,-25 -9,-25 -6,-27L13,-27C18,-27 23,-31 23.500,-38C24,-46 21,-51 17,-54Z',HD,2.700)}
  if(on('legB'))leg(c,-6);if(on('legF'))leg(c,8);
  if(on('body')){
   // 后手叉在腰上
-  L(c,'M-13,-22Q-25,-16 -14,-9',K,11);L(c,'M-13,-22Q-25,-16 -14,-9',W,6.600);L(c,'M-15,-20Q-21,-16 -17,-12',WD,2);E(c,-13,-9,4.600,4.300,W,2.200);L(c,'M-15,-11L-11.500,-7.500',WD,1.300);
+  if(!NA){L(c,'M-13,-22Q-25,-16 -14,-9',K,11);L(c,'M-13,-22Q-25,-16 -14,-9',W,6.600);L(c,'M-15,-20Q-21,-16 -17,-12',WD,2);E(c,-13,-9,4.600,4.300,W,2.200);L(c,'M-15,-11L-11.500,-7.500',WD,1.300)}
   // 胸甲：中间一枚太阳徽
   S(c,'M-13,-26C-15,-19 -13,-13 -11,-8L14,-8C16,-13 18,-19 16,-26Z',W,2.700);S(c,'M9,-25.500L16,-26C18,-19 16,-13 14,-8L7,-8C10,-13 11,-19 9,-25.500Z',WD,0);S(c,'M-11,-24C-12.500,-19 -11.500,-14 -10,-10L-7,-10C-8.500,-14 -9,-19 -8,-24Z',WL,0);
   S(c,'M-9,-26L12,-26L8,-20L1.500,-16L-5,-20Z',G,1.900);c.save();c.translate(1.500,-15.500);for(let i=0;i<8;i++){c.rotate(.785);S(c,'M-1.300,-3.400L0,-7L1.300,-3.400Z',G,1)}c.restore();E(c,1.500,-15.500,3.700,3.700,G,1.700);E(c,1.500,-15.500,2,2,'#58b8ff',1);
@@ -38,9 +39,32 @@ function man(c,p){const on=k=>!p||p==k;
 const arm=(c,no)=>{L(c,'M-12,0Q-6,5 0,1',K,11);L(c,'M-12,0Q-6,5 0,1',W,6.600);L(c,'M-11,1.500Q-6,5 -2,2.500',WD,1.800);if(!no)Art.greatsword(c);S(c,'M-5.500,-3.500C-5,-6 5,-6 5.500,-3.500L5,3.500C4,6 -4,6 -5,3.500Z',W,2.200);L(c,'M-2.500,-1.800L4,-1.800M-2.500,1.400L4,1.400',WX,1.300);L(c,'M-7,-3.500L-7,5',G,2.400)};
 const reg=(id,w,o)=>{const a=Art.A[id]={fine:1,lay:1,glow:'#ffe9a0',hx:29,hy:-11,rest:.56,...o,b(c){Art.lw(.72);man(c);Art.lw(1)},w(c){Art.lw(.76);w(c);Art.lw(1)}};for(const k of['cape','hair','legB','legF','body','head'])a[k]=c=>{Art.lw(.72);man(c,k);Art.lw(1)}};
 reg('baojian',arm);reg('baojian_n',()=>{});
+// 没有手臂的身体：施法动作里手臂现画
+reg('baojian_c',()=>{});for(const k of['b','cape','hair','legB','legF','body','head']){const f=Art.A.baojian_c[k];Art.A.baojian_c[k]=c=>{NA=1;f(c);NA=0}}
+// 双手握剑的姿势：hx hy 握剑的位置，r 剑的角度，glow 剑光 0 到 1
+Art.knightPose=(c,o)=>{const{hx,hy,r,glow=0,white}=o,up=hy<-44,limb=(sx,sy,bx,by)=>{const d=`M${sx},${sy}Q${bx},${by} ${hx},${hy}`;L(c,d,K,11.500);L(c,d,white?'#fff':W,7);if(!white)L(c,d,WD,1.600)};
+ const arms=()=>{Art.lw(.76);if(up){limb(-13,-24,-44,-52);limb(16,-24,49,-52)}else{limb(-13,-23,-13+(hx+13)*.25-9,(hy-23)/2-3);limb(16,-23,16+(hx-16)*.25+8,(hy-23)/2-2)}},sw=()=>{c.save();c.translate(hx,hy);c.rotate(r);if(glow>.5){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=glow;S(c,'M-25,-4L-27,-74L0,-114L27,-74L25,-4Z','#2c1c04',0);c.restore()}Art.greatsword(c,glow>.25);for(const y of[-1,6])S(c,`M-5.500,${y-3.500}C-5,${y-6} 5,${y-6} 5.500,${y-3.500}L5,${y+2.500}C4,${y+5} -4,${y+5} -5,${y+2.500}Z`,white?'#fff':W,2.200);c.restore()};
+ if(up){arms();sw()}Art.draw(c,'baojian_c',0,white);if(!up){arms();sw()}Art.lw(1)};
+// 圣光裁决的前摇：t 秒数，W 蓄力时长。先沉身抡剑，举过头顶引光，最后朝前劈下
+const mix=(a,b,k)=>a+(b-a)*k,eo=k=>1-(1-k)**3;
+Art.knightCast=(c,t,D,T,white)=>{let hx,hy,r,y=0,sq=1,ln=0,glow=0;const a=t-D;if(t<.16){const k=eo(t/.16);hx=mix(22,-17,k);hy=mix(-13,-15,k);r=mix(.56,-1.900,k);sq=1-.13*k;ln=-.1*k}
+ else if(t<.34){const k=eo((t-.16)/.18);hx=mix(-17,3,k);hy=mix(-15,-80,k);r=mix(-1.900,0,k);sq=mix(.87,1.080,k);ln=-.1*(1-k);glow=k*.4;y=-7*k}
+ else if(a<0){const k=(t-.34)/(D-.34);hx=3+Math.sin(T*47)*.8*k;hy=-80-2*k;r=Math.sin(T*53)*.018*k;y=-7-6*k;sq=1.080-.02*k;glow=.4+.6*k}
+ else if(a<.1){const k=(a/.1)**2;hx=mix(3,26,k);hy=mix(-82,-16,k);r=mix(0,2,k);y=-13*(1-k);sq=1.080-.2*k;ln=.2*k;glow=1}
+ else{const k=cl((a-.24)/.16);hx=mix(26,22,k);hy=mix(-16,-13,k);r=mix(2,.56,eo(k));sq=mix(.88,1,k);ln=.2*(1-k);glow=1-k}
+ c.save();c.translate(0,y);c.scale(2-sq,sq);c.rotate(ln);Art.knightPose(c,{hx,hy,r,glow,white});c.restore();return y};
+// 弯月剑光：外弧到内弧越来越薄；p 是扫过的进度，f 是淡出
+Art.moon=(c,r,a0,a1,p,f)=>{const e=a0+(a1-a0)*p;c.lineCap='butt';for(const[q,w,col,al]of[[1,30,'#ffab2e',.55],[1.020,20,'#ffd973',.8],[1.050,9,'#fff',1]]){c.globalAlpha=al*f;c.fillStyle=col;c.beginPath();const n=16,P=[];for(let i=0;i<=n;i++){const k=i/n,g=a0+(e-a0)*k,t=w*Math.sin(Math.min(1,k*1.080)*Math.PI*.5+.02)*(k>.9?(1-k)*8+.2:1)*f;P.push([g,t]);c[i?'lineTo':'moveTo'](Math.cos(g)*r*q,Math.sin(g)*r*q)}for(let i=n;i>=0;i--){const[g,t]=P[i];c.lineTo(Math.cos(g)*(r*q-t),Math.sin(g)*(r*q-t))}c.closePath();c.fill()}c.globalAlpha=1};
+// 沉默重击：t 秒数，D 砸中的时刻。后撤蓄剑、跃起举剑、双手劈下、撑剑收势
+Art.knightChop=(c,t,D,white)=>{let hx,hy,r,x=0,y=0,sq=1,ln=0,glow=1;const p=t/D;
+ if(p<.42){const k=eo(p/.42);hx=mix(22,-15,k);hy=mix(-13,-24,k);r=mix(.56,-1.250,k);x=-9*k;sq=1-.14*k;ln=-.17*k;glow=.4+.6*k}
+ else if(p<.8){const k=eo((p-.42)/.38);hx=mix(-15,0,k);hy=mix(-24,-79,k);r=mix(-1.250,-.35,k);x=mix(-9,4,k);y=-24*k;sq=mix(.86,1.100,k);ln=mix(-.17,-.08,k)}
+ else if(p<1){const k=((p-.8)/.2)**2;hx=mix(0,27,k);hy=mix(-79,-12,k);r=mix(-.35,2.050,k);x=mix(4,12,k);y=-24*(1-k);sq=mix(1.100,.84,k);ln=mix(-.08,.24,k)}
+ else{const a=t-D,k=cl((a-.13)/.17);hx=mix(27,22,k);hy=mix(-12,-13,k);r=mix(2.050,.56,eo(k));x=12*(1-k);sq=mix(.84,1,Math.min(1,a/.14));ln=.24*(1-k);glow=1-k}
+ c.save();c.translate(x,y);c.scale(2-sq,sq);c.rotate(ln);Art.knightPose(c,{hx,hy,r,glow,white});c.restore();return y};
 // ---------- 圣光裁决的演出：天开法阵、巨剑探出、坠落、金光炸开 ----------
 // o：X Y 落点，t 时间，T 落地时刻，z 剑的大小，big 主剑，lite 简化特效。lay：'u' 地面层，'o' 单位上面
-const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,h1=i=>{const s=Math.sin(i*127.1+3.7)*43758.55;return s-Math.floor(s)},ell=(c,x,y,rx,ry,w,col)=>{c.lineWidth=w;c.strokeStyle=col;c.beginPath();c.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),0,0,7);c.stroke()};
+const h1=i=>{const s=Math.sin(i*127.1+3.7)*43758.55;return s-Math.floor(s)},ell=(c,x,y,rx,ry,w,col)=>{c.lineWidth=w;c.strokeStyle=col;c.beginPath();c.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),0,0,7);c.stroke()};
 // 法阵：三圈环、十二枚符文、八角星
 const seal=(c,x,y,r,k,a,al)=>{c.save();c.translate(x,y);c.globalAlpha=al;for(const[q,w,col]of[[1,9,'#ffb52e80'],[1,3.200,'#fff6d0'],[.8,2,'#ffe27a'],[.46,2.600,'#fff6d0']])ell(c,0,0,r*q,r*q*k,w,col);for(const o of[0,.393]){c.beginPath();for(let i=0;i<=8;i++){const e=a*(o?-1:1)+o+i*2.356;c[i?'lineTo':'moveTo'](Math.cos(e)*r*.8,Math.sin(e)*r*.8*k)}c.lineWidth=1.800;c.strokeStyle='#ffe99a';c.stroke()}for(let i=0;i<12;i++){const e=a+i*.5236,X=Math.cos(e)*r*.9,Y=Math.sin(e)*r*.9*k;S(c,`M${X},${Y-6}L${X+4},${Y}L${X},${Y+6}L${X-4},${Y}Z`,i%3?'#fff':'#ffd052',1.200)}c.restore()};
 Art.verdict=(c,o,lay)=>{const{X,Y,t,T,z,big,lite}=o,a=t-T,p=cl(t/T),R=big?1:.62,H0=big?285:215;
@@ -66,7 +90,7 @@ Art.verdict=(c,o,lay)=>{const{X,Y,t,T,z,big,lite}=o,a=t-T,p=cl(t/T),R=big?1:.62,
  for(const[d,r,w1,col]of[[0,230,16,'#fff3b0'],[.08,190,9,'#ffb52e'],[.18,150,5,'#fff']]){const f=cl((a-d)/.55);if(f>0&&f<1){c.globalAlpha=1-f;const e=1-(1-f)**2;ell(c,X,Y+2,r*R*e,r*R*e*.46,w1*(1-f)+1,col)}}
  if(a<.9)for(let i=0;i<(lite?6:big?18:9);i++){const b=h1(i+2)*6.283,v=(70+120*h1(i+8))*R,x=X+Math.cos(b)*v*a*1.500,yy=Y+Math.sin(b)*v*a*.6-(190+150*h1(i+4))*a+430*a*a,s=3+5*h1(i+6);c.save();c.globalAlpha=a>.65?(.9-a)*4:1;c.translate(x,yy);c.rotate(a*9+i);S(c,`M${-s},${-s*.7}L${s*.8},${-s}L${s},${s*.6}L${-s*.5},${s}Z`,i%3?'#8d7a78':'#ffd052',2);c.restore()}
  if(a<.28){const f=1-a/.28,l=210*R*f;c.globalAlpha=f;c.save();c.translate(X,Y-10);S(c,`M${-l*1.300},0L-10,-6L0,${-l}L10,-6L${l*1.300},0L10,6L0,${l*.5}L-10,6Z`,'#fff',0);c.restore()}};
-// 两个技能按钮：大招是落下的圣剑，转圈圈是头像加剑光
+// 两个技能按钮：大招是落下的圣剑，圣剑旋风是头像加剑光
 Art.knightIcon=(cv,n)=>{if(n){Art.face(cv,'baojian');const c=cv.getContext('2d');c.save();c.translate(90,120);c.scale(1,.5);for(const[r,w,q]of[[74,20,'#ffb52e'],[74,11,'#ffe99a'],[78,4,'#fff']]){c.lineCap='round';c.lineWidth=w;c.strokeStyle=q;c.beginPath();c.arc(0,0,r,.1,2.9);c.stroke()}c.restore();return cv}
  cv.width=cv.height=180;const c=cv.getContext('2d'),g=c.createRadialGradient(90,110,10,90,90,110);g.addColorStop(0,'#fffbe0');g.addColorStop(.5,'#ffd860');g.addColorStop(1,'#2f62c9');c.fillStyle=g;c.fillRect(0,0,180,180);c.save();c.translate(90,22);c.scale(1.700,-1.700);Art.lw(.9);Art.greatsword(c,1);Art.lw(1);c.restore();return cv};
 // 卡面：云海上的圣光柱，身后悬着“圣光裁决”的巨剑
