@@ -33,7 +33,7 @@ m1:{b:2,t:1,m:5,n:'开局资金',d:'每级开局多 10 金币'},m2a:{b:2,t:2,m:3
 
 // k 是个别英雄在对战里的伤害系数
 // 英雄对战：dmg、heal 是英雄打英雄时伤害和治疗（含护盾）的比例；默认双方同样的养成，单个英雄可以另外调
-const DUEL={k:{mengyan:.65},dmg:.2,heal:.45,set:{lv:60,tal:'a',wp:40}},duelSet=(g,i,id)=>({...DUEL.set,...(g.set[i][id]||{}),con:g.con[i][id]||[0,0,0,0,0,0]});
+const DUEL={k:{mengyan:.65},dmg:.2,heal:.45,set:{lv:60,tal:'a',wp:40,ref:0}},duelSet=(g,i,id)=>({...DUEL.set,...(g.set[i][id]||{}),con:g.con[i][id]||[0,0,0,0,0,0]});
 
 // 冷却返还：有效冷却至少走完 cap 这个比例才能再放；gap 是重置类技能两次释放的最短间隔（秒）
 const CDR={cap:.5,gap:1.5};
