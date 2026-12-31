@@ -2,7 +2,7 @@
 const Abyss=(()=>{
 const TIER=[{n:'C',c:'#7f8798',l:'#c3c9d6'},{n:'B',c:'#3f86d2',l:'#9fd0ff'},{n:'A',c:'#8b51c4',l:'#d9b0ff'},{n:'S',c:'#dd9320',l:'#ffe58a'},{n:'魔契',c:'#a8203f',l:'#ff9db0'}];
 // 每一段层数的品质概率
-const ODDS=[[60,30,9,1],[40,38,18,4],[22,40,29,9],[10,35,38,17]],UP=1.15,EVERY=3;
+const ODDS=[[60,30,9,1],[40,38,18,4],[22,40,29,9],[10,35,38,17]],UP=1.15,EVERY=3,PACTF=12;
 // 流派：名字、颜色、3 件、5 件、7 件
 const TAG={crit:['暴击','#ff9d2e','暴击率 +10%，暴击伤害 +50%','每次暴击，全队攻速 +2%，持续 4 秒，最多 +30%','暴击率超过 100% 的部分，按 2 倍变成暴击伤害'],ward:['护盾','#8fd8ff','每层开打时，全队获得 25% 生命的护盾','有护盾时伤害 +25%','护盾破掉时无敌 1 秒，每人每 12 秒一次'],fire:['火焰','#ff6a3a','持续伤害翻倍','持续伤害可以暴击','燃烧的敌人倒下时，点燃最近的 3 个敌人'],pet:['召唤','#b6f05a','召唤物再强 80%','召唤物倒下时炸开，造成主人 3 倍攻击的伤害','召唤物继承主人一半的暴击率，炮台上限 +2'],mend:['治疗','#7ef06a','每秒回复 1.5% 生命','生命高于 80% 的英雄伤害 +25%','每层第一名要倒下的英雄不会倒下，立刻回到 50% 生命'],cast:['技能','#c79bff','技能效果 +40%','放技能后 4 秒内伤害 +25%','每放 4 次技能，下一次效果翻倍']};
 const STEP=[3,5,7];
@@ -49,7 +49,7 @@ function one(used,q,T){for(;q>=0;q--){const L=[];for(const id in BOON){const b=B
 // 对路：有本队职业的强化、专属，或已经拿过的标签
 const fit=b=>{const i=info(b.id);return i.hero||i.role||i.g.some(g=>R._t[g])};
 function roll(min=0,n=3,keep=[]){const f=R.f,o=ODDS[Math.min(3,Math.floor(f/10))],T=theme(R.w).tag;let out=[];for(let z=0;z<8;z++){out=[...keep];const used=new Set(out.map(b=>b.id));while(out.length<n){let r=Math.random()*100,q=0;while(q<3&&r>=o[q])r-=o[q++];q=Math.max(q,min,!out.length&&(R.dry||0)>=3?2:0);const b=one(used,q,T);if(!b)break;used.add(b.id);out.push(b)}if(out.some(fit))break}
- if(!keep.length){R.dry=out.some(b=>b.q>=2)?0:(R.dry||0)+1;const D=Object.keys(BOON).filter(k=>BOON[k].q==4&&ok(k));if(f>12&&D.length&&Math.random()<.25)out.push({id:D[Math.random()*D.length|0],q:4})}return out}
+ if(!keep.length){R.dry=out.some(b=>b.q>=2)?0:(R.dry||0)+1;const D=Object.keys(BOON).filter(k=>BOON[k].q==4&&ok(k));if(f>PACTF&&D.length&&Math.random()<.25)out.push({id:D[Math.random()*D.length|0],q:4})}return out}
 // d 是满槽时换掉的那一格
 const take=(b,d)=>{const n={...R._t},a=after(b),o=mine(b.id),L=R.log=R.log||[];L.push({f:R.f-1,id:b.id,q:a.q,r:a.r,k:o?1:d?2:0,d:d||''});if(o)Object.assign(o,a);else if(d)R.b[R.b.findIndex(q=>q.id==d)]=a;else R.b.push(a);bind(R);return Object.keys(TAG).flatMap(k=>STEP.filter(v=>R._t[k]>=v&&!(n[k]>=v)).map(v=>TAG[k][0]+' '+v+' 件'))};
 // 换掉之后，哪些套装会断
@@ -57,6 +57,10 @@ const lose=(d,b)=>{const T={...R._t},A={...T};for(const g of info(d).g)A[g]--;fo
 // 当前总加成：名字、数值、上限说明
 const NAME={atk:'攻击',rate:'攻速',crit:'暴击率',cdmg:'暴击伤害',spd:'移速',hp:'生命',res:'护甲和魔抗',dr:'受到伤害减少',shd:'得到的护盾',regen:'每秒回复',ls:'吸血',heal:'治疗效果',skl:'技能效果',cdr:'技能冷却缩短',dot:'持续伤害',pet:'召唤物',hatk:'英雄攻击'},TOP={cdr:'最多 55%',dr:'和其他减伤合计最多 80%'};
 const total=()=>{const s={...sum};if(set('cast'))s.skl=(s.skl||0)+.4;if(set('fire'))s.dot=(s.dot||0)+1;return Object.keys(NAME).filter(k=>Math.abs(s[k]||0)>.0005).map(k=>[NAME[k],(s[k]>0?'+':'−')+(k=='res'?Math.abs(Math.round(s[k]*100)):+Math.abs(s[k]*100).toFixed(1)+'%'),TOP[k]||''])};
+// 前面有什么：f 是现在要打的这一层。n 是连这一层在内还要打过几层
+const ahead=f=>{const pk=Math.ceil(f/EVERY)*EVERY,bs=Math.ceil(f/10)*10,got=book().got;let pz=got+5;while(pz<f)pz+=5;return{pick:pk,n:pk-f+1,boss:bs,bn:bs-f+1,prize:pz,pact:f<=PACTF?PACTF:0}};
+// 战斗顶部那一行小字
+const soon=f=>{const a=ahead(f);return f==a.boss?f%EVERY?'打过首领，选 A 级以上强化':'打过首领，连选 2 个强化':(a.n==1?'打过这层就选强化':`再打过 ${a.n} 层选强化`)+(a.bn==2?'，下层首领':`，第 ${a.boss} 层首领`)};
 const ban=id=>{(R.ban=R.ban||[]).push(id);R.bn=(R.bn??2)-1};
 // ---------- 战斗钩子 ----------
 const B=()=>CardHero.B,burning=u=>u.dots.some(d=>d.kind=='burn'),NOW=()=>CardHero.T,ours=()=>CardHero.U.filter(u=>!u.side&&u.hp>0&&u.d.hero),petOf=u=>u&&!u.d.hero&&u.own&&u.own.d.hero;
@@ -104,4 +108,4 @@ const prize=f=>({gold:400*f,book:80*f,crystal:1+Math.floor(f/10),...(f%10?{}:{ti
 // n 是打过的层数
 function settle(n){const m=Meta.m,a=book(),old=a.best,L={};a.best=Math.max(a.best,n);for(const h of R.team)a.heroes[h]=Math.max(a.heroes[h]||0,n);const key=[...R.team].sort().join(),x=a.teams.find(t=>[...t.t].sort().join()==key);if(n){if(!x)a.teams.push({t:[...R.team],n});else x.n=Math.max(x.n,n)}a.teams.sort((p,q)=>q.n-p.n);a.teams.length=Math.min(5,a.teams.length);for(let f=a.got+5;f<=n;f+=5){const z=prize(f);for(const k in z){m[k]=(m[k]||0)+z[k];L[k]=(L[k]||0)+z[k]}a.got=f}Meta.save();return{rec:n>old,loot:Object.entries(L)}}
 const load=()=>{try{const r=JSON.parse(localStorage.ch_deep||'null');return r&&r.team&&r.team.every(h=>HERO[h])&&r.b.every(b=>b.id.startsWith('x_')?xOf(b.id):BOON[b.id])?r:null}catch{return null}},store=r=>{try{r?localStorage.ch_deep=JSON.stringify(r):localStorage.removeItem('ch_deep')}catch{}};
-return{CAP,PACT,SKIP,capR,mine,slots,pacts,full,after,need,lose,total,tally,TIER,TAG,STEP,THEME,BOON,EVERY,ROM,info,text,rank,xid,theme,week,bind,get R(){return R},get sum(){return sum},has,set,tags,extra,fx,own,cdK,castK,casted,shK,petCrit,foe,foes,bossHp,fresh,roll,take,ban,step,tick,open,mul:keep(mul),weak,hit,hurt:keep(hurt),kill:keep(kill),broke:keep(broke),save,healK:keep(healK),healed:keep(healed),pet,dotK,book,prize,settle,load,store}})();
+return{ahead,soon,ODDS,UP,PACTF,CAP,PACT,SKIP,capR,mine,slots,pacts,full,after,need,lose,total,tally,TIER,TAG,STEP,THEME,BOON,EVERY,ROM,info,text,rank,xid,theme,week,bind,get R(){return R},get sum(){return sum},has,set,tags,extra,fx,own,cdK,castK,casted,shK,petCrit,foe,foes,bossHp,fresh,roll,take,ban,step,tick,open,mul:keep(mul),weak,hit,hurt:keep(hurt),kill:keep(kill),broke:keep(broke),save,healK:keep(healK),healed:keep(healed),pet,dotK,book,prize,settle,load,store}})();

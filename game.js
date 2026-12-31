@@ -93,7 +93,7 @@ const allies=()=>U.filter(u=>!u.side),foes=()=>U.filter(u=>u.side);
 function muster(){U=[];leads();for(const id of run.team)U.push(unit(id,0,CX,BOT));}
 function clear(){Feel.clear();Mob.clear();fx=[];areas=[];later=[];rich=0;bellUsed=0;shots=[];parts=[];nums=[];coins=[];zones=[];rings=[];dragon=null;cast=0}
 function go(p){phase=p;T=0;$('doors').hidden=p!='doors';hud()}
-function hud(){$('hud').hidden=!run||phase=='home';if(!run)return;$('stage').textContent=run.deep?`深渊 第 ${run.deep.f} 层`:`${run.ch}-${run.stage} ${CHAPTERS[run.ch-1]}`;$('spd').textContent=speed+'倍';const tr=!!run.train;$('tre').hidden=$('tset').hidden=$('trep').hidden=$('train').hidden=!tr;$('stage').hidden=tr;$('goldP').hidden=tr||!!run.deep;$('quit').setAttribute('aria-label','暂停')}
+function hud(){$('hud').hidden=!run||phase=='home';if(!run)return;if(run.deep)$('stage').innerHTML=`<span><b>深渊 第 ${run.deep.f} 层</b><small>${Abyss.soon(run.deep.f)}</small></span>`;else $('stage').textContent=`${run.ch}-${run.stage} ${CHAPTERS[run.ch-1]}`;$('spd').textContent=speed+'倍';const tr=!!run.train;$('tre').hidden=$('tset').hidden=$('trep').hidden=$('train').hidden=!tr;$('stage').hidden=tr;$('goldP').hidden=tr||!!run.deep;$('quit').setAttribute('aria-label','暂停')}
 
 const band=()=>{const es=[];run.foes.forEach(([t,n,k],j)=>{for(let i=0;i<n;i++){const u=unit(t,1,CX,TOP);if(k&&!run.deep)u.hp=u.max*=k;es.push(u)}});return es};
 const area=()=>({CX,AW,TOP,BOT,MID});
