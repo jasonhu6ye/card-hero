@@ -53,6 +53,50 @@ Art.knightCast=(c,t,D,T,white)=>{let hx,hy,r,y=0,sq=1,ln=0,glow=0;const a=t-D;if
  else if(a<.1){const k=(a/.1)**2;hx=mix(3,26,k);hy=mix(-82,-16,k);r=mix(0,2,k);y=-13*(1-k);sq=1.080-.2*k;ln=.2*k;glow=1}
  else{const k=cl((a-.24)/.16);hx=mix(26,22,k);hy=mix(-16,-13,k);r=mix(2,.56,eo(k));sq=mix(.88,1,k);ln=.2*(1-k);glow=1-k}
  c.save();c.translate(0,y);c.scale(2-sq,sq);c.rotate(ln);Art.knightPose(c,{hx,hy,r,glow,white});c.restore();return y};
+// ---------- 立体转身：每个部件都绕身体的中轴排布，转到哪一面就画哪一面 ----------
+// a 是他面朝的方向（屏幕右为 0，朝向观众为 π/2）；sword 在合适的前后层里画剑；fl 披风张开的程度
+Art.knightSpin=(c,a,o)=>{const{sword,fl=1,t=0}=o,at=(f,R)=>[Math.cos(a+f)*R,Math.sin(a+f)*R],fz=Math.sin(a);Art.lw(.76);
+ const items=[],put=(z,f)=>items.push([z,f]);
+ // 靴子：踮步交替
+ for(const k of[-1,1]){const[x,z]=at(k*1.571,7.500),[dx,dz]=at(0,3.500),h=Math.max(0,Math.sin(a+k*1.571))*2.500;put(z-20,()=>{const X=x+dx*.4,Y=z*.34-h;S(c,`M${x-4.500},-14L${x+4.500},-14L${X+5},${Y-4}L${X-5},${Y-4}Z`,DK,2.200);S(c,`M${X-5.500},${Y-9}L${X+5.500},${Y-9}L${X+5.500+Math.max(0,dx)},${Y}L${X-5.500+Math.min(0,dx)},${Y}Z`,W,2.400);S(c,`M${X+1.500},${Y-8}L${X+4.800},${Y-8}L${X+4.800},${Y-1.500}L${X+1.500},${Y-1.500}Z`,WD,0);L(c,`M${X-5},${Y-8.500}L${X+5},${Y-8.500}`,G,2)})}
+ // 披风：背后一整片，下摆被甩开、比身体慢半拍；朝后的部分先画，转到前面的后画
+ const N=12,P=[];for(let i=0;i<=N;i++){const q=i/N-.5,f=Math.PI+q*2.500,[x0,z0]=at(f,13.500),lag=-.5*fl,w=Math.sin(t*22+i*1.300)*1.800,[x1,z1]=at(f+lag+q*.5*fl,17+15*fl+w);P.push([x0,-26+z0*.1,z0,x1,-3-7*fl+z1*.34+w,z1])}
+ const cape=front=>{let g=[];const flush=()=>{if(g.length<2){g=[];return}let d='M'+g.map(p=>`${p[0]},${p[1]}`).join('L')+'L'+[...g].reverse().map(p=>`${p[3]},${p[4]}`).join('L')+'Z';S(c,d,front?B:BD,2.700);for(let i=0;i<g.length-1;i++){const p=g[i],q=g[i+1],l=front?(p[3]<-4?BL:p[3]>12?BD:B):(i%2?'#17306f':BD);S(c,`M${p[0]},${p[1]}L${q[0]},${q[1]}L${q[3]},${q[4]}L${p[3]},${p[4]}Z`,l,0)}for(let i=2;i<g.length-1;i+=3)L(c,`M${g[i][0]*.7+g[i][3]*.3},${g[i][1]*.7+g[i][4]*.3}L${g[i][3]},${g[i][4]}`,front?BD:'#122659',1.600);L(c,'M'+g.map(p=>`${p[3]*.97},${p[4]-1.800}`).join('L'),G,2);g=[]};for(const p of P){if((p[2]+p[5]>0)==front)g.push(p);else flush()}flush()};
+ put(-19,()=>cape(false));put(9,()=>cape(true));
+ // 躯干：圆桶，明暗固定在屏幕右侧，徽记和战裙跟着转
+ put(0,()=>{const w=13.200+.8*Math.abs(fz);S(c,`M${-w},-26C${-w-2},-19 ${-w},-12 ${-w+1},-7C-6,-4.500 6,-4.500 ${w-1},-7C${w},-12 ${w+2},-19 ${w},-26C6,-29 -6,-29 ${-w},-26Z`,W,2.700);S(c,`M5,-27C9,-20 8,-12 6,-5.500C9,-5.800 11,-6.300 ${w-1.500},-7.300C${w-.5},-12 ${w+1},-19 ${w-.8},-25.500Z`,WD,0);S(c,`M${-w+1.200},-24C${-w-.4},-19 ${-w+1},-13 ${-w+2},-9L${-w+5},-8.500C${-w+3.500},-13 ${-w+3},-19 ${-w+4.500},-24.500Z`,WL,0);
+  const[ex]=at(0,12.500);if(fz>.12){c.save();c.translate(ex,-16.500);c.scale(fz,1);S(c,'M-10,-10L10,-10L6,-4L0,0L-6,-4Z',G,1.800);for(let i=0;i<8;i++){c.rotate(.785);S(c,'M-1.300,-3.400L0,-7L1.300,-3.400Z',G,1)}E(c,0,0,3.700,3.700,G,1.700);E(c,0,0,2,2,'#58b8ff',1);c.restore()}
+  // 背甲的脊线
+  if(fz<-.12){c.save();c.translate(-ex,-17);c.scale(-fz,1);L(c,'M0,-8L0,9M-5,-6L-4,6M5,-6L4,6',WX,1.500);c.restore()}
+  S(c,`M${-w+.5},-10C-6,-7.500 6,-7.500 ${w-.5},-10L${w-.8},-6C6,-3.500 -6,-3.500 ${-w+.8},-6Z`,'#7a4630',2);if(fz>.1){c.save();c.translate(ex,-6.500);c.scale(fz,1);E(c,0,0,3.700,3.200,G,1.800);c.restore()}});
+ // 战裙甲片一圈五片，转起来往外翘
+ for(const[f,col,w]of[[0,B,6.500],[1.250,W,5.500],[-1.250,W,5.500],[2.500,WD,5.500],[-2.500,WD,5.500]]){const[x,z]=at(f,11.500),[x1,z1]=at(f-.15*fl,14+4*fl),q=.35+.65*Math.abs(Math.sin(a+f));put(z>0?4+z*.01:-6,()=>{S(c,`M${x-w*q},${-7+z*.08}L${x+w*q},${-7+z*.08}L${x1+w*q},${z1*.2-fl}L${x1},${z1*.2+3-fl}L${x1-w*q},${z1*.2-fl}Z`,col,2);if(col==B)L(c,`M${x1-w*q+1},${z1*.2-fl-1}L${x1},${z1*.2+1.400-fl}L${x1+w*q-1},${z1*.2-fl-1}`,G,1.400)})}
+ // 双臂伸直握剑，剑往外甩
+ const[hx,hz]=at(0,25),hy=-17+hz*.3;for(const k of[-1,1]){const[x,z]=at(k*1.350,14.500);put(fz>0?12+z*.01:-9+z*.01,()=>{const d=`M${x},${-22+z*.1}Q${(x+hx)/2+Math.cos(a+k*1.571)*5},${(-22+hy)/2+2} ${hx},${hy}`;L(c,d,K,11);L(c,d,k*Math.cos(a)>0?WD:W,6.600)});
+  // 肩甲：半球，金边
+  const[px,pz]=at(k*1.500,16.500);put(pz>0?14+pz*.01:-8,()=>{const X=px,Y=-26+pz*.14;E(c,X,Y,9.200,8.200,W,2.600);S(c,`M${X+1},${Y+7}C${X+7},${Y+5} ${X+9},${Y-1} ${X+6.500},${Y-5}C${X+6},${Y} ${X+4},${Y+4} ${X+1},${Y+7}Z`,WD,0);E(c,X-2.500,Y-3.500,3.800,2.600,WL,0);L(c,`M${X-7.500},${Y+2.500}C${X-4},${Y+6} ${X+4},${Y+6} ${X+7.500},${Y+2.500}`,G,2.200)})}
+ put(fz>0?16:-12,()=>{sword(hx,hy);S(c,`M${hx-5.500},${hy-5}C${hx-3},${hy-7.500} ${hx+4},${hy-7.500} ${hx+5.500},${hy-4}L${hx+5},${hy+4}C${hx+3},${hy+6.500} ${hx-4},${hy+6.500} ${hx-5.500},${hy+3}Z`,W,2.200);L(c,`M${hx-3},${hy-1.500}L${hx+3.500},${hy-1.500}M${hx-3},${hy+2}L${hx+3.500},${hy+2}`,WX,1.300)});
+ // 头：后脑是整片头发，脸贴着球面滑过去
+ put(fz>0?10:20,()=>{const hb=[-15.500,16],cx=0,f=cl(.3+.75*fz),fx=Math.cos(a)*8.500,tl=-Math.cos(a+.6)*3*fl,back=-fz;
+  if(Math.abs(fz)<.7){const d=Math.sign(Math.cos(a)),n=16.200*d;S(c,`M${n-d*3},-37L${n+d*2.800},-32.500L${n-d*3},-29Z`,SK,2.200)}
+  S(c,`M-17,-46C-18,-36 -15,-29 -10,-25L${-6+tl},-21L-3,-25L${1+tl},-20.500L4,-25L${8+tl},-21.500L11,-26C16,-30 18.500,-37 17.500,-46C17,-62 -16,-62 -17,-46Z`,H,2.700);S(c,'M6,-27C13,-31 16.500,-38 16,-46C15.800,-51 13,-54 10,-56C13,-47 12,-36 6,-27Z',HD,0);
+  if(back>-.2)for(const q of[-.75,-.25,.25,.75]){const g=a+Math.PI+q,s=Math.sin(g);if(s>.15)L(c,`M${Math.cos(g)*13},-44C${Math.cos(g)*15},-37 ${Math.cos(g)*13},-32 ${Math.cos(g)*9+tl*.5},-27`,q<0?HL:HD,1.800)}
+  if(f>0){c.save();c.beginPath();c.ellipse(0,-40,16.800,18.500,0,0,7);c.clip();const w=13.500*Math.min(1,f+.12);S(c,`M${fx-w},-47C${fx-w},-34 ${fx-w*.6},-26 ${fx},-21.500C${fx+w*.6},-26 ${fx+w},-34 ${fx+w},-47Z`,SK,2.200);
+   for(const k of[1,-1]){const g=a+k*.43,s=Math.sin(g);if(s>.12){c.save();c.translate(Math.cos(g)*15.500,-36.500);c.scale(s,1);eye(c,0,0,-k);S(c,`M${-k*-4},-5.200L${-k*6},-7.600L${-k*6.500},-5.800Z`,HD,1);c.restore()}}
+   if(fz>.1){c.save();c.translate(Math.cos(a)*16.500,0);c.scale(fz,1);S(c,'M-1.500,-32.500L1.500,-32.500L0,-30.600Z',SD,0);S(c,'M-5,-28.900C-2,-27.600 2,-27.600 5,-28.900C3.500,-24.300 -3.500,-24.300 -5,-28.900Z','#fff',1.600);c.restore()}c.restore()}
+  // 耳朵
+  for(const k of[-1,1]){const g=a+k*1.500,s=Math.sin(g);if(s>-.25&&s<.93)E(c,Math.cos(g)*16.300,-36.500,2.700*Math.max(.5,Math.abs(Math.cos(g))),3.600,SK,1.900)}
+  // 头顶：一整片往后梳的短发，额前那撮跟着脸转，发丝从额头流向脑后
+  const wx=-Math.sin(a)*2*fl,qx=Math.cos(a)*9,sd=Math.cos(a)>=0?1:-1,qw=.55+.45*Math.abs(Math.cos(a)),quiff=(f,w)=>S(c,`M${qx*.5-11*qw},-59C${qx*.6-9*qw},-66 ${qx-5*sd*qw+wx},-73 ${qx+7*sd*qw+wx*1.500},-73.500C${qx+5*sd*qw+wx},-71 ${qx+6*sd*qw+wx},-69 ${qx+9*sd*qw+wx},-67.500C${qx*.8+11*qw},-64 ${qx*.5+11*qw},-61 ${qx*.5+10*qw},-58Z`,f,w);
+  // 脑后翘起的两小撮
+  for(const f of[2.550,3.750]){const X=Math.cos(a+f)*17,z=Math.sin(a+f);S(c,`M${X*.8-5},-57C${X*.95},-62 ${X*1.200+wx},-65 ${X*1.320+wx*1.500},-63.500C${X*1.220},-60 ${X*1.150},-55 ${X*.8+4},-50Z`,z>0?H:HD,2.500)}
+  quiff(fz<0?HD:H,2.700);S(c,'M-17.800,-43.500C-21,-54 -16,-66 -3,-68C9,-69.500 20,-61 19,-51C18.800,-48 18.500,-46 17.800,-43.500C12,-41 6,-40.500 0,-40.500C-6,-40.500 -12,-41 -17.800,-43.500Z',H,2.700);if(fz>=0)quiff(H,0);
+  S(c,'M12,-64C17,-60 18.500,-52 17,-45L12.500,-43.800C15,-50 15,-57 12,-64Z',HD,0);S(c,'M-15,-49C-15,-58 -10,-64 -2,-66C-6,-61 -9,-56 -10,-48.500Z',HL,0);
+  for(const[f,q]of[[-1.250,HD],[-.62,HL],[.1,HD],[.62,HL],[1.250,HD]]){const g=a+f,s0=Math.sin(g);if(s0<.05)continue;const g2=a+f*1.700,x0=Math.cos(g)*15,x1=Math.cos(g2)*12;L(c,`M${x0},-46.500C${x0*1.050},-54 ${x1*1.050},-60 ${x1*.6},-64.500`,q,1.700)}
+  for(const f of[2.200,2.850,3.500,4.100]){const g=a+f,s0=Math.sin(g);if(s0<.1)continue;const x0=Math.cos(g)*14;L(c,`M${x0*.5},-62C${x0*.95},-58 ${x0*1.080},-52 ${x0},-46`,HD,1.700)}
+  // 金额环绕头一圈
+  S(c,'M-17.800,-47.500C-12,-43.500 -6,-42.800 0,-42.800C6,-42.800 12,-43.500 17.800,-47.500L17.600,-43.500C12,-39.800 6,-39 0,-39C-6,-39 -12,-39.800 -17.600,-43.500Z',G,1.800);L(c,'M-13,-43.500C-9,-42 -5,-41.500 -1,-41.400',GL,1.200);if(fz>.1)E(c,Math.cos(a)*16.500,-41.300-Math.abs(Math.cos(a))*1.500,2.200*fz+.3,2.600,'#58b8ff',1.200)});
+ items.sort((p,q)=>p[0]-q[0]).forEach(e=>e[1]());Art.lw(1)};
 // 弯月剑光：外弧到内弧越来越薄；p 是扫过的进度，f 是淡出
 Art.moon=(c,r,a0,a1,p,f)=>{const e=a0+(a1-a0)*p;c.lineCap='butt';for(const[q,w,col,al]of[[1,30,'#ffab2e',.55],[1.020,20,'#ffd973',.8],[1.050,9,'#fff',1]]){c.globalAlpha=al*f;c.fillStyle=col;c.beginPath();const n=16,P=[];for(let i=0;i<=n;i++){const k=i/n,g=a0+(e-a0)*k,t=w*Math.sin(Math.min(1,k*1.080)*Math.PI*.5+.02)*(k>.9?(1-k)*8+.2:1)*f;P.push([g,t]);c[i?'lineTo':'moveTo'](Math.cos(g)*r*q,Math.sin(g)*r*q)}for(let i=n;i>=0;i--){const[g,t]=P[i];c.lineTo(Math.cos(g)*(r*q-t),Math.sin(g)*(r*q-t))}c.closePath();c.fill()}c.globalAlpha=1};
 // 沉默重击：t 秒数，D 砸中的时刻。后撤蓄剑、跃起举剑、双手劈下、撑剑收势
