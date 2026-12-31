@@ -581,7 +581,7 @@ function drawU(u){if(u.blk&&phase=='fight')return sageCast(u);if(u.d.ki&&u.hp>0&
 }
 function flame(x,y,k,col='#ff7a1f'){const f=Math.sin(time*9+x)*3;S(c,`M${x-9*k},${y}C${x-13*k},${y-12*k} ${x-2*k+f},${y-16*k} ${x+f},${y-29*k}C${x+7*k},${y-18*k} ${x+13*k},${y-10*k} ${x+9*k},${y}Z`,col,2.6);S(c,`M${x-4*k},${y}C${x-5*k},${y-8*k} ${x+f*.5},${y-9*k} ${x+f*.6},${y-16*k}C${x+5*k},${y-8*k} ${x+5*k},${y-4*k} ${x+4*k},${y}Z`,'#ffe066',0)}
 // 血条单独画在最上面一层：不会被英雄、特效和伤害数字盖住；英雄的血条叠在一起时，上面的往上让
-const barY=u=>u.y-HS(u)*(u.d.r*4.5+(u.d.ki?u.saint>0?64:46:u.d.rage?u.look?34:28:u.d.mag||u.d.fury?11:u.d.heavy?14:u.d.axe?(u.aura>0?36:30):u.d.wineR?16:u.t=='supergun'?-10:3));
+const barY=u=>u.y-HS(u)*(u.d.r*4.5+(u.d.ki?u.saint>0?64:46:u.d.rage?u.look?34:11:u.d.mag||u.d.fury?11:u.d.heavy?14:u.d.axe?(u.aura>0?36:30):u.d.wineR?16:u.t=='supergun'?-10:3));
 function barS(u){const w=u.d.r*2.1,x=u.x-w/2,y=barY(u);c.fillStyle=INK;c.fillRect(x-1.5,y-1.5,w+3,7);c.fillStyle=u.side?'#ff5a45':'#6fe04b';c.fillRect(x,y,w*Math.max(0,u.hp/u.max),4)}
 // 英雄血条：左边等级框，血量按固定数值分格（格子越密血越多），掉血留一段残影，护盾接在血量后面，下面一条是资源
 const BW=46,GH=new WeakMap();let TK=1e3;
