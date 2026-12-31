@@ -146,7 +146,7 @@ function hurt0(u,dmg,kind,src,o={}){if(u.hp<=0)return 0;if(src&&src.side&&run.tr
 // 苍牙的怒气：残血时攒得快一倍；狼形态攒满后下一击是狂怒撕咬
 function anger(u,n){const m=u.d.rage;if(u.rage>=m)return;u.rage=Math.min(m,u.rage+n*(u.hp<u.max*.3?2:1));if(u.rage>=m){rings.push({x:u.x,y:u.y,t:0,r:36,col:'#ff3b2e'});num(u.x,u.y-70,'怒气满','#ff5a45',18)}}
 function bite(u,g){u.rage=0;const x=g.x,y=g.y-14;FX({t:0,d:.34,draw(c,p){const o=(1-Math.min(1,p*3))*22;c.globalAlpha=p>.5?(1-p)*2:1;c.translate(x,y);for(const s of[-1,1]){c.save();c.scale(1,s);c.translate(0,-o-3);S(c,'M-30,-16C-16,-26 16,-26 30,-16L27,0L20,-9L13,5L5,-8L-3,6L-11,-8L-18,4L-24,-9L-28,0Z','#ff3b2e',3);L(c,'M-20,-16C-10,-20 10,-20 20,-16','#ffb0a0',2.4);c.restore()}}});puff(x,y,'#e2432f',14,150);num(u.x,u.y-84,'狂怒撕咬','#ff5a45',22);snd('roar');shake=Math.max(shake,.25);hurt(g,u.atk*3.5,'melee',u);B.heal(u,u.max*.1)}
-// ---------- 宝剑男 ----------
+// ---------- 亚瑟王 ----------
 // 沉默：放不出技能，还能走路和普攻
 function hush(q,s){if(q.hp<=0||q.d.obj||q.imm>0||q.inv>0)return;if(q.d.boss||q.d.king)s*=.5;if(!(q.hush>0))num(q.x,q.y-q.d.r*4,'沉默','#d8c6ff',16);q.hush=Math.max(q.hush||0,s)}
 function hushDraw(u){const x=u.x+u.d.r*1.1+4,y=u.y-(u.d.boss?70:u.d.r*2.6)+Math.sin(time*5+u.ph)*1.5;c.save();c.translate(x,y);S(c,'M-10,-8L10,-8L10,5L0,5L-6,11L-5,5L-10,5Z','#7a5ac8',2.4);L(c,'M-4,-5L4,2M4,-5L-4,2','#fff',2.6);c.restore()}
