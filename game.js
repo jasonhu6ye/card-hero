@@ -542,10 +542,11 @@ function barIn(c,u,x,y,w,h,hr,TK){const foe=u.side,T=Math.max(u.max,u.hp+u.sh),a
  else if(u.d.fury)one(u.fury/u.d.fury,u.fury>=u.d.fury&&hot?'#fff2a0':'#ff8a1f');
  else if(u.d.grit)one(u.grit,u.grit>=1&&hot?'#f0dcff':'#a05cff');
  else if(u.d.ki)seg(10,i=>i<u.ki?u.saint>0?'#ffd24a':u.ki>=u.d.ki[1]?'#6fe6ff':'#dfe8f5':'#33405c');
- else if(u.d.mag){if(u.rl)one(1-u.rl/u.rt,'#ff9d2e');else seg(u.d.mag,i=>i<u.ammo?u.B.noload>0?'#ffcf3f':'#ff6a4a':'#3a3444')}
  else if(u.d.wineR&&u.wine.length){one(0,'#000');const n=u.wine.length;u.wine.forEach((e,i)=>{c.fillStyle=WINE[e.w].c;c.fillRect(x+w*i/n,y2,w/n*Math.min(1,e.t/e.d),hr)})}
  else one(1-u.sk/HERO[u.t].sk[1],u.sk<=0?'#8fe3ff':'#3f8fe0');}
-function barU(u,off){const w=BW,x=u.x-w/2+6,y=barY(u)-off-4,h=7;c.fillStyle='#120d18';c.beginPath();c.roundRect(x-15,y-2,w+17,h+8,3);c.fill();barIn(c,u,x,y,w,h,3,TK);
+// 狂徒的子弹：两颗红壳竖在血条上方，打一发灰一颗，装填时换成橙色进度条。x 是中点，y 是底边
+function shells(u,x,y){if(u.rl){const w=40;c.fillStyle=INK;c.beginPath();c.roundRect(x-w/2-2,y-7,w+4,8,3);c.fill();c.fillStyle='#ff9d2e';c.fillRect(x-w/2,y-5,w*clamp(1-u.rl/u.rt,0,1),4);return}for(let i=0;i<u.d.mag;i++){const X=x+(i-(u.d.mag-1)/2)*12,on=i<u.ammo;S(c,`M${X-4},${y-11}L${X+4},${y-11}L${X+4},${y}L${X-4},${y}Z`,on?u.B.noload>0?'#ffcf3f':'#e2432f':'#4a4458',2.2);if(on)L(c,`M${X-4},${y-1.3}L${X+4},${y-1.3}`,'#ffcf3f',2.6)}}
+function barU(u,off){const w=BW,x=u.x-w/2+6,y=barY(u)-off-4,h=7;c.fillStyle='#120d18';c.beginPath();c.roundRect(x-15,y-2,w+17,h+8,3);c.fill();barIn(c,u,x,y,w,h,3,TK);if(u.d.mag)shells(u,x+w/2-7,y-5);
  // 左边的框：等级；大虫子显示盛宴层数
  const n=u.d.feast?''+feastOf(u):''+(u.hl||1);c.fillStyle=u.d.feast?'#7a2fb0':'#3a3046';c.fillRect(x-13.4,y-.4,12,h+4.8);c.font=`900 ${n.length>2?7:9}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(n,x-7.4,y+h/2+2.300);c.textBaseline='alphabetic'}
 const barOn=u=>phase=='fight'&&u.hp>0&&!u.d.boss&&!u.host&&!(u.cof||u.bat);
@@ -558,8 +559,8 @@ function mePanel(){const cv=$('me');if(!SOLO||!cv||$('skills').hidden)return;let
  // 位置不够时先省等级，再省最大生命
  c.textBaseline='alphabetic';c.textAlign='left';let x=11+put(nm,11,17,'#fff');c.textAlign='right';c.font=`16px ${FONT}`;const sh=u.sh>0?' +'+NUM(u.sh):'',room=w-17-x,t=[hp+sh,hp,NUM(Math.ceil(Math.max(0,u.hp)))].find(t=>c.measureText(t).width<=room)||'',l=w-11-put(t,w-11,16,u.hp<=0?'#b8a8bc':low?'#ff9a86':'#d9f7c8');c.textAlign='left';c.font=`13px ${FONT}`;if(x+10+c.measureText(tag).width<l)put(tag,x+5,13,'#ffcf3f');
  c.fillStyle='#120d18';c.beginPath();c.roundRect(8,Y-1.500,w-16,28,4);c.fill();if(HERO[u.t])barIn(c,u,10,Y,w-20,15,6,tickOf(Math.max(u.max,u.hp+u.sh),20));else{c.fillStyle='#4fc23c';c.fillRect(10,Y,(w-20)*clamp(u.hp/u.max,0,1),15)}}
-function heroBars(){const L=U.filter(u=>u.d.hero&&barOn(u)&&!(SOLO&&!u.side)).map(u=>({u,w:BW+19,y:barY(u)})).sort((a,b)=>b.y-a.y),done=[];for(const e of L){let y=e.y,g=0;for(let z=1;z&&g++<8;){z=0;for(const q of done)if(Math.abs(q.u.x-e.u.x)<(q.w+e.w)/2&&Math.abs(q.at-y)<17){y=q.at-17;z=1}}e.at=Math.max(y,Math.min(e.y,TOP-22));done.push(e)}tickU(L);
- for(const e of L){const o=BO.get(e.u)||0,n=o+(e.y-e.at-o)*(e.y-e.at>o?.8:.3);BO.set(e.u,n);if(n>7){c.globalAlpha=.8;L2(e.u,e.y,n);c.globalAlpha=1}}for(const u of U)if((!u.d.hero||SOLO&&!u.side)&&u.hp>0&&Feel.tagged(u))L.push({u,y:u.y-u.d.r*4.5});Feel.tags(c,L.map(e=>({u:e.u,y:e.y-(BO.get(e.u)||0)-7,bar:e.w})),FONT);for(const e of L.reverse())if(e.w)barU(e.u,BO.get(e.u))}
+function heroBars(){const L=U.filter(u=>u.d.hero&&barOn(u)&&!(SOLO&&!u.side)).map(u=>({u,w:BW+19,y:barY(u)})).sort((a,b)=>b.y-a.y),done=[];for(const e of L){let y=e.y,g=0;for(let z=1;z&&g++<8;){z=0;for(const q of done){const G=q.u.d.mag?31:17;if(Math.abs(q.u.x-e.u.x)<(q.w+e.w)/2&&q.at-y<G&&y-q.at<(e.u.d.mag?31:17)){y=q.at-G;z=1}}}e.at=Math.max(y,Math.min(e.y,TOP-22));done.push(e)}tickU(L);
+ for(const e of L){const o=BO.get(e.u)||0,n=o+(e.y-e.at-o)*(e.y-e.at>o?.8:.3);BO.set(e.u,n);if(n>7){c.globalAlpha=.8;L2(e.u,e.y,n);c.globalAlpha=1}}for(const u of U)if((!u.d.hero||SOLO&&!u.side)&&u.hp>0&&Feel.tagged(u))L.push({u,y:u.y-u.d.r*4.5});Feel.tags(c,L.map(e=>({u:e.u,y:e.y-(BO.get(e.u)||0)-7-(e.u.d.mag?15:0),bar:e.w})),FONT);for(const e of L.reverse())if(e.w)barU(e.u,BO.get(e.u));if(SOLO)for(const u of U)if(!u.side&&u.d.mag&&barOn(u))shells(u,u.x,barY(u)+6)}
 // 让位较多时，用一条细线连回自己的英雄
 function L2(u,y,n){const d=`M${u.x},${y-n+5}L${u.x},${y+4}`;L(c,d,INK,4);L(c,d,u.side?'#ff5a45':'#ffcf3f',1.8)}
 function door(i){const d=run.doors[i],x=doorX(i),y=doorY(),grow=phase=='doors'?Math.min(1,T*3-i*.4):1;if(grow<=0)return;const e=grow<1?1-(1-grow)**3:1,on=phase=='enter'&&chosen==i,off=phase=='enter'&&!on,st=d.hard?'#b8392c':'#9b8b7c',sd=d.hard?'#7d231c':'#6d6055';
