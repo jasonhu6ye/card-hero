@@ -37,5 +37,7 @@ for(const k in F){const[n,g,q,role,fx]=F[k];B[k]={n,g:g.split(','),q,role,fx,max
 for(const k in C){const[n,g,q,role,d,v]=C[k];B[k]={n,g:g.split(','),q,role,d,v,max:3,type:role?'职业':g.includes(',')?'联动':'机制'}}
 for(const k in D)B[k]={n:D[k][0],g:[],q:4,d:D[k][1],max:1,type:'魔契'};
 const RN={tank:'坦克',war:'战士',sin:'刺客',arc:'射手',mag:'法师',sup:'辅助'},memo={};
-const text=(id,q,r=1)=>{const b=B[id];if(b.a)return b.x.replace('#',b.a[Math.min(q,2)]);if(b.fx){const k=id+r;return memo[k]=memo[k]||((b.role?RN[b.role]+'：':'每名英雄：')+EFX.text(scale(b.fx,r)))}return b.v?b.d.replace('#',nice(b.v[r-1])):b.d};
-return{B,X,scale,text}})();
+// 属性强化一格最多 3 阶，二阶、三阶按 AK 放大
+const AK=[1,1.6,2.2],av=(b,q,r)=>+(b.a[Math.min(q,2)]*AK[Math.min(3,r||1)-1]).toFixed(1);
+const text=(id,q,r=1)=>{const b=B[id];if(b.a)return b.x.replace('#',av(b,q,r));if(b.fx){const k=id+r;return memo[k]=memo[k]||((b.role?RN[b.role]+'：':'每名英雄：')+EFX.text(scale(b.fx,r)))}return b.v?b.d.replace('#',nice(b.v[r-1])):b.d};
+return{B,X,scale,text,av}})();
