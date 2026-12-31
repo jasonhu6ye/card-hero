@@ -52,6 +52,12 @@ H.huonan.trait=['燃烧和爆燃','远程普攻扔火球，造成单体火焰伤
 // S 级斧神：攻击四下，第五下要蓄力很久才劈出去；主动技能冷却和前摇都很长，一斧劈开整个战场
 add('fushen','S','war','开天之力','斧神',['开天',40,'站定举斧 3.2 秒，然后一斧劈开整个战场：斧痕上的敌人受到 16 倍伤害，无视护甲；其他所有敌人受到 5 倍伤害。劈完后，生命低于 30% 的敌人直接倒下。Boss 不会被直接劈倒，改为斧痕伤害 +30%。劈出后爆气 4 秒，这 4 秒里拒绝死亡：生命最低剩 1 点，不会倒下。举斧时被控制会打断，返还一半冷却'],['全队攻击 +8%',{atk:.08}],[['抡圆','举斧时间从 3.2 秒缩短到 2.5 秒'],['碎地','偏群攻：斧痕以外的敌人受到的伤害从 5 倍提高到 9 倍'],['劈山','偏单体：斧痕伤害 +40%'],['余威','劈完后，下一次攻击直接开始蓄力，而且蓄力快一倍']],(B,u,k,t)=>B.sky(u,k,{d:t(1)?2.5:3.2,all:t('a')?9:5,main:t('b')?22.4:16,again:t(3)}));
 H.fushen.trait=['蓄力重斩','近战，出手慢但每一下都很重。<br><span style="color:#ffd84a">蓄力重斩</span>：普攻四下后，第五下改成蓄力 2.6 秒，攻速越高蓄得越快。蓄满后向前劈出一斧，对身前一大片敌人造成 7 倍伤害并推开。蓄满时身前没有敌人，会举着斧子走过去再劈。<br><span style="color:#fff0a0">爆气</span>：开始蓄力或举斧时爆气，气浪推开身边的敌人并造成 1 倍伤害。爆气时金发竖起，攻击 +25%，移速 +40%，身边敌人移速 -30%，一直持续到劈出后 4 秒。<br><span style="color:#ff8a6a">弱点</span>：蓄力和举斧时站着不动，被打晕、冰冻等控制会打断，爆气也会消失，要从头再蓄。第 2 层命座可以补上这个弱点。','特性'];
+// S 级宝剑男：用户定大招“圣光裁决”（天降大宝剑、真实伤害）、转圈圈、带沉默的强化普攻，其余由 Claude 规划
+add('baojian','S','war','圣光骑士','宝剑男',['圣光裁决',26,'天上插下一把大宝剑，砸向最该收掉的敌人，造成 6 倍<b>真实伤害</b>，再加他已损失生命的 20%，加成最多 5 倍，对 Boss 最多 3 倍。真实伤害无视护甲、魔抗和减伤。落点旁边的敌人受到 1 倍真实伤害'],['近战英雄护甲 +12',{f:'melee',ar:12}],[['稳如磐石','转圈圈不会再被控制打断'],['剑刃风暴','偏群攻：转圈圈的范围 +20%，多转 0.6 秒'],['审判','偏单体：圣光裁决按已损失生命造成的伤害从 20% 提高到 30%'],['骑士誓言','圣光裁决击杀敌人后，转圈圈的冷却减少 4 秒']],(B,u,k,t)=>B.verdict(u,k,{miss:t('b')?.3:.2,vow:t(3)}));
+H.baojian.sk2=['转圈圈',12,'拿着大宝剑转 3 秒，边转边追着敌人跑，每 0.3 秒对身边所有敌人造成 0.9 倍伤害。同一个敌人挨满 6 下，护甲 -20%，持续 5 秒。<b>弱点</b>：转的时候被眩晕、冰冻等控制会停下来'];
+H.baojian.cast2=(B,u,k,t)=>B.whirl(u,k,{d:t('a')?3.6:3,r:t('a')?82:68,firm:t(1)});
+H.baojian.trait=['沉默重击和坚韧','近战，出手沉稳。<br><span style="color:#ffd84a">沉默重击</span>：每 18 秒，下一次普攻变成重击，造成 2 倍伤害，并<b>沉默</b>目标 1 秒，Boss 是 0.5 秒。重击就绪时移速 +15%。<br><span style="color:#c9b6ff">沉默</span>：放不出技能，但还能走路和普攻。<br><span style="color:#8ff0a0">坚韧</span>：5 秒没有受到伤害，就开始每秒回复 2% 生命，直到再次挨打。','特性'];
+H.baojian.bio='他原本是钟楼里敲钟的学徒。有一夜圣光劈开塔顶，一把比人还高的大宝剑插在他面前，谁也拔不动，他打了个哈欠，单手拎了起来。从此他扛着剑走遍各地，话不多，道理都在剑上。';
 add('hongyue','A','tank','雷鼓将军','轰岳',['雷鼓',18,'全队获得 20% 生命的护盾，持续 6 秒'],['全队护甲 +15',{ar:15}],[['厚鼓皮','护盾再加 5% 生命'],['回音','护盾破裂时震晕周围敌人 1 秒'],['激昂','有护盾的队友攻速 +15%'],['三通鼓','雷鼓隔 3 秒再响一次']],(B,u,k,t)=>{const f=()=>{B.wave(u.x,u.y,260,'#ffcf3f');B.snd('boom');for(const q of B.allies())B.shield(q,q.max*(t(1)?.25:.2)*k,6,{boom:t('a'),fast:t('b')})};f();if(t(3))B.later(3,f)});
 add('qinghe','A','sup','百草仙','青禾',['春回',20,'全队回复 35% 生命'],['全队每秒回复 0.6% 生命',{regen:.006}],[['采露','回复量再加 8%'],['百花','同时解除减速和冰冻'],['播种','之后 5 秒每秒再回 3%'],['枯木逢春','生命最低的队友再多回复 25% 生命']],(B,u,k,t)=>{B.wave(u.x,u.y,300,'#7ef06a');for(const q of B.allies()){B.heal(q,q.max*(t(1)?.43:.35)*k);if(t('a'))B.cleanse(q);if(t('b'))B.buff(q,{regen:.03},5)}if(t(3)){const q=B.allies().sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];if(q)B.heal(q,q.max*.25*k)}});
 add('wuying','A','sin','夜鸦','无影',['鸦群',16,'追击生命最低的 6 个敌人，各 4 倍伤害'],['全队暴击率 +6%',{crit:.06}],[['利喙','多追 2 个敌人'],['不祥','被啄的敌人 5 秒内受伤 +15%'],['归巢','每击杀 1 个，冷却 -1 秒'],['遮天','鸦群飞过时，全场敌人先各受 2 倍伤害']],(B,u,k,t)=>{if(t(3))for(const q of B.foes())B.hit(u,q,2*k);B.foes().sort((a,b)=>a.hp-b.hp).slice(0,t(1)?8:6).forEach((q,i)=>B.fly(u,q,'crow',i*.06,()=>{if(q.hp<=0)return;B.hit(u,q,4*k);if(q.hp<=0){if(t('b'))B.refund(u,1)}else if(t('a'))B.buff(q,{vul:.15},5)}))});
@@ -121,6 +127,8 @@ Object.assign(D.chongzi,{feast:[.08,.05,15],spike:[8,1.2,72,.72],splash:22,r:17,
 Object.assign(D.zhenyu,{grit:.25,ward:[.25,120],slam:[2.5,.06,88],r:18});
 // 斧神：axe [蓄力秒数,重斩倍数,半径]
 Object.assign(D.fushen,{axe:[2.6,7,92],r:16,cd:1.25,reach:8,pcd:.8});D.fushen.hp=Math.round(D.fushen.hp*1.1);D.fushen.atk=Math.round(D.fushen.atk*1.15);
+// 宝剑男：heavy 沉默重击 [间隔,倍数,沉默秒数]，calm 坚韧 [几秒没挨打,每秒回复]
+Object.assign(D.baojian,{heavy:[18,2,1],calm:[5,.02],r:16,s:1.04});D.baojian.ar+=8;D.baojian.hp=Math.round(D.baojian.hp*1.12);D.baojian.atk=Math.round(D.baojian.atk*1.15);
 Object.assign(D.hanjiang,{fury:10,sweep:[3.5,80],r:16,pcd:.7});
 
 /* ---------- 英雄形象：共用身体骨架，头饰、衣着、武器各不相同 ---------- */
@@ -227,6 +235,7 @@ faming:['genius','#eef2f8','#ffcf3f','#f3c49a','#a8602e','#ffcf3f','t','wrench',
 jiushen:['sage','#ffd35a','#5fd0b8','#f9dcc0','#fffdf4','#5fc8b4','r','jug','immortal blush brow'],
 zhenyu:['warden','#3a4156','#d9ac48','#c98a68','#353c52','#d9ac48','b','door','beard:#8a3524 cape:#5b2a6e brow links'],
 fushen:['long','#ffd04a','#ffcf3f','#f4c79c','#ffcf3f','#fff','b','greataxe',''],
+baojian:['long','#8a4b2a','#ffd052','#f6cda6','#eef1f8','#ffd052','b','blade','cape:#2f62c9'],
 hanjiang:['warlord','#434858','#e2432f','#cf8a5c','#8f2a26','#8d95a3','b','dao','beard:#2e2026 cape:#3a3f52 brow patch scar'],
 hongyue:['helm','#5b6478','#e2432f','#e0a06e','#3f5f9a','#ffcf3f','b','drum','beard:#3a2f38 cape:#a3271f'],
 qinghe:['bun','#5fae5a','#ff9ac0','#f8d3b0','#eaf7d8','#7cc24f','r','herb','soft'],

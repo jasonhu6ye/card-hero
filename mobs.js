@@ -85,7 +85,7 @@ function tick(u,dt){const d=u.d;if(d.regen&&u.hp<u.max)u.hp=Math.min(u.max,u.hp+
  if(d.king&&!u.ph2&&u.hp<u.max*.5){u.ph2=1;u.rate*=1.2;K.ring(u,70,'#ff5a45');K.tag(u,'狂怒','#ff5a45');K.snd('roar')}
  if(u.dash){const e=u.dash;e.t+=dt/.2;const k=Math.min(1,e.t);u.x=e.x0+(e.x-e.x0)*k;u.y=e.y0+(e.y-e.y0)*k;if(k>=1)u.dash=null;return true}
  if(!d.mob||u.charm>0)return false;if(!u.ms)u.ms=d.mob.map(s=>s.a*K.R(.9,1.15));const sp=dt*(u.ph2?1.25:1)*(u.slow>0?.8:1);for(let i=0;i<u.ms.length;i++)u.ms[i]-=sp;
- if(u.lock>0){u.lock-=dt;u.mv=0;return true}const i=u.ms.findIndex(v=>v<=0);if(i<0)return false;if(cast(u,d.mob[i])){u.ms[i]=d.mob[i].cd;for(let j=0;j<u.ms.length;j++)if(j!=i)u.ms[j]=Math.max(u.ms[j],1.1);return true}u.ms[i]=1.5;return false}
+ if(u.lock>0){u.lock-=dt;u.mv=0;return true}if(u.hush>0)return false;const i=u.ms.findIndex(v=>v<=0);if(i<0)return false;if(cast(u,d.mob[i])){u.ms[i]=d.mob[i].cd;for(let j=0;j<u.ms.length;j++)if(j!=i)u.ms[j]=Math.max(u.ms[j],1.1);return true}u.ms[i]=1.5;return false}
 // 普攻附带的效果
 function on(u,g,dmg){const e=u.d.on;effect(u,g,e);if(e.ls)u.hp=Math.min(u.max,u.hp+dmg*e.ls)}
 // 倒下时；返回 true 表示又站起来了
