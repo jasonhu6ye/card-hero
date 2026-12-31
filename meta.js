@@ -57,7 +57,7 @@ const t2St=(id,b,l)=>{const o=m.own[id];if(!o)return'lock';if(b=='u'?o.t2.u:o.t2
 const t2Up=(id,b,l)=>{if(t2St(id,b,l)!='ok')return false;m.emblem[HERO[id].role]-=b=='u'?ULT_COST:TAL2_COST[l];b=='u'?m.own[id].t2.u=1:m.own[id].t2[b]++;save();return true};
 const canTal=id=>[0,1,2].some(l=>talSt(id,l,'a')=='ok'||t2St(id,'s',l)=='ok'||t2St(id,'l',l)=='ok')||t2St(id,'u',0)=='ok';
 const idle=()=>{const h=Math.max(0,Math.min(12,(Date.now()-m.last)/36e5));return{h,gold:Math.floor(600*m.ch*h),book:Math.floor(120*m.ch*h)}};
-const claim=()=>{const r=idle();m.gold+=r.gold;m.book+=r.book;m.last=Date.now();save();return r};
+const claim=()=>{const r=idle();m.gold+=r.gold;m.book+=r.book;m.last=Date.now();m.clm=1;save();return r};
 // 抽卡：S 级还没有英雄时，它的概率并给 A 级，S 级保底也不计数
 const poolS=()=>HEROES.some(h=>HERO[h].g=='S'),rates=()=>poolS()?RATE:{SS:0,S:0,A:RATE.A+RATE.S,B:RATE.B,C:RATE.C};
 function draw(){if(m.ticket<1)return null;m.ticket--;m.drawn++;m.pA++;const S=poolS();if(S)m.pS++;m.pX++;const q=rates();let r=Math.random()*100,g='C';for(const k of['SS','S','A','B','C']){if(r<q[k]){g=k;break}r-=q[k]}if(m.pX>=PITY.SS)g='SS';else if(S&&m.pS>=50&&g!='SS')g='S';else if(m.pA>=10&&GI0(g)>2)g='A';if(GI0(g)<3)m.pA=0;if(g=='S')m.pS=0;if(g=='SS')m.pX=0;
