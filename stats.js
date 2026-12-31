@@ -4,7 +4,7 @@ const Stat=(()=>{
 let on=0,S={},log=[],t=0,duel=0;
 const CAT=['普攻','主动技能','持续伤害','召唤物','天赋和特效'];
 const own=u=>u?u.d.hero?u:u.own&&u.own.d&&u.own.d.hero?u.own:null:null,sd=u=>duel?u.tm:+u.side;
-const row=u=>{if(!on)return null;const o=own(u);if(!o)return null;const k=sd(o)+o.t;return S[k]=S[k]||{k,side:sd(o),t:o.t,dmg:0,over:0,max:0,hits:0,crit:0,src:[0,0,0,0,0],took:0,cut:0,abs:0,guard:0,heal:0,hover:0,shield:0,saves:0,revive:0,refund:0,casts:{},ctrl:0,ctrlT:0,taunt:0,kills:0,downs:0,lost:0,dead:null,sec:[],_c:[]}};
+const row=u=>{if(!on)return null;const o=own(u);if(!o)return null;const k=sd(o)+o.t;return S[k]=S[k]||{k,side:sd(o),t:o.t,dmg:0,over:0,max:0,maxT:0,hd:0,hits:0,crit:0,src:[0,0,0,0,0],took:0,cut:0,abs:0,guard:0,heal:0,hover:0,shield:0,saves:0,revive:0,refund:0,casts:{},ctrl:0,ctrlT:0,taunt:0,kills:0,downs:0,lost:0,dead:null,sec:[],_c:[]}};
 const say=(u,type,txt)=>{if(log.length<600)log.push({t,side:sd(u),h:u.t,type,txt})};
 const W=NUM;
 return{CAT,W,get S(){return S},get log(){return log},get t(){return t},get on(){return on},
@@ -12,12 +12,12 @@ return{CAT,W,get S(){return S},get log(){return log},get t(){return t},get on(){
  // 每关开打时调用；上一关倒下的英雄重新归队
  add(L){for(const u of L)if(u.d.hero){const a=row(u);if(a&&a.dead!=null){a.lost+=t-a.dead;a.dead=null}}},
  tick(dt){if(on)t+=dt},
- // dmg 是打出的伤害，real 是真正打掉的生命和护盾；fx 表示由天赋、命座、武器触发
- hit(u,src,dmg,real,abs,cut,kind,cr,fx,skl){if(!on)return;const a=src&&sd(src)!=sd(u)?row(src):null;
-  if(a){const o=own(src),c=src!=o?3:kind=='dot'?2:kind=='thorn'||fx?4:skl?1:0;a.dmg+=real;a.over+=Math.max(0,dmg-real);a.src[c]+=real;a.hits++;if(cr)a.crit++;const s=t|0;while(a.sec.length<=s)a.sec.push(0);a.sec[s]+=real;
-   if(dmg>a.max){if(cr&&dmg>a.max*1.3&&t>1)say(o,'crit','暴击 '+W(dmg)+'，目前最高');a.max=dmg}
+ // dmg 是理论伤害，real 是真正打掉的生命和护盾（含镇狱替挡时他掉的血），took 是目标自己掉的；fx 表示由天赋、命座、武器触发
+ hit(u,src,dmg,real,abs,took,cut,kind,cr,fx,skl){if(!on)return;const a=src&&sd(src)!=sd(u)?row(src):null;
+  if(a){const o=own(src),c=src!=o?3:kind=='dot'?2:kind=='thorn'||fx?4:skl?1:0;a.dmg+=real;a.over+=Math.max(0,dmg-real);if(u.d.hero)a.hd+=real;if(dmg>a.maxT)a.maxT=dmg;a.src[c]+=real;a.hits++;if(cr)a.crit++;const s=t|0;while(a.sec.length<=s)a.sec.push(0);a.sec[s]+=real;
+   if(real>a.max){if(cr&&real>a.max*1.3&&t>1)say(o,'crit','暴击 '+W(real)+'，目前最高');a.max=real}
    if(c==1&&a._c.length){const q=a._c[a._c.length-1];q.hit++;q.dmg+=real;if(cr)q.crit++}}
-  const b=u.d.hero?row(u):null;if(b){b.took+=real;b.abs+=abs;b.cut+=Math.max(0,cut)}},
+  const b=u.d.hero?row(u):null;if(b){b.took+=took;b.abs+=abs;b.cut+=Math.max(0,cut)}},
  guard(g,n){const a=row(g);if(a){a.guard+=n;a.took+=n}},
  heal(by,q,n,over,low){const a=row(by&&own(by)?by:q);if(!a)return;a.heal+=n;a.hover+=over;if(low&&n>=q.max*.1&&!(q.svT>t)){q.svT=t+3;a.saves++;say(own(by)||q,'save',own(by)==q?'残血时救回自己':'救回残血的'+(q.d.n||''))}},
  shield(by,q,n,low){const a=row(by&&own(by)?by:q);if(!a||n<=0)return;a.shield+=n;if(low&&n>=q.max*.1&&!(q.svT>t)){q.svT=t+3;a.saves++}},
@@ -29,4 +29,4 @@ return{CAT,W,get S(){return S},get log(){return log},get t(){return t},get on(){
  die(u,src){if(!on)return;const a=src?row(src):null;if(a&&sd(src)!=sd(u))a.kills++;if(u.d.hero&&u.t!='shade'){const b=row(u);if(b){b.dead=t;b.downs++}say(u,'dead','倒下'+(src?`，被${(own(src)||src).d.n}打倒`:''))}},
  revive(u){const a=row(u);if(a){a.revive++;say(u,'live','触发复活')}},
  // 汇总成好读的数字；T 是这场打了多久
- rows(){const T=Math.max(1,t);return Object.values(S).map(a=>{const L=Object.values(a.casts),n=L.reduce((x,b)=>x+b.length,0),g=L.flatMap(b=>b.slice(1).map((v,i)=>v-b[i]));return{side:a.side,t:a.t,T,dmg:a.dmg,over:a.over,dps:a.dmg/T,max:a.max,src:a.src,hits:a.hits,crit:a.hits?a.crit/a.hits*100:0,took:a.took,cut:a.cut,abs:a.abs,guard:a.guard,heal:a.heal,hover:a.hover,shield:a.shield,saves:a.saves,revive:a.revive,casts:n,gap:g.length?g.reduce((x,b)=>x+b,0)/g.length:0,refund:a.refund,ctrl:a.ctrl,ctrlT:a.ctrlT,taunt:a.taunt,kills:a.kills,downs:a.downs,life:T-a.lost-(a.dead==null?0:T-a.dead),alive:a.dead==null?1:0,sec:a.sec}})}}})();
+ rows(){const T=Math.max(1,t);return Object.values(S).map(a=>{const L=Object.values(a.casts),n=L.reduce((x,b)=>x+b.length,0),g=L.flatMap(b=>b.slice(1).map((v,i)=>v-b[i]));return{side:a.side,t:a.t,T,dmg:a.dmg,over:a.over,theo:a.dmg+a.over,hd:a.hd,pet:a.src[3],dps:a.dmg/T,max:a.max,maxT:a.maxT,src:a.src,hits:a.hits,crit:a.hits?a.crit/a.hits*100:0,took:a.took,cut:a.cut,abs:a.abs,guard:a.guard,heal:a.heal,hover:a.hover,shield:a.shield,saves:a.saves,revive:a.revive,casts:n,gap:g.length?g.reduce((x,b)=>x+b,0)/g.length:0,refund:a.refund,ctrl:a.ctrl,ctrlT:a.ctrlT,taunt:a.taunt,kills:a.kills,downs:a.downs,life:T-a.lost-(a.dead==null?0:T-a.dead),alive:a.dead==null?1:0,sec:a.sec}})}}})();
