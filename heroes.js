@@ -124,8 +124,8 @@ Object.assign(D.huonan,{ember:[3,.9,62,.15,4,3],splash:undefined,cd:1.15,rng:195
 Object.assign(D.mengyan,{dream:[3,1.8,2],s:1.04,magic:1});D.mengyan.hp=Math.round(D.mengyan.hp*1.35);D.mengyan.ar+=12;D.mengyan.mr+=12;
 // 剑圣：ki [最多剑意,几点出鞘,每点加攻]，pry 见切间隔
 Object.assign(D.jiansheng,{ki:[10,5,.02],pry:6,shade:.4,fly:[1.6,.7,230,.25],full:[1,62],splash:0,s:1.12,r:15,cd:.8});
-// 吸血鬼伯爵：vamp [吸血,血盾上限]，cof [血棺秒数,血棺生命,复活生命]
-Object.assign(D.bojue,{vamp:[.2,.2],cof:[3,.3,.45],s:1.06});D.bojue.hp=Math.round(D.bojue.hp*1.12);D.bojue.ar+=6;D.bojue.mr+=6;
+// 吸血鬼伯爵：vamp [吸血,血盾上限]，cof [血棺秒数,血棺生命,复活生命,第二次复活时再乘多少]
+Object.assign(D.bojue,{vamp:[.2,.2],cof:[3,.3,.45,.4],s:1.06});D.bojue.hp=Math.round(D.bojue.hp*1.12);D.bojue.ar+=6;D.bojue.mr+=6;
 // 大虫子：feast [每层生命,每层体型,体型最多算几层]，spike 喷尖刺 [需要层数,倍数,基础距离,半角]
 Object.assign(D.chongzi,{feast:[.08,.05,15],spike:[8,1.2,72,.72],splash:22,r:17,s:1});
 // 镇狱：grit 攒满镇狱值要承受多少伤害（占最大生命），ward [分担比例,范围]，slam [倍数,最大生命比例,半径]
