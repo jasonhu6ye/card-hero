@@ -59,6 +59,10 @@ H.baojian.cast2=(B,u,k,t)=>B.whirl(u,k,{d:t('a')?3.6:3,r:t('a')?82:68,firm:t(1)}
 H.baojian.trait=['沉默重击和坚韧','近战，出手沉稳。<br><span style="color:#ffd84a">沉默重击</span>：每 18 秒，下一次普攻变成重击：后撤蓄剑，再跃起双手劈下，造成 2 倍伤害，并<b>沉默</b>目标 1 秒，Boss 是 0.5 秒。重击就绪时移速 +15%。<br><span style="color:#c9b6ff">沉默</span>：放不出技能，但还能走路和普攻。<br><span style="color:#8ff0a0">坚韧</span>：5 秒没有受到伤害，就开始每秒回复 2% 生命，直到再次挨打。','特性'];
 H.baojian.bio='他原本是钟楼里敲钟的学徒。有一夜圣光劈开塔顶，一把比人还高的大宝剑插在他面前，谁也拔不动，他打了个哈欠，单手拎了起来。从此他扛着剑走遍各地，话不多，道理都在剑上。';
 add('hongyue','A','tank','雷鼓将军','轰岳',['雷鼓',18,'全队获得 20% 生命的护盾，持续 6 秒'],['全队护甲 +15',{ar:15}],[['厚鼓皮','护盾再加 5% 生命'],['回音','护盾破裂时震晕周围敌人 1 秒'],['激昂','有护盾的队友攻速 +15%'],['三通鼓','雷鼓隔 3 秒再响一次']],(B,u,k,t)=>{const f=()=>{B.wave(u.x,u.y,260,'#ffcf3f');B.snd('boom');for(const q of B.allies())B.shield(q,q.max*(t(1)?.25:.2)*k,6,{boom:t('a'),fast:t('b')})};f();if(t(3))B.later(3,f)});
+// S 级圣祈：原型阶段（proto），只能在训练场用，抽不到；命座和专武等测试后再定
+add('shengqi','S','sup','圣光祭司','圣祈',['神圣庇护',22,'立刻让全体友方英雄恢复已损失生命的 25%，同时展开 6 秒守护领域，全队受到的伤害 -20%。领域不能叠加，减伤仍受 80% 的总上限限制。自动施放时会等到有人明显掉血才放'],['全队治疗效果 +10%',{heal:.1}],[['祷言','恢复的比例从 25% 提高到 30%'],['长明','偏保护：守护领域多持续 2 秒'],['净化','偏救场：施放时解除全队的减速、眩晕和冰冻'],['守望','生命契约的护盾从 15% 提高到 18%']],(B,u,k,t)=>B.sanctuary(u,k,{h:t(1)?.3:.25,d:t('a')?8:6,clean:t('b')}));
+H.shengqi.proto=1;H.shengqi.trait=['生命契约','远程纯辅助，自身输出低，不适合单挑。<br><span style="color:#ffd84a">生命契约</span>：其他友方英雄的生命跌破 30% 时，马上获得护盾，护盾是他自己最大生命的 15%，持续 5 秒。每名队友单独算 20 秒冷却，对圣祈自己无效，圣祈倒下后也不会触发。','特性'];
+H.shengqi.bio='山巅圣堂里最年轻的祭司。别人祈求神明降罚，圣祈只求多留住一个人。那根星光法杖每亮一次，就有一名本该倒下的战士重新站起来。';
 add('qinghe','A','sup','百草仙','青禾',['春回',20,'全队回复 35% 生命'],['全队每秒回复 0.6% 生命',{regen:.006}],[['采露','回复量再加 8%'],['百花','同时解除减速和冰冻'],['播种','之后 5 秒每秒再回 3%'],['枯木逢春','生命最低的队友再多回复 25% 生命']],(B,u,k,t)=>{B.wave(u.x,u.y,300,'#7ef06a');for(const q of B.allies()){B.heal(q,q.max*(t(1)?.43:.35)*k);if(t('a'))B.cleanse(q);if(t('b'))B.buff(q,{regen:.03},5)}if(t(3)){const q=B.allies().sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];if(q)B.heal(q,q.max*.25*k)}});
 add('wuying','A','sin','夜鸦','无影',['鸦群',16,'追击生命最低的 6 个敌人，各 4 倍伤害'],['全队暴击率 +6%',{crit:.06}],[['利喙','多追 2 个敌人'],['不祥','被啄的敌人 5 秒内受伤 +15%'],['归巢','每击杀 1 个，冷却 -1 秒'],['遮天','鸦群飞过时，全场敌人先各受 2 倍伤害']],(B,u,k,t)=>{if(t(3))for(const q of B.foes())B.hit(u,q,2*k);B.foes().sort((a,b)=>a.hp-b.hp).slice(0,t(1)?8:6).forEach((q,i)=>B.fly(u,q,'crow',i*.06,()=>{if(q.hp<=0)return;B.hit(u,q,4*k);if(q.hp<=0){if(t('b'))B.refund(u,1)}else if(t('a'))B.buff(q,{vul:.15},5)}))});
 add('hongxiao','A','war','赤练女侠','红绡',['绫舞',20,'8 秒内每次攻击打中身边所有敌人'],['生命低于一半的友军攻击 +20%',{low:.2}],[['长绫','绫舞范围 +30%'],['缠丝','命中的敌人移速 -25%'],['饮血','造成伤害的 10% 变成生命'],['满堂红','绫舞中每击杀 1 个延长 1 秒，最多延长 8 秒']],(B,u,k,t)=>{u.ext=t(3)?8:0;B.buff(u,{whirl:t(1)?82:63,atk:k-1,rate:.25,lace:t('a')?1:0,ls:t('b')?.1:0},8,'dance')});
@@ -103,7 +107,8 @@ add('aheng','C','sup','采药女','阿蘅',['迷烟',16,'放一片烟 5 秒，�
 add('dazhuang','C','tank','城门卒','大壮',['顶住',16,'自己获得 40% 生命的护盾，前排受伤 -15%，持续 5 秒'],['坦克护甲 +8',{f:'tank',ar:8}],[['站稳','护盾再加 10% 生命'],['盾击','释放时推开身前敌人'],['同袍','身后友军回复 8% 生命'],['一夫当关','有队友倒下时，护盾翻倍']],(B,u,k,t)=>{const L=B.allies();B.shield(u,u.max*(t(1)?.5:.4)*k*(t(3)&&B.down()?2:1),5,{});B.wave(u.x,u.y,120,'#9fd0ff');for(const q of L){if(q.d.row<=0)B.buff(q,{dr:.15},5);if(t('b')&&(q.y-u.y)*B.up()<0)B.heal(q,q.max*.08)}if(t('a'))for(const q of B.near(u,95))B.push(q,u,260)});
 add('xiaotang','C','mag','冰糖匠','小糖',['糖衣',14,'冻住最强的一个敌人 3 秒，对 Boss 是 1 秒'],['所有敌人移速 -5%',{eslow:.05}],[['厚糖','多冻 0.5 秒'],['碎糖','解冻时造成 3 倍伤害'],['分糖','一次冻 2 个'],['糖雨','每场第一次糖衣冻住 5 个']],(B,u,k,t)=>{const n=t(3)&&u.casts==1?5:t('b')?2:1;B.snd('ice');B.foes().sort((a,b)=>b.hp-a.hp).slice(0,n).forEach(q=>{const d=((q.d.boss?1:3)+(t(1)?.5:0))*k;B.beam(u,q,'#ffc4e6');q.cb=u;q.frz=Math.max(q.frz,d);if(t('a'))B.later(d,()=>q.hp>0&&B.hit(u,q,3*k))})});
 return H})();
-const HEROES=Object.keys(HERO);
+// HEROES 是能抽到的英雄；HEROES_T 多了原型阶段的，只给训练场用
+const HEROES_T=Object.keys(HERO),HEROES=HEROES_T.filter(h=>!HERO[h].proto);
 for(const h of Object.values(HERO)){const g=GRADE[h.g],r=HROLE[h.role],o=ROLE[h.role];D[h.id]={n:h.n,role:h.role,hero:1,hp:g.hp*r[0],atk:g.atk*r[1],cd:r[2],rng:r[3],splash:r[4]||undefined,shot:h.role=='mag'?({pixiaoli:'wisp',cangyin:'ice',xiaotang:'ice',lanpopo:'leaf'}[h.id]||'fire'):h.role=='sup'?'leaf':undefined,r:h.role=='tank'?17:14,s:1.08,spd:o.spd,ar:o.ar,mr:o.mr+HCRIT.mr[h.g],crit:o.crit+HCRIT.rate[h.g],cdmg:HCRIT.role[h.role]+HCRIT.dmg[h.g],row:o.row,g:h.g}}
 // 双管霰弹枪：mag 弹匣，load 装填秒数，cd 两枪间隔，pel 每枪弹丸数，pm 每颗倍数，fan 散开角度；pcd 只用来算战力
 Object.assign(D.kuangtu,{hp:GRADE.S.hp*.9,rng:115,row:1,spd:62,ar:12,cd:.5,mag:2,load:1.7,pel:6,pm:.58,fan:.62,pcd:1});
@@ -127,6 +132,8 @@ Object.assign(D.chongzi,{feast:[.08,.05,15],spike:[8,1.2,72,.72],splash:22,r:17,
 Object.assign(D.zhenyu,{grit:.25,ward:[.25,120],slam:[2.5,.06,88],r:18});
 // 斧神：axe [蓄力秒数,重斩倍数,半径]
 Object.assign(D.fushen,{axe:[2.6,7,92],r:16,cd:1.25,reach:8,pcd:.8});D.fushen.hp=Math.round(D.fushen.hp*1.1);D.fushen.atk=Math.round(D.fushen.atk*1.15);
+// 圣祈：pact 生命契约 [跌破几成生命,护盾占最大生命,护盾秒数,每人冷却]
+Object.assign(D.shengqi,{atk:D.shengqi.atk*.8,shot:'star',rng:200,pact:[.3,.15,5,20],s:1.05});
 // 亚瑟王：heavy 沉默重击 [间隔,倍数,沉默秒数]，calm 坚韧 [几秒没挨打,每秒回复]
 Object.assign(D.baojian,{heavy:[18,2,1],calm:[5,.02],r:16,s:1.04});D.baojian.ar+=8;D.baojian.hp=Math.round(D.baojian.hp*1.12);D.baojian.atk=Math.round(D.baojian.atk*1.15);
 Object.assign(D.hanjiang,{fury:10,sweep:[3.5,80],r:16,pcd:.7});

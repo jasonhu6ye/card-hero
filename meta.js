@@ -37,7 +37,7 @@ const wCost=w=>Math.ceil(m.wpn[w].lv/6),canWLv=w=>!!m.wpn[w]&&m.wpn[w].lv<WCAP&&
 const canWpn=id=>{const o=m.own[id];if(!o)return false;return o.wp?canWLv(o.wp):wList(id).some(w=>m.wpn[w]&&!wearer(w))};
 // 已点亮的天赋、命座和武器效果
 // cons 是训练场自定义的六层开关
-const conOn=(id,i)=>{const o=m.own[id];return!!o&&(o.cons?!!o.cons[i]:i<o.con)};
+const conOn=(id,i)=>{const o=m.own[id];return!!o&&!HERO[id].proto&&(o.cons?!!o.cons[i]:i<o.con)};
 const fx=id=>{const o=m.own[id],q=TREE[id];if(!o)return[];return[...q.self.slice(0,o.t2.s),...q.lead.slice(0,o.t2.l),...(o.t2.u?[q.ult]:[]),...q.con.filter((_,i)=>conOn(id,i))].flatMap(x=>x.fx).concat(wfx(o.wp))};
 const own=id=>{const L=fx(id).filter(q=>!q.t).flatMap(q=>q.a);return Abyss.R?L.concat(Abyss.extra(id)):L};
 function stats(t){const p={};if(D[t].hero)for(const e of own(t))if(e.k=='P')for(const k in e.o)p[k]=(p[k]||0)+e.o[k];const P=k=>p[k]||0;const d=D[t],g=d.hero?grow(m.own[t]||one()):troop();return{mul:g,hp:Math.round(d.hp*(1+P('hp'))*g*(1+gearV('helm')/100)*(1+T('g1')*.02)),atk:Math.round(d.atk*(1+P('atk'))*g*(1+gearV('weapon')/100)*(1+T('w1')*.02)),rate:(1+P('rate'))*(1+gearV('boot')/100)*(1+T('w2b')*.02),ar:d.ar+gearV('mail')+T('g2a')*4+P('ar'),mr:(d.mr||0)+P('mr'),spd:P('spd'),rng:P('rng'),ls:P('ls'),dr:P('dr'),load:P('load'),pel:P('pel'),cdmg:(d.cdmg||2)+P('cdmg')+(d.hero&&m.own[t]?HCRIT.bt[1]*m.own[t].bt:0),crit:d.crit+(d.hero&&m.own[t]?HCRIT.bt[0]*m.own[t].bt:0)+P('crit')+T('w2a')*.02,heal:d.heal?d.heal*g*(1+T('g2b')*.05):0}}

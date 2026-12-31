@@ -4,7 +4,7 @@ const Stat=(()=>{
 let on=0,S={},log=[],t=0,duel=0;
 const CAT=['普攻','主动技能','持续伤害','召唤物','天赋和特效'];
 const own=u=>u?u.d.hero?u:u.own&&u.own.d&&u.own.d.hero?u.own:null:null,sd=u=>duel?u.tm:+u.side;
-const row=u=>{if(!on)return null;const o=own(u);if(!o)return null;const k=sd(o)+o.t;return S[k]=S[k]||{k,side:sd(o),t:o.t,dmg:0,over:0,max:0,maxT:0,hd:0,hits:0,crit:0,src:[0,0,0,0,0],took:0,cut:0,abs:0,guard:0,heal:0,hover:0,shield:0,saves:0,revive:0,refund:0,casts:{},ctrl:0,ctrlT:0,ctrlU:0,dodge:0,immune:0,resist:0,brk:0,petN:0,petMax:0,cv:[],taunt:0,kills:0,downs:0,lost:0,dead:null,sec:[],_c:[]}};
+const row=u=>{if(!on)return null;const o=own(u);if(!o)return null;const k=sd(o)+o.t;return S[k]=S[k]||{k,side:sd(o),t:o.t,dmg:0,over:0,max:0,maxT:0,hd:0,hits:0,crit:0,src:[0,0,0,0,0],took:0,cut:0,abs:0,guard:0,heal:0,hover:0,shield:0,saves:0,revive:0,refund:0,casts:{},ctrl:0,ctrlT:0,ctrlU:0,dodge:0,immune:0,resist:0,brk:0,pact:0,petN:0,petMax:0,cv:[],taunt:0,kills:0,downs:0,lost:0,dead:null,sec:[],_c:[]}};
 const say=(u,type,txt)=>{if(log.length<600)log.push({t,side:sd(u),h:u.t,type,txt})};
 const W=NUM;
 return{CAT,W,get S(){return S},get log(){return log},get t(){return t},get on(){return on},

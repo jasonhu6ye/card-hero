@@ -13,6 +13,7 @@ jiansheng:{star:'天剑座',self:['剑骨 H14d8','养锋 a10C15','心眼 k4'],le
 bojue:{star:'血蝠座',self:['贵族体魄 H14','细剑 h4>dmg1 bleed0.3@3','渴血 l50>buf:v12r20@8'],lead:['夜行 L:sin:a10','血盟 L:melee:v3','恐惧之名 s>!weak15@8'],ult:'月下盛宴 t12>*dmg2 heal10',con:['陈酿 j40;r12','不朽血棺 e20','始祖之血','狩猎 k>heal5 cd0.6','夜之王庭','血月君王 t1;z8;a30;K3;d>!dmg2']},
 fushen:{star:'刑天座',self:['虎背 H12d8','沉手 a10C15','绝地反击 l45>heal25 buf:D25@8'],lead:['同门 L:melee:a10','蛮力 L:war:a8H6','战吼 s>Tbuf:a12@8'],ult:'震地 p>*stun0.8 *vul15@4',con:['抢先一斧 h1','不动如山 g50','斧痕','嗜斧 p>heal10 cd2','蛮荒之主','劈开天地 l400;w100;s2;S60;K10;l30>inv3 heal50']},
 baojian:{star:'圣剑座',self:['骑士体魄 H14d8','重剑 h4>*dmg1 *weak15@4','不屈 l50>sh30 buf:D20@6'],lead:['骑士团 L:melee:H8d6','剑术教官 L:war:a10','冲锋号 s>Tbuf:a12m15@8'],ult:'小圣光 t10>*dmg2 *stun0.6',con:['誓约之盾 s>sh15','风中铁壁 ^20','圣辉','断钢 ~30','圣光军旗','双剑裁决 =1;K3;S15']},
+shengqi:{star:'晨星座',self:['圣体 H14M8','护祷 h5>Wsh5x1','守誓 l40>sh25'],lead:['抚慰 Gheal10','圣佑 L::H5','晨祷 L::d6M6'],ult:'晨星祝福 t12>Theal5 Tsh6',con:['初光','星誓','圣愈','守望','圣辉','永明']},
 hanjiang:{star:'武曲座',self:['重甲 H12d10','断甲 h4>*dmg1.2 *arm15@4','百战不倒 l50>heal25 buf:D20@8'],lead:['先锋官 L:melee:H8a5','军令如山 L:war:a10','擂鼓破阵 s>Tbuf:a12m15@8'],ult:'横刀立马 w>*stun0.6 Tsh6',con:['先声夺人 s>!weak15@6 buf:r20@8','战意不熄 W4','开山裂地','以战养战 w>heal10 cd1','军魂','万夫莫敌 K4;l25>inv2 heal40;w>buf:a20D10@4']},
 kuangtu:{star:'猎户座',self:['快手 q20','加料铁砂 p2','困兽 l50>heal25 buf:a30r20@8'],lead:['火药味 L:rng:a8','亡命徒 L::C12','先下手 Gfirst25'],ult:'最后一发 e>*dmg1.2 *push',con:['子弹上膛 s>buf:a30r20@8','亡命步法 e>roll','浓烟滚滚','血债 k>ammo1','恶名','法外之徒 O;K4;p2;r>buf:a25D15@4']},
 huonan:{star:'毕方座',self:['助燃 a12r6','火花四溅 h4>*dmg0.8','浴火 l45>sh30 *burn0.5@4 *push'],lead:['围炉 L:mag:a10','火攻 Gdot15','趁热 L:rng:r6'],ult:'天火 t10>!dmg0.9 !burn0.3@4',con:['点火 O','薪火相传 u1;i50','炉火纯青','余温 b>buf:r15@4;k>heal4','围火而坐','永不熄灭 o4;i50;S30;K3']},
@@ -81,5 +82,5 @@ case'dmg':return`对${z}造成 ${e.v} 倍伤害`;case'burn':case'poison':case'bl
 const text=code=>parse(code).map(q=>(q.t?TR[q.t](q.n):'')+q.a.map(say).join('，')).join('；');
 const split=s=>{const i=s.indexOf(' ');return i<0?[s,'']:[s.slice(0,i),s.slice(i+1)]};
 // 统一成 {n 名字, d 说明, fx 解析后的效果}
-const R={};for(const id of Object.keys(TREES)){const q=TREES[id],mk=s=>{const[n,c]=split(s);return{n,d:text(c),fx:parse(c)}};const con=q.con.map((s,i)=>i==2?{n:s,d:'主动技能效果 +25%',fx:parse('S25')}:i==4?{n:s,d:'带队效果 +50%',fx:[]}:mk(s));R[id]={star:q.star,skill:HERO[id].tal.map(([n,d])=>({n,d,fx:[]})),self:q.self.map(mk),lead:q.lead.map(mk),ult:mk(q.ult),con}}
+const R={};for(const id of Object.keys(TREES)){const q=TREES[id],mk=s=>{const[n,c]=split(s);return{n,d:text(c),fx:parse(c)}};const con=q.con.map((s,i)=>HERO[id].proto?{n:s,d:'原型阶段，效果等训练场测试后再定',fx:[]}:i==2?{n:s,d:'主动技能效果 +25%',fx:parse('S25')}:i==4?{n:s,d:'带队效果 +50%',fx:[]}:mk(s));R[id]={star:q.star,skill:HERO[id].tal.map(([n,d])=>({n,d,fx:[]})),self:q.self.map(mk),lead:q.lead.map(mk),ult:mk(q.ult),con}}
 window.EFX={parse,text,sTxt};return R})();
