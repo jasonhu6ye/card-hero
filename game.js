@@ -343,7 +343,8 @@ function morphFx(u,howl=u.howl){B.wave(u.x,u.y,70,'#dfeaff');puff(u.x,u.y-20,'#a
 function unshield(u){u.sh=0;{const s=u.shO.pact;if(s&&u.hp>0){const v=wsum(s,'%'),w=WHO;if(v){WHO=s;B.heal(u,u.max*v/100);WHO=w}}}if(u.shO.boom&&u.hp>0){rings.push({x:u.x,y:u.y,t:0,r:48,col:'#ffcf3f'});for(const q of near(u,48,1))stun(q,1)}u.shO={}}
 const near=(p,r,side=1)=>U.filter(q=>q.side==side&&q.hp>0&&Math.hypot(q.x-p.x,q.y-p.y)<r+q.d.r);
 function stun(q,s){if(q.imm>0||q.d.obj||q.inv>0){if(Stat.on&&q.d.hero)Stat.mark(q,'resist');return}if(q.d.boss||q.d.king)s*=.5;if(DU||!q.side)s*=1-Math.min(.6,Gof(q).ccr);if(s>q.stun)q.cb=WHO;q.stun=Math.max(q.stun,s)}
-function dot(u,q,m,t,kind,o={}){const e=q.dots.find(z=>z.kind==kind);const n={kind,t,m,src:u,acc:0,...o};if(e)Object.assign(e,n);else q.dots.push(n)}
+// 同类持续伤害只留一份：弱的盖不掉强的，等强的结束后才接上
+function dot(u,q,m,t,kind,o={}){const e=q.dots.find(z=>z.kind==kind);if(e&&e.t>0&&e.src&&e.m*e.src.atk>m*u.atk*1.001)return;const n={kind,t,m,src:u,acc:0,...o};if(e)Object.assign(e,n);else q.dots.push(n)}
 function boomAt(u,x,y,r,m,col){FX({t:0,d:.4,draw(c,p){c.globalAlpha=1-p;E(c,x,y,r*(.4+p*.7),r*(.3+p*.5),col+'90',0);E(c,x,y,r*.5*(1-p),r*.4*(1-p),'#fff6c0',0)}});puff(x,y,col,12,130);snd('boom');shake=Math.max(shake,.22);if(m)for(const q of near({x,y},r))hurt(q,u.atk*(1+u.B.atk)*m,'skill',u)}
 // 英雄技能用到的战斗接口
 const wsum=(u,k)=>Meta.own(u.t).reduce((a,e)=>a+(e.k==k?e.v:0),0);
